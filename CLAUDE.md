@@ -39,6 +39,16 @@ erwachsen.
   wenn die Aufnahme zu Ende ist; dann „Nochmal singen“ / „Nächste Aufgabe“.
 - Große Schrift und Knöpfe (auch für ältere Schüler).
 
+## Sich selbst aufnehmen (entschieden, gebaut)
+- Sabines MP3s sind reine Klavierbegleitung (sie singt nicht mit),
+  in der App heißen sie „Klavier“.
+- „Mich aufnehmen“ beim Üben: Klavier läuft mit, Aufnahme stoppt am
+  Ende des Klaviers von selbst, Aufgabe wird abgehakt.
+- Nur die letzte Aufnahme pro Aufgabe, nur auf dem Gerät (IndexedDB).
+- Kein Verschicken an Sabine (bewusst so entschieden).
+- Auf dem iPhone noch zu prüfen, wenn die App online ist (Lautstärke
+  des Klaviers während der Aufnahme).
+
 ## Gestaltung
 - Ansprechend und lustig, nicht bierernst und sachlich.
 - Die Schüler sollen Freude am Üben bekommen und nicht in
@@ -128,7 +138,7 @@ App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
   nichts wird bei Google nachgeladen).
 - Die App liest beim Start „uebungen.txt“. Anleitung für Sabine:
   ANLEITUNG.md.
-- Gespeichert auf dem Gerät: Übeliste und „heute geschafft“.
+- Gespeichert auf dem Gerät: Übeliste, „heute geschafft“ und die eigenen Aufnahmen.
 - lib/: QR-Code erzeugen (qrcode-generator, MIT) und lesen (jsQR, Apache 2.0).
 - Aufgaben werden über Übung (MP3-Name) + Sabines Aufgabennummer erkannt,
   deshalb Nummern nicht nachträglich ändern.

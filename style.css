@@ -83,6 +83,11 @@ h2 { font-size: 24px; }
 .btn.big { min-height: 68px; font-size: 21px; }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn.aus { opacity: .45; }
+.btn.rot { background: var(--wine); border-color: var(--wine); color: var(--tag-fg); }
+.btn.klein { flex: 0 0 auto !important; font-size: 16px; }
+.aufnahme-laeuft { display: flex; align-items: center; gap: 10px; color: var(--tag-fg); }
+.punkt { width: 14px; height: 14px; border-radius: 50%; background: #ff5a6e; flex: none; animation: puls 1.2s ease-in-out infinite; }
+@keyframes puls { 50% { opacity: .3; } }
 .link { color: var(--gold); text-align: center; font-weight: 600; padding: 8px; }
 .row { display: flex; gap: 10px; }
 .row .btn { flex: 1; }
@@ -145,4 +150,4 @@ h2 { font-size: 24px; }
 .tabs svg { width: 26px; height: 26px; fill: currentColor; }
 
 button:focus-visible, a:focus-visible, label:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pop, .punkt { animation: none; } }

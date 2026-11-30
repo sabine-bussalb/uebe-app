@@ -242,10 +242,11 @@ function zeigeUeben(a) {
       <h1>${esc(a.bereich || "Aufgabe " + a.zahl)}</h1></div>
     <section class="card singen">
       ${u.mp3 ? `<div class="player" data-src="audio/${esc(u.mp3)}">
-        <button class="play" type="button" aria-label="Aufnahme abspielen"><svg viewBox="0 0 24 24">${PLAY}</svg></button>
+        <button class="play" type="button" aria-label="Klavier abspielen"><svg viewBox="0 0 24 24">${PLAY}</svg></button>
         <div class="track"><b>${esc(u.titel)}</b>${schild(u)}<div class="bar"><i></i></div><div class="time">0:00</div></div></div>` : `<b>${esc(u.titel)}</b>`}
-      <p class="small" id="status">${schonGeschafft ? "✓ Heute schon gesungen. Du kannst gern nochmal." : "Lies die Aufgabe, dann sing mit der Aufnahme mit. Ist sie zu Ende, wird die Aufgabe abgehakt."}</p>
+      <p class="small" id="status">${schonGeschafft ? "✓ Heute schon gesungen. Du kannst gern nochmal." : "Lies die Aufgabe, dann sing zur Klavierbegleitung. Ist sie zu Ende, wird die Aufgabe abgehakt."}</p>
     </section>
+    ${u.mp3 && kannAufnehmen ? `<section class="card" id="selbst" aria-live="polite"></section>` : ""}
     <section class="card">
       ${u.singen ? `<div class="field"><small>Was wir singen</small><span>${esc(u.singen)}</span></div>` : ""}
       ${felder.map(([k, v]) => `<div class="field"><small>${esc(k)}</small><span>${esc(v)}</span></div>`).join("")}
@@ -263,9 +264,117 @@ function zeigeUeben(a) {
   aktuelleAufgabe = a;
   $("#nochmal").addEventListener("click", () => {
     $("#fertig").hidden = true;
+    eigene.pause();
     audio.src = "audio/" + u.mp3; audio.currentTime = 0; audio.play().catch(() => {});
   });
-  // Bei „Nächste Aufgabe“ startet die Aufnahme nicht von selbst – erst lesen, dann singen.
+  // Bei „Nächste Aufgabe“ startet das Klavier nicht von selbst – erst lesen, dann singen.
+  if ($("#selbst")) selbstAnzeigen(a);
+}
+
+/* ---------- Sich selbst aufnehmen ----------
+   Nur die letzte Aufnahme pro Aufgabe wird aufgehoben, und nur auf diesem Gerät. */
+const kannAufnehmen = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.indexedDB);
+const eigene = new Audio();
+let aufnahme = null;      // läuft gerade: { id, rekorder, strom, teile }
+let eigeneUrl = null;
+
+const Ablage = {
+  db: null,
+  oeffnen() {
+    return this.db || (this.db = new Promise((ok, fehler) => {
+      const r = indexedDB.open("bussalb-vocal", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("aufnahmen");
+      r.onsuccess = () => ok(r.result); r.onerror = () => fehler(r.error);
+    }));
+  },
+  async machen(modus, f) {
+    const db = await this.oeffnen();
+    return new Promise((ok, fehler) => {
+      const t = db.transaction("aufnahmen", modus), r = f(t.objectStore("aufnahmen"));
+      t.oncomplete = () => ok(r && r.result); t.onerror = () => fehler(t.error);
+    });
+  },
+  lesen(id) { return this.machen("readonly", st => st.get(id)).catch(() => null); },
+  speichern(id, wert) { return this.machen("readwrite", st => st.put(wert, id)).catch(() => {}); },
+  loeschen(id) { return this.machen("readwrite", st => st.delete(id)).catch(() => {}); }
+};
+
+const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9z"/></svg>';
+const STOPP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
+
+async function selbstAnzeigen(a) {
+  const feld = $("#selbst"); if (!feld) return;
+  if (aufnahme && aufnahme.id === a.id) {
+    feld.innerHTML = `<h2>Dich selbst hören</h2>
+      <p class="hint aufnahme-laeuft"><span class="punkt"></span> Aufnahme läuft … sing zum Klavier.</p>
+      <button type="button" class="btn rot" id="stopp">${STOPP} Aufnahme beenden</button>`;
+    $("#stopp").addEventListener("click", () => { audio.pause(); aufnahmeStoppen(); });
+    return;
+  }
+  const gespeichert = await Ablage.lesen(a.id);
+  if (!document.body.contains(feld)) return;
+  if (eigeneUrl) { URL.revokeObjectURL(eigeneUrl); eigeneUrl = null; }
+  eigene.pause();
+  let html = `<h2>Dich selbst hören</h2>`;
+  if (gespeichert) {
+    eigeneUrl = URL.createObjectURL(gespeichert.blob);
+    const wann = new Date(gespeichert.datum);
+    html += `<p class="small">Deine letzte Aufnahme: ${wann.toLocaleDateString("de-DE", { day: "numeric", month: "long" })}, ${wann.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</p>
+      <button type="button" class="btn" id="anhoeren">${'<svg viewBox="0 0 24 24" aria-hidden="true">' + PLAY + "</svg>"} Mich anhören</button>
+      <div class="row"><button type="button" class="btn ghost" id="neu">${MIC} Neu aufnehmen</button>
+      <button type="button" class="btn ghost klein" id="weg">Löschen</button></div>`;
+  } else {
+    html += `<p class="small">Nimm dich auf, während das Klavier spielt, und hör dir danach zu. Tipp: Mit Kopfhörern hörst du dich am besten.</p>
+      <button type="button" class="btn rot" id="neu">${MIC} Mich aufnehmen</button>`;
+  }
+  html += `<p class="small" id="aufnahmehinweis"></p>`;
+  feld.innerHTML = html;
+  $("#neu").addEventListener("click", () => aufnahmeStarten(a));
+  if ($("#weg")) $("#weg").addEventListener("click", async () => { await Ablage.loeschen(a.id); selbstAnzeigen(a); });
+  if ($("#anhoeren")) {
+    eigene.src = eigeneUrl;
+    $("#anhoeren").addEventListener("click", () => {
+      if (eigene.paused) { audio.pause(); eigene.currentTime = eigene.ended ? 0 : eigene.currentTime; eigene.play().catch(() => {}); }
+      else eigene.pause();
+    });
+  }
+}
+function eigeneKnopf() {
+  const k = $("#anhoeren"); if (!k) return;
+  k.innerHTML = eigene.paused ? `<svg viewBox="0 0 24 24" aria-hidden="true">${PLAY}</svg> Mich anhören` : `<svg viewBox="0 0 24 24" aria-hidden="true">${PAUSE}</svg> Pause`;
+}
+["play", "pause", "ended"].forEach(ev => eigene.addEventListener(ev, eigeneKnopf));
+
+async function aufnahmeStarten(a) {
+  eigene.pause();
+  let strom;
+  try {
+    strom = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  } catch (e) {
+    const h = $("#aufnahmehinweis");
+    if (h) h.textContent = "Das Mikrofon lässt sich nicht einschalten. Erlaube der App in den Einstellungen deines Handys, das Mikrofon zu benutzen.";
+    return;
+  }
+  const art = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+  const rekorder = art ? new MediaRecorder(strom, { mimeType: art }) : new MediaRecorder(strom);
+  aufnahme = { id: a.id, rekorder, strom, teile: [] };
+  rekorder.ondataavailable = e => { if (e.data && e.data.size) aufnahme && aufnahme.teile.push(e.data); };
+  rekorder.onstop = async () => {
+    const fertig = aufnahme; aufnahme = null;
+    strom.getTracks().forEach(t => t.stop());
+    if (fertig && fertig.teile.length) {
+      await Ablage.speichern(fertig.id, { blob: new Blob(fertig.teile, { type: rekorder.mimeType || art || "audio/webm" }), datum: Date.now() });
+    }
+    if (aktuelleAufgabe && aktuelleAufgabe.id === a.id) selbstAnzeigen(a);
+  };
+  rekorder.start(1000);
+  $("#fertig").hidden = true;
+  audio.src = "audio/" + a.uebung.mp3; audio.currentTime = 0;
+  audio.play().catch(() => {});
+  selbstAnzeigen(a);
+}
+function aufnahmeStoppen() {
+  if (aufnahme && aufnahme.rekorder.state !== "inactive") aufnahme.rekorder.stop();
 }
 let aktuelleAufgabe = null;
 function aufnahmeZuEnde() {
@@ -435,6 +544,7 @@ async function zeigeQrCode(nurApp) {
 
 /* ---------- Seitenwechsel ---------- */
 function zeigen() {
+  aufnahmeStoppen(); eigene.pause();
   if (location.hash !== "#scannen") kameraAus();
   if (!location.hash.startsWith("#ueben-") && !audio.paused) audio.pause();
   const h = location.hash.slice(1) || "start";
@@ -466,7 +576,7 @@ function abspielerAktualisieren() {
     const aktiv = p.dataset.src === aktuelleQuelle();
     const laeuft = aktiv && !audio.paused;
     $(".play svg", p).innerHTML = laeuft ? PAUSE : PLAY;
-    $(".play", p).setAttribute("aria-label", laeuft ? "Pause" : "Aufnahme abspielen");
+    $(".play", p).setAttribute("aria-label", laeuft ? "Pause" : "Klavier abspielen");
     $(".bar i", p).style.width = aktiv && audio.duration ? (audio.currentTime / audio.duration * 100) + "%" : "0";
     $(".time", p).textContent = aktiv && audio.duration ? zeit(audio.currentTime) + " / " + zeit(audio.duration) : "0:00";
   });
@@ -476,7 +586,7 @@ ansicht.addEventListener("click", e => {
   if (!p) return;
   if (e.target.closest(".play")) {
     if (p.dataset.src !== aktuelleQuelle()) { audio.src = p.dataset.src; }
-    if (audio.paused) { if (audio.ended) audio.currentTime = 0; $("#fertig") && ($("#fertig").hidden = true); audio.play().catch(() => {}); }
+    if (audio.paused) { eigene.pause(); if (audio.ended) audio.currentTime = 0; $("#fertig") && ($("#fertig").hidden = true); audio.play().catch(() => {}); }
     else audio.pause();
   } else if (e.target.closest(".bar") && p.dataset.src === aktuelleQuelle() && audio.duration) {
     const r = e.target.closest(".bar").getBoundingClientRect();
@@ -484,7 +594,7 @@ ansicht.addEventListener("click", e => {
   }
 });
 ["play", "pause", "timeupdate", "loadedmetadata"].forEach(ev => audio.addEventListener(ev, abspielerAktualisieren));
-audio.addEventListener("ended", () => { abspielerAktualisieren(); aufnahmeZuEnde(); });
+audio.addEventListener("ended", () => { abspielerAktualisieren(); aufnahmeStoppen(); aufnahmeZuEnde(); });
 
 /* ---------- Start ---------- */
 async function start() {
