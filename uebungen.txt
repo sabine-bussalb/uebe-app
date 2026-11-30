@@ -13,6 +13,8 @@
 #  - Felder, die nicht passen, lässt du einfach weg.
 #    Mögliche Felder bei einer Aufgabe:
 #    Was du tust / Darauf achten / Hilfe / Ziel / Wie oft
+#  - „Aufgaben wie bei: …“ unter einer Übung übernimmt alle Aufgaben
+#    einer anderen Übung. Neue Aufgaben schreibst du einfach darunter.
 #  - Die MP3-Datei legst du in den Ordner „audio“.
 #    Dateiname kleingeschrieben, ohne Umlaute und Leerzeichen.
 # ================================================================
@@ -66,3 +68,19 @@ MP3: quinte-wi.mp3
   Darauf achten: Achte auf das Klingeln im Ton und versuche, es nicht zu verlieren.
   Hilfe: Sing „gi“ und achte darauf, dass die Zunge nur ganz wenig den Gaumen verlässt.
   Ziel: Unterstützung für den Stimmbandschluss.
+
+
+ÜBUNG: Arpeggio auf „wi – a“
+Was wir singen: Sing dieses Arpeggio über eine Quinte auf „wi – a“. Wechsle auf dem obersten Ton achtsam vom Vokal „i“ zum Vokal „a“ und sing auf „a“ wieder abwärts.
+MP3: arpeggio-wi-a.mp3
+Aufgaben wie bei: Quinte auf „wi“
+
+  AUFGABE 9 – Bereich: Vokalausgleich
+  Was du tust: Bewege deine Zungenränder langsam von der oberen Zahnreihe weg, bis du auf „a“ landest.
+  Darauf achten: Die Zunge muss weich bleiben. Nicht mit der Zunge bei „i“ gegen die Zähne drücken. Und vor allem: die Zunge so viel wie nötig, so wenig wie möglich bewegen.
+  Ziel: Der Ton soll bei „i“ vorne sein und sich dort auch beim Vokal „a“ nicht von vorne wegbewegen.
+
+  AUFGABE 10 – Bereich: Luftfluss
+  Was du tust: Die Luft fließt gleichmäßig immer weiter zwischen „i“ und „a“.
+  Darauf achten: Nicht die Luft zwischen „i“ und „a“ anhalten, sondern konstant weiter fließen lassen, und zwar bis zum Schluss der Übung.
+  Ziel: Die Luft soll auch bei verschiedenen Vokalen gleichmäßig fließen.

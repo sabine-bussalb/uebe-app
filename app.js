@@ -67,7 +67,7 @@ function uebungenLesen(text) {
       uebung = { titel, kategorie, singen: "", mp3: "", aufgaben: [] };
       uebungen.push(uebung); aufgabe = letztesFeld = null; continue;
     }
-    if (gross.startsWith("AUFGABE") && uebung) {
+    if (/^aufgabe\b/i.test(zeile) && uebung) {
       const nr = (zeile.match(/^aufgabe\s*(\d+)/i) || [])[1];
       const bereich = (zeile.match(/bereich\s*:\s*(.+)$/i) || [])[1];
       aufgabe = { nr: nr ? +nr : uebung.aufgaben.length + 1, bereich: bereich ? bereich.trim() : "", felder: {}, extra: [] };
@@ -79,6 +79,7 @@ function uebungenLesen(text) {
       const name = m[1].trim(), wert = m[2].trim(), klein = name.toLowerCase();
       if (!aufgabe) {
         if (klein === "mp3") uebung.mp3 = wert;
+        else if (klein === "aufgaben wie bei" || klein === "alle aufgaben wie bei") uebung.wieBei = wert;
         else if (klein === "was wir singen") { uebung.singen = wert; letztesFeld = { ziel: uebung, key: "singen" }; }
         continue;
       }
@@ -95,6 +96,18 @@ function uebungenLesen(text) {
     }
     // Zeile ohne Doppelpunkt: gehört zum Feld davor
     if (letztesFeld) letztesFeld.ziel[letztesFeld.key] += (letztesFeld.ziel[letztesFeld.key] ? " " : "") + zeile;
+  }
+
+  // „Aufgaben wie bei: …“ – die Aufgaben einer anderen Übung vorne übernehmen
+  for (const u of uebungen) {
+    if (!u.wieBei) continue;
+    const gesucht = kurzname(u.wieBei.replace(/\.mp3$/i, ""));
+    const quelle = uebungen.find(q => q !== u && (kurzname(q.titel) === gesucht || kurzname(q.mp3.replace(/\.mp3$/i, "")) === gesucht));
+    if (!quelle) continue;
+    const eigene = new Set(u.aufgaben.map(a => a.nr));
+    const kopien = quelle.aufgaben.filter(a => !eigene.has(a.nr))
+      .map(a => ({ nr: a.nr, bereich: a.bereich, felder: { ...a.felder }, extra: a.extra.map(e => ({ ...e })) }));
+    u.aufgaben = kopien.concat(u.aufgaben).sort((x, y) => x.nr - y.nr);
   }
 
   const vergeben = new Set();
