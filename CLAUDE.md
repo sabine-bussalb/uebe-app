@@ -49,3 +49,6 @@ ergänzen und ändern können. Erkläre mir, wie das geht.
   („Takt 12 in deinem Notenblatt“) und meine Anleitungen.
 - Keine Schülerdaten im öffentlichen Repo.
 - Gestaltung: Mach mir Vorschläge, ich entscheide.
+- **Keine Fachbegriffe.** Ich kann nicht programmieren – bitte
+  erkläre alles in einfacher Sprache, ohne Fachbegriffe.
+- **Duzen.** Bitte sprich mich immer mit „du“ an.
