@@ -31,7 +31,8 @@ KATEGORIE: Technische Übungen
 ÜBUNG: Quinte auf „wi“
 Was wir singen: Sing diese Tonleiter innerhalb einer Quinte auf „wi“.
 MP3: quinte-wi.mp3
-Schwerpunkt: Mittelstimme · durch alle Register
+Schwerpunkt: Mittelstimme und Übergang in die Kopfstimme
+Zuerst: 1, 17
 
   AUFGABE 1 – Bereich: Resonanz in Mittelstimme und Kopfstimme
   Was du tust: Sing deine Zähne an. Bleib dort, der Ton bewegt sich von alleine.
@@ -75,12 +76,18 @@ Schwerpunkt: Mittelstimme · durch alle Register
   Hilfe: Sing „gi“ und achte darauf, dass die Zunge nur ganz wenig den Gaumen verlässt.
   Ziel: Unterstützung für den Stimmbandschluss.
 
+  AUFGABE 17 – Bereich: Übergang in die Kopfstimme
+  Was du tust: Beobachte, wie sich der Ton am harten Gaumen nach hinten bewegt, bis er irgendwann in den weichen Gaumen fällt.
+  Darauf achten: Der Ton bewegt sich von alleine, und die Luft fließt weiter nach vorne. Einfach nach hinten loslassen, nicht die Luft anhalten.
+  Ziel: Von der Mittelstimme in die Kopfstimme wechseln.
+
 
 ÜBUNG: Arpeggio auf „wi – a“
 Was wir singen: Sing dieses Arpeggio über eine Quinte auf „wi – a“. Wechsle auf dem obersten Ton achtsam vom Vokal „i“ zum Vokal „a“ und sing auf „a“ wieder abwärts.
 MP3: arpeggio-wi-a.mp3
-Schwerpunkt: Mittelstimme · durch alle Register
+Schwerpunkt: Mittelstimme und Übergang in die Kopfstimme
 Aufgaben wie bei: Quinte auf „wi“
+Zuerst: 1, 17
 
   AUFGABE 9 – Bereich: Vokalausgleich
   Was du tust: Bewege deine Zungenränder langsam von der oberen Zahnreihe weg, bis du auf „a“ landest.
@@ -124,6 +131,12 @@ MP3: arpeggio-oktave-wi-a.mp3
 Schwerpunkt: Mittelstimme · durch alle Register
 Aufgaben wie bei: Arpeggio auf „wi – a“ (nur 1–10)
 Aufgaben wie bei: Tonleiter nach unten auf „ja“ (nur 12)
+Zuerst: 1, 18
+
+  AUFGABE 18 – Bereich: Übergang durch alle Register
+  Was du tust: Beobachte, wie du aus dem Bruststimmsitz seitlich unter den Ohren nach vorne an den harten Gaumen wechselst. Dann beobachte, wie sich der Ton am harten Gaumen nach hinten bewegt, bis er irgendwann in den weichen Gaumen fällt.
+  Darauf achten: Der Ton bewegt sich von alleine, und die Luft fließt weiter nach vorne. Einfach nach hinten loslassen, nicht die Luft anhalten.
+  Ziel: Von der Bruststimme in die Mittelstimme und dann in die Kopfstimme wechseln.
 
 
 ÜBUNG: Oktavarpeggio auf „jä“
