@@ -80,6 +80,7 @@ function uebungenLesen(text) {
       if (!aufgabe) {
         if (klein === "mp3") uebung.mp3 = wert;
         else if (klein === "aufgaben wie bei" || klein === "alle aufgaben wie bei") (uebung.wieBei = uebung.wieBei || []).push(wert);
+        else if (klein === "zuerst") uebung.zuerst = (wert.match(/\d+/g) || []).map(Number);
         else if (klein === "was wir singen") { uebung.singen = wert; letztesFeld = { ziel: uebung, key: "singen" }; }
         continue;
       }
@@ -117,6 +118,13 @@ function uebungenLesen(text) {
     const kopien = quelle.aufgaben.filter(a => !eigene.has(a.nr) && (!nur || nur.has(a.nr)))
       .map(a => ({ nr: a.nr, bereich: a.bereich, felder: { ...a.felder }, extra: a.extra.map(e => ({ ...e })) }));
     u.aufgaben = kopien.concat(u.aufgaben).sort((x, y) => x.nr - y.nr);
+  }
+
+  // „Zuerst: 11, 12, 13“ – diese Aufgaben nach vorne, die übrigen der Reihe nach dahinter
+  for (const u of uebungen) {
+    if (!u.zuerst) continue;
+    const platz = a => { const i = u.zuerst.indexOf(a.nr); return i < 0 ? 1000 + a.nr : i; };
+    u.aufgaben.sort((x, y) => platz(x) - platz(y));
   }
 
   const vergeben = new Set();

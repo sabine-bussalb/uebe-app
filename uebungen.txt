@@ -16,6 +16,8 @@
 #  - „Aufgaben wie bei: …“ unter einer Übung übernimmt alle Aufgaben
 #    einer anderen Übung. Neue Aufgaben schreibst du einfach darunter.
 #    Nur einzelne übernehmen: „Aufgaben wie bei: … (nur 2–6 und 8)“
+#  - „Zuerst: 11, 12, 13“ unter einer Übung stellt diese Aufgaben an
+#    den Anfang. Die übrigen folgen der Reihe nach.
 #  - Die MP3-Datei legst du in den Ordner „audio“.
 #    Dateiname kleingeschrieben, ohne Umlaute und Leerzeichen.
 # ================================================================
@@ -91,6 +93,7 @@ Aufgaben wie bei: Quinte auf „wi“
 Was wir singen: Sing diese Tonleiter nach unten auf „ja“.
 MP3: tonleiter-ja.mp3
 Aufgaben wie bei: Quinte auf „wi“ (nur 2–6 und 8)
+Zuerst: 11, 12, 13
 
   AUFGABE 11 – Bereich: Stimmsitz Bruststimme
   Was du tust: Sing seitlich unten in den Bereich unter den Ohren und spüre dabei die Vibration.
@@ -115,3 +118,27 @@ Was wir singen: Sing dieses Arpeggio über eine Oktave auf „wi – a“.
 MP3: arpeggio-oktave-wi-a.mp3
 Aufgaben wie bei: Arpeggio auf „wi – a“ (nur 1–10)
 Aufgaben wie bei: Tonleiter nach unten auf „ja“ (nur 12)
+
+
+ÜBUNG: Mischstimme: Oktavarpeggio auf „jä“
+Was wir singen: Sing ein Oktavarpeggio auf „jä“.
+MP3: oktavarpeggio-jae.mp3
+Aufgaben wie bei: Quinte auf „wi“ (nur 2–7)
+Aufgaben wie bei: Tonleiter nach unten auf „ja“ (nur 12)
+Zuerst: 14, 15, 16
+
+  AUFGABE 14 – Bereich: Stimmsitz Mischstimme
+  Was du tust: Sing seitlich aus den Ohren heraus und versuche dabei, wie eine Hexe oder wie Kermit der Frosch zu klingen.
+  Darauf achten: Der Ton soll seitlich bleiben und nicht in die Mitte rutschen.
+  Ziel: Die Platzierung für den Mischstimmsitz sichern.
+
+  AUFGABE 15 – Bereich: Stimmbandschluss
+  Was du tust: Achte beim Singen darauf, dass die Zungenränder möglichst weit oben stehen. Dabei soll die Zunge aber möglichst weich bleiben.
+  Darauf achten: Du solltest einen leichten Widerstand spüren, wenn die Luft in den Mundraum kommt. Du kannst auch versuchen, das Klingeln im Ton zu verfolgen.
+  Ziel: Den Stimmbandschluss gewährleisten.
+
+  AUFGABE 16 – Bereich: Übergänge
+  Was du tust: Versuche, den Stimmsitz aus der Bruststimme heraus seitlich einfach nur gleichmäßig nach oben zu schieben.
+  Darauf achten: Immer an der Seite bleiben und nicht in die Mitte abrutschen, aber keinesfalls drücken oder schieben. Es muss ganz leicht gehen.
+  Hilfe: Falls es sich angestrengt anfühlt, versuche leiser zu singen, vor allem in der Höhe.
+  Ziel: Aus der Bruststimme glatt in der Mischstimme landen.

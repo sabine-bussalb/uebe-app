@@ -75,6 +75,8 @@ Dann wie oben **„Commit changes“** klicken.
 - **Nummern:** In der Datei benutzt du deine eigenen Aufgaben-Nummern (Aufgabe 3 ist immer „Luftfluss“).
   Die Schüler sehen davon nichts: In der App fängt jede Übung bei Aufgabe 1 an, und die Übungen
   sind der Reihe nach durchnummeriert (Übung 1, Übung 2 …).
+- **Reihenfolge:** Mit der Zeile `Zuerst: 11, 12, 13` unter einer Übung stehen diese Aufgaben vorne.
+  Die übrigen folgen der Reihe nach. Ohne diese Zeile gilt die Reihenfolge deiner Nummern.
 - Mehrere Zeilen „Aufgaben wie bei: …“ untereinander sind erlaubt, z. B. Aufgaben aus zwei Übungen.
 - **Bitte die Nummer einer Aufgabe nicht nachträglich ändern.** Daran merkt sich die App, welche Aufgaben deine Schüler angehakt haben. Neue Aufgaben einfach mit der nächsten Nummer hinten anhängen.
 - Wenn etwas nicht klappt: Schick mir einfach deinen Text, ich trage ihn ein.
