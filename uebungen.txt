@@ -1,0 +1,68 @@
+# ================================================================
+#  MEINE ÜBUNGEN
+# ================================================================
+#  Hier stehen alle Übungen der App. Du kannst diese Datei selbst
+#  ändern und ergänzen.
+#
+#  Spielregeln:
+#  - Zeilen, die mit # anfangen, sind Notizen nur für dich.
+#    Die App zeigt sie nicht an.
+#  - KATEGORIE: steht über einer Gruppe von Übungen.
+#  - ÜBUNG: beginnt eine neue Übung.
+#  - AUFGABE: beginnt eine neue Aufgabe zur Übung darüber.
+#  - Felder, die nicht passen, lässt du einfach weg.
+#    Mögliche Felder bei einer Aufgabe:
+#    Was du tust / Darauf achten / Hilfe / Ziel / Wie oft
+#  - Die MP3-Datei legst du in den Ordner „audio“.
+#    Dateiname kleingeschrieben, ohne Umlaute und Leerzeichen.
+# ================================================================
+
+
+KATEGORIE: Technische Übungen
+
+
+ÜBUNG: Quinte auf „wi“
+Was wir singen: Sing diese Tonleiter innerhalb einer Quinte auf „wi“.
+MP3: quinte-wi.mp3
+
+  AUFGABE 1 – Bereich: Resonanz in Mittelstimme und Kopfstimme
+  Was du tust: Sing deine Zähne an. Bleib dort, der Ton bewegt sich von alleine.
+  Darauf achten: Es soll an den Zähnen vibrieren. Der Ton soll am harten Gaumen nach hinten wandern, bis er nach oben hinten seitlich kippt.
+  Ziel: In die Mittel- und Kopfresonanz singen und die Platzierung dieser Register sichern.
+
+  AUFGABE 2 – Bereich: Lockerung der Zunge
+  Was du tust: Zunge liegt vorne an den Zähnen.
+  Darauf achten: Zunge soll ganz weich bleiben.
+  Ziel: Verspannungen in der Zunge lösen.
+
+  AUFGABE 3 – Bereich: Luftfluss
+  Was du tust: Lass die Luft vollkommen gleichmäßig fließen.
+  Darauf achten: Töne nicht mit der Luft trennen, eher an Glissando denken.
+  Ziel: Gleichmäßigen Luftfluss trainieren.
+
+  AUFGABE 4 – Bereich: Atmung
+  Was du tust: Bei jeder Atmung nur den Bauch fallen und die Luft einströmen lassen.
+  Darauf achten: Passiv atmen, nicht die Luft reinziehen.
+  Ziel: Passives Einatmen üben, Luftregulation.
+
+  AUFGABE 5 – Bereich: Kieferlockerung
+  Was du tust: Den Kiefer hängen lassen und immer bewegen.
+  Darauf achten: Gleichmäßig öffnen und schließen, nicht rastern.
+  Ziel: Kiefer soll immer in Bewegung und locker sein.
+
+  AUFGABE 6 – Bereich: Zungenstellung
+  Was du tust: Schiebe die Zunge vorne hinter den unteren Schneidezähnen in den weichen Teil der Zunge und behalte sie während der ganzen Zeit dort.
+  Darauf achten: Die Zunge muss so weich wie möglich bleiben und soll nicht aus der Stellung wegrutschen.
+  Ziel: Der Zungengrund wird angehoben und die Zunge liegt in der richtigen Wölbung vorne.
+
+  AUFGABE 7 – Bereich: Stütze
+  Was du tust: Lass beim Singen den Bauch komplett locker und beobachte, wie er sich mit steigender Tonhöhe nach außen wölbt.
+  Darauf achten: Die Bauchdecke muss komplett losgelassen werden.
+  Hilfe: Leicht an Pupsen denken.
+  Ziel: Der Ton wird auf den Körper gesetzt und die Bassresonanzen werden aktiviert.
+
+  AUFGABE 8 – Bereich: Stimmbandschluss
+  Was du tust: Achte beim Singen auf den kleinen Widerstand zwischen Zunge und Gaumensegel.
+  Darauf achten: Achte auf das Klingeln im Ton und versuche, es nicht zu verlieren.
+  Hilfe: Sing „gi“ und achte darauf, dass die Zunge nur ganz wenig den Gaumen verlässt.
+  Ziel: Unterstützung für den Stimmbandschluss.
