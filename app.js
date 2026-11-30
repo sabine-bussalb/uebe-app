@@ -185,10 +185,12 @@ function zeigeAufgabe(a) {
     ${u.singen || u.mp3 ? `<section class="card">${u.singen ? `<p class="hint">${esc(u.singen)}</p>` : ""}${abspieler(u)}</section>` : ""}
     <section class="card">
       ${felder.map(([k, v]) => `<div class="field"><small>${esc(k)}</small><span>${esc(v)}</span></div>`).join("")}
+    </section>
+    <div class="actionbar">
+      <p class="praise" id="spruch" aria-live="polite"></p>
       <div class="row"><a class="btn ghost" href="#liste" aria-label="Zurück zur Übeliste">←</a>
       <button type="button" class="btn" id="geschafft">Geschafft!</button></div>
-    </section>
-    <p class="praise" id="spruch" aria-live="polite"></p>`;
+    </div>`;
   $("#geschafft").addEventListener("click", () => {
     alsGeschafftMerken(a.id);
     const offen = alleAufgaben().filter(x => auswahl.has(x.id) && !heuteGeschafft().has(x.id));
