@@ -18,12 +18,20 @@ Bezahlsystem, kein Login.
 Aussehen, Sprache und Motivationsideen müssen zu Erwachsenen
 passen: humorvoll und charmant, aber nicht kindlich.
 
-## Name der App (noch zu entscheiden)
-Meine Favoriten: **Singsalabine** (Wortspiel mit meinem Namen
-Sabine – gefällt mir besonders), **Singsalabim**, **Trällerei**
-oder **Träller-App**.
-Auf dem Home-Bildschirm sind nur etwa 12 Buchstaben sichtbar.
-Zeig mir die Namen am besten in einem Entwurf, dann entscheide ich.
+## Name der App (entschieden)
+- In der App (Titel oben): **Bussalb Vocal**
+- Auf dem Home-Bildschirm (unter dem Symbol): **Bussalb**
+  (dort passen nur etwa 12 Zeichen)
+
+## Aussehen (entschieden)
+Look A „Bühne“: Samtvorhang-Farben (dunkles Aubergine, Weinrot),
+Gold als Akzent, elegante Überschriften-Schrift. Humorvoll, aber
+erwachsen.
+
+## Aufgabenwahl (Vorschlag, noch zu bestätigen)
+Schüler haken unter „Alle Übungen“ die Aufgaben an, die sie in
+der Stunde bekommen haben. Unter „Meine Übeliste“ stehen dann nur
+diese. Die Auswahl wird nur auf dem Gerät gespeichert.
 
 ## Gestaltung
 - Ansprechend und lustig, nicht bierernst und sachlich.
