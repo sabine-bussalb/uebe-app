@@ -15,6 +15,7 @@
 #    Was du tust / Darauf achten / Hilfe / Ziel / Wie oft
 #  - „Aufgaben wie bei: …“ unter einer Übung übernimmt alle Aufgaben
 #    einer anderen Übung. Neue Aufgaben schreibst du einfach darunter.
+#    Nur einzelne übernehmen: „Aufgaben wie bei: … (nur 2–6 und 8)“
 #  - Die MP3-Datei legst du in den Ordner „audio“.
 #    Dateiname kleingeschrieben, ohne Umlaute und Leerzeichen.
 # ================================================================
@@ -84,3 +85,26 @@ Aufgaben wie bei: Quinte auf „wi“
   Was du tust: Die Luft fließt gleichmäßig immer weiter zwischen „i“ und „a“.
   Darauf achten: Nicht die Luft zwischen „i“ und „a“ anhalten, sondern konstant weiter fließen lassen, und zwar bis zum Schluss der Übung.
   Ziel: Die Luft soll auch bei verschiedenen Vokalen gleichmäßig fließen.
+
+
+ÜBUNG: Tonleiter nach unten auf „ja“
+Was wir singen: Sing diese Tonleiter nach unten auf „ja“.
+MP3: tonleiter-ja.mp3
+Aufgaben wie bei: Quinte auf „wi“ (nur 2–6 und 8)
+
+  AUFGABE 11 – Bereich: Stimmsitz Bruststimme
+  Was du tust: Sing seitlich unten in den Bereich unter den Ohren und spüre dabei die Vibration.
+  Darauf achten: Versuche, die Vibration nicht zu verlieren und viel Luft zu benutzen.
+  Hilfe: Lass den Bauch locker.
+  Ziel: In die Brustresonanz singen und die Platzierung für dieses Register sichern.
+
+  AUFGABE 12 – Bereich: Mitten ansingen
+  Was du tust: Konzentriere dich auf das Brustbein und lehne den Ton innerlich an das Brustbein an.
+  Darauf achten: Versuche, die Vibration im Brustraum zu spüren.
+  Hilfe: Stell dir vor, dass der Ton Wärme im Brustkorb ausstrahlt.
+  Ziel: Dem Ton mehr Fülle geben.
+
+  AUFGABE 13 – Bereich: Stütze
+  Was du tust: Konzentriere dich darauf, den Bauch komplett locker zu lassen, sowohl beim Atmen als auch beim Singen.
+  Darauf achten: Lass den Bauch bis in die Leisten los.
+  Ziel: Möglichst viele Bassresonanzen erreichen.

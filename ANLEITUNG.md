@@ -63,7 +63,7 @@ Dann wie oben **„Commit changes“** klicken.
 | `ÜBUNG: …` | Beginnt eine neue Übung. |
 | `Was wir singen: …` | Kurze Beschreibung der Übung. |
 | `MP3: …` | Name der Aufnahme im Ordner `audio`. Genau gleich schreiben! |
-| `Aufgaben wie bei: Quinte auf „wi“` | Übernimmt alle Aufgaben einer anderen Übung, damit du sie nicht doppelt schreiben musst. Neue Aufgaben schreibst du darunter (z. B. ab AUFGABE 9). Gibt es eine Nummer in beiden, gilt deine neue. |
+| `Aufgaben wie bei: Quinte auf „wi“` | Übernimmt alle Aufgaben einer anderen Übung, damit du sie nicht doppelt schreiben musst. Neue Aufgaben schreibst du darunter (z. B. ab AUFGABE 9). Gibt es eine Nummer in beiden, gilt deine neue. Nur einzelne Aufgaben übernehmen: `Aufgaben wie bei: Quinte auf „wi“ (nur 2–6 und 8)` |
 | `AUFGABE 1 – Bereich: …` | Beginnt eine neue Aufgabe. Der Bereich erscheint als farbiges Schild. |
 | `Was du tust:` `Darauf achten:` `Hilfe:` `Ziel:` `Wie oft:` | Die Felder einer Aufgabe. Was nicht passt, lässt du einfach weg. |
 | Eine Zeile **ohne** Doppelpunkt | Gehört noch zum Feld darüber. So kannst du lange Texte über mehrere Zeilen schreiben. |

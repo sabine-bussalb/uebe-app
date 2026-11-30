@@ -98,14 +98,23 @@ function uebungenLesen(text) {
     if (letztesFeld) letztesFeld.ziel[letztesFeld.key] += (letztesFeld.ziel[letztesFeld.key] ? " " : "") + zeile;
   }
 
-  // „Aufgaben wie bei: …“ – die Aufgaben einer anderen Übung vorne übernehmen
+  // „Aufgaben wie bei: …“ – die Aufgaben einer anderen Übung übernehmen.
+  // Mit „(nur 2–6 und 8)“ dahinter werden nur diese Nummern übernommen.
   for (const u of uebungen) {
     if (!u.wieBei) continue;
-    const gesucht = kurzname(u.wieBei.replace(/\.mp3$/i, ""));
+    let name = u.wieBei, nur = null;
+    const klammer = name.match(/\(([^)]*)\)\s*$/);
+    if (klammer) {
+      name = name.slice(0, klammer.index);
+      nur = new Set();
+      for (const [, von, bis] of klammer[1].matchAll(/(\d+)(?:\s*(?:-|–|bis)\s*(\d+))?/g))
+        for (let n = +von; n <= +(bis || von); n++) nur.add(n);
+    }
+    const gesucht = kurzname(name.trim().replace(/\.mp3$/i, ""));
     const quelle = uebungen.find(q => q !== u && (kurzname(q.titel) === gesucht || kurzname(q.mp3.replace(/\.mp3$/i, "")) === gesucht));
     if (!quelle) continue;
     const eigene = new Set(u.aufgaben.map(a => a.nr));
-    const kopien = quelle.aufgaben.filter(a => !eigene.has(a.nr))
+    const kopien = quelle.aufgaben.filter(a => !eigene.has(a.nr) && (!nur || nur.has(a.nr)))
       .map(a => ({ nr: a.nr, bereich: a.bereich, felder: { ...a.felder }, extra: a.extra.map(e => ({ ...e })) }));
     u.aufgaben = kopien.concat(u.aufgaben).sort((x, y) => x.nr - y.nr);
   }
