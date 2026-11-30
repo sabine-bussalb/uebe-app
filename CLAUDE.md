@@ -14,21 +14,84 @@ auf iPhone, iPad, Android und Computer laufen.
 Die App ist im Unterrichtspreis enthalten: vorerst kein
 Bezahlsystem, kein Login.
 
+**Meine Schüler sind ausschließlich Erwachsene, keine Kinder.**
+Aussehen, Sprache und Motivationsideen müssen zu Erwachsenen
+passen: humorvoll und charmant, aber nicht kindlich.
+
+## Name der App (noch zu entscheiden)
+Meine Favoriten: **Singsalabim**, **Trällerei** oder **Träller-App**.
+Auf dem Home-Bildschirm sind nur etwa 12 Buchstaben sichtbar.
+Zeig mir die Namen am besten in einem Entwurf, dann entscheide ich.
+
+## Gestaltung
+- Ansprechend und lustig, nicht bierernst und sachlich.
+- Die Schüler sollen Freude am Üben bekommen und nicht in
+  Langeweile versinken.
+- Mach mir Vorschläge (Entwürfe zum Anschauen), ich entscheide.
+
 ## Version 1: Übungsbibliothek (damit fangen wir an)
-Jede Übung hat:
-- Name
-- Bereich (Atmung, Stütze, Resonanz, Registerausgleich,
-  Artikulation, Höhe)
-- Ziel der Übung
-- „Darauf achten“: 2–3 kurze Punkte
-- Konkrete Aufgabe (z. B. „5 Durchgänge, ab dem 3. ...“)
-- Begleitung: Ich habe meine Übungen als MP3-Aufnahmen. Jede
-  Übung bekommt ihre MP3 mit Abspielknopf. Lege sie in einen
-  Ordner „audio“ und hilf mir, die Dateinamen sinnvoll zu benennen.
+
+### So sind meine Übungen aufgebaut
+- Eine **Übung** ist ein Gesangsmuster mit **einer MP3-Aufnahme**,
+  z. B. „Tonleiter eine Quinte hoch und wieder runter auf ‚wi‘“.
+- Zu jeder Übung gehören **mehrere Aufgaben**, die man
+  nacheinander mit derselben Übung macht.
+- Jede **Aufgabe** gehört zu einem **Bereich** (Atmung, Stütze,
+  Resonanz, Registerausgleich, Artikulation, Höhe). Dieselbe
+  Übung kann also bei mehreren Bereichen auftauchen.
+- Jede Übung bekommt ihre MP3 mit Abspielknopf. Die MP3s liegen
+  im Ordner „audio“. Dateinamen nach der Übung, kleingeschrieben,
+  ohne Umlaute und Leerzeichen, z. B. `quinte-wi.mp3`.
+- Meine Bilder und Vergleiche (z. B. Luftmatratze vs.
+  Blasinstrument) sollen genau so in der App erscheinen.
+
+### Vorlage für mein Konzept
+Ich schreibe meine Übungen nach diesem Muster. Felder, die nicht
+passen, lasse ich weg.
+
+```
+ÜBUNG: Quinte auf „wi“
+Was wir singen: Tonleiter eine Quinte hoch und wieder runter auf „wi“
+MP3: quinte-wi.mp3
+
+  AUFGABE 1 – Bereich: Resonanz
+  Was du tust: Sing deine Zähne an.
+  Darauf achten: Es soll an den Zähnen vibrieren.
+  Wie oft: 3 Durchgänge
+
+  AUFGABE 2 – Bereich: Artikulation
+  Was du tust: Zunge liegt vorne an den Zähnen.
+  Darauf achten: Die Zunge bleibt ganz weich.
+  Wie oft: 3 Durchgänge
+
+  AUFGABE 3 – Bereich: Atmung
+  Was du tust: Achte auf deinen Luftfluss.
+  Darauf achten: Gleichmäßig wie bei einem Blasinstrument
+  (die Töne ändern sich durch die Finger, nicht durchs Pumpen),
+  nicht gepumpt wie beim Aufblasen einer Luftmatratze.
+  Wie oft: 3 Durchgänge
+```
 
 WICHTIG: Die Übungen stehen in einer eigenen, einfachen Datei,
 getrennt vom Programmcode. Ich möchte sie später selbst
 ergänzen und ändern können. Erkläre mir, wie das geht.
+
+## Version 1b: Motivation und Spiele (direkt nach Version 1)
+Ziel: Die Schüler kommen spielerisch in eine Überoutine und
+haben Spaß daran. Alles muss zu Erwachsenen passen.
+Ideen (Wunschliste, Vorschläge willkommen, ich entscheide):
+- **Übe-Serie:** Für jeden Übetag wächst etwas sichtbar.
+- **Joker:** Ein verpasster Tag zerstört nicht gleich die Serie,
+  damit niemand frustriert aufgibt.
+- **Auszeichnungen zum Sammeln,** z. B. „7 Tage am Stück“ oder
+  „Alle Atem-Aufgaben geschafft“.
+- **Übung des Tages:** Die App schlägt per Zufall eine Übung vor.
+- **Kleine Belohnung** nach einer geschafften Aufgabe, z. B.
+  Applaus oder ein witziger Spruch.
+
+Diese Daten (Serie, Auszeichnungen) werden nur auf dem Gerät des
+Schülers gespeichert. Ich sehe sie nicht, und beim Löschen der
+App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
 
 ## Spätere Versionen (noch nicht bauen)
 - Version 2: Persönliche Übepläne je Schüler – Übungen der Woche
@@ -42,6 +105,12 @@ ergänzen und ändern können. Erkläre mir, wie das geht.
   einstellbar – evtl. Teile der Musik-App wiederverwenden),
   Aufnahmefunktion, Übeprotokoll, Notizfeld „Fragen für die
   nächste Stunde“.
+
+## Hinweis zum Projekt
+Das Projekt auf GitHub ist im Moment noch nicht öffentlich.
+Damit die Schüler die App über einen Link öffnen können, muss es
+öffentlich werden. Das machen wir gemeinsam, wenn Version 1 fertig
+ist – vorher fragen.
 
 ## Regeln
 - Keine Noten, Playbacks oder Aufnahmen urheberrechtlich
