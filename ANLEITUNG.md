@@ -73,3 +73,24 @@ Dann wie oben **„Commit changes“** klicken.
 - Du kannst auch eigene Felder erfinden, z. B. `Bild: Stell dir eine Luftmatratze vor.` Die App zeigt sie mit deiner Überschrift an.
 - **Bitte die Nummer einer Aufgabe nicht nachträglich ändern.** Daran merkt sich die App, welche Aufgaben deine Schüler angehakt haben. Neue Aufgaben einfach mit der nächsten Nummer hinten anhängen.
 - Wenn etwas nicht klappt: Schick mir einfach deinen Text, ich trage ihn ein.
+
+---
+
+## 3. Eine Übeliste für einen Schüler zusammenstellen
+
+1. Öffne die App und tippe unten auf **„Alle Übungen“**.
+2. Ganz unten steht klein **„Für Sabine: Übeliste zusammenstellen“**. Tippe darauf.
+   (Tipp: Lege dir diese Seite als eigenes Symbol auf deinen Home-Bildschirm.)
+3. Tippe die Aufgaben an, die der Schüler üben soll.
+4. Tippe auf **„QR-Code zeigen“**.
+5. Der Schüler öffnet **seine** App, tippt auf **„Neue Übungen einscannen“**
+   und hält die Kamera auf deinen Bildschirm. Fertig.
+
+Ist der Schüler nicht da? Dann tippe auf **„Link kopieren“** oder **„Link verschicken“**
+und schick ihm den Link per WhatsApp oder E-Mail.
+
+**Neue Schüler:** Unten auf derselben Seite gibt es einen QR-Code, der nur zur App führt.
+Darunter steht, wie man die App auf den Home-Bildschirm legt.
+
+**Datenschutz:** Im QR-Code und im Link steht nur, welche Aufgaben gemeint sind
+(z. B. „Quinte auf wi, Aufgaben 1, 3 und 7“). Keine Namen, nichts Persönliches.

@@ -28,10 +28,16 @@ Look A „Bühne“: Samtvorhang-Farben (dunkles Aubergine, Weinrot),
 Gold als Akzent, elegante Überschriften-Schrift. Humorvoll, aber
 erwachsen.
 
-## Aufgabenwahl (entschieden, gebaut)
-Schüler haken unter „Alle Übungen“ die Aufgaben an, die sie in
-der Stunde bekommen haben. Unter „Meine Übeliste“ stehen dann nur
-diese. Die Auswahl wird nur auf dem Gerät gespeichert.
+## Übelisten (entschieden, gebaut)
+- Alle Schüler sehen alle Übungen („Alle Übungen“).
+- Sabine stellt auf der Seite „Für Sabine“ (#lehrerin) eine Übeliste
+  zusammen und zeigt einen QR-Code. Der Schüler scannt ihn IN der App
+  („Neue Übungen einscannen“), weil das iPhone Browser und
+  Home-Bildschirm-App getrennt speichert. Alternativ Link verschicken.
+- Im Code/Link steht nur ?plan=quinte-wi.1.3.7 – keine Namen.
+- Geführtes Üben: Aufgabe für Aufgabe; abgehakt wird automatisch,
+  wenn die Aufnahme zu Ende ist; dann „Nochmal singen“ / „Nächste Aufgabe“.
+- Große Schrift und Knöpfe (auch für ältere Schüler).
 
 ## Gestaltung
 - Ansprechend und lustig, nicht bierernst und sachlich.
@@ -122,7 +128,8 @@ App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
   nichts wird bei Google nachgeladen).
 - Die App liest beim Start „uebungen.txt“. Anleitung für Sabine:
   ANLEITUNG.md.
-- Gespeichert auf dem Gerät: gewählte Aufgaben und „heute geschafft“.
+- Gespeichert auf dem Gerät: Übeliste und „heute geschafft“.
+- lib/: QR-Code erzeugen (qrcode-generator, MIT) und lesen (jsQR, Apache 2.0).
 - Aufgaben werden über Übung (MP3-Name) + Aufgabennummer erkannt,
   deshalb Nummern nicht nachträglich ändern.
 

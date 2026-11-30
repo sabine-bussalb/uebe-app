@@ -3,19 +3,20 @@
 
 "use strict";
 
+/* Die Adresse der fertigen App im Internet. Sie steht in den QR-Codes. */
+const APP_ADRESSE = "https://sabine-bussalb.github.io/uebe-app/";
+
 const SPRUECHE = [
-  "Bravo! Irgendwo hat gerade ein Nachbar heimlich applaudiert.",
+  "Irgendwo hat gerade ein Nachbar heimlich applaudiert.",
   "Dein Duschkopf ist ab heute offiziell neidisch.",
   "Standing Ovations, zumindest von der Kaffeemaschine.",
-  "Applaus, Applaus! Bitte keine Blumen auf die Bühne werfen.",
+  "Bitte keine Blumen auf die Bühne werfen.",
   "Callas hätte genickt. Vielleicht. Bestimmt.",
-  "Das war so gut, die Zimmerpflanze hat sich zu dir gedreht.",
-  "Zugabe! Na gut, erst die nächste Aufgabe.",
+  "Die Zimmerpflanze hat sich gerade zu dir gedreht.",
   "Die Stimmbänder bedanken sich und bitten um ein Glas Wasser.",
-  "Notiert: Du bist heute dein eigenes Publikum. Ein begeistertes.",
-  "Ein Ton wie Samt. Gut, sagen wir: wie sehr guter Cord."
+  "Ein Ton wie Samt. Gut, sagen wir: wie sehr guter Cord.",
+  "Das Publikum tobt. Also du. Zu Recht."
 ];
-const ALLES_GESCHAFFT = "Alles für heute geschafft. Verbeugung, bitte!";
 
 /* ---------- Speichern auf dem Gerät ---------- */
 const Speicher = {
@@ -29,7 +30,7 @@ const Speicher = {
 };
 const heute = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
 
-let auswahl = new Set(Speicher.lesen("auswahl", []));
+let meineListe = Speicher.lesen("auswahl", []);          // Aufgaben-Kennungen in Reihenfolge
 function heuteGeschafft() {
   const h = Speicher.lesen("heute", { datum: "", ids: [] });
   return new Set(h.datum === heute() ? h.ids : []);
@@ -37,10 +38,6 @@ function heuteGeschafft() {
 function alsGeschafftMerken(id) {
   const s = heuteGeschafft(); s.add(id);
   Speicher.schreiben("heute", { datum: heute(), ids: [...s] });
-}
-function auswahlUmschalten(id) {
-  auswahl.has(id) ? auswahl.delete(id) : auswahl.add(id);
-  Speicher.schreiben("auswahl", [...auswahl]);
 }
 
 /* ---------- Die Übungsdatei lesen ---------- */
@@ -111,110 +108,316 @@ function uebungenLesen(text) {
   return uebungen;
 }
 
-/* ---------- Anzeige ---------- */
+/* ---------- Übelisten als QR-Code / Link ----------
+   Im Link steht nur, welche Aufgaben gemeint sind, z. B.
+   ...?plan=quinte-wi.1.3.7   (Übung „quinte-wi“, Aufgaben 1, 3 und 7)
+   Keine Namen, nichts Persönliches. */
+function planAlsText(ids) {
+  const nachUebung = new Map();
+  for (const id of ids) {
+    const a = findeAufgabe(id); if (!a) continue;
+    if (!nachUebung.has(a.uebung.id)) nachUebung.set(a.uebung.id, []);
+    nachUebung.get(a.uebung.id).push(a.nr);
+  }
+  return [...nachUebung].map(([u, nrn]) => u + "." + nrn.join(".")).join("_");
+}
+function planLesen(text) {
+  const m = String(text).match(/plan[=-]([a-z0-9._-]+)/i);
+  if (!m) return null;
+  const ids = [];
+  for (const teil of m[1].split("_")) {
+    const [u, ...nrn] = teil.split(".");
+    for (const nr of nrn) if (findeAufgabe(u + "-" + nr)) ids.push(u + "-" + nr);
+  }
+  return ids.length ? ids : null;
+}
+function planUebernehmen(ids) {
+  meineListe = alleAufgaben().map(a => a.id).filter(id => ids.includes(id));   // Reihenfolge wie in der Datei
+  Speicher.schreiben("auswahl", meineListe);
+  Speicher.schreiben("plan-datum", new Date().toISOString());
+  neuerPlanHinweis = true;
+}
+const planLink = ids => APP_ADRESSE + "?plan=" + planAlsText(ids);
+
+/* ---------- Hilfen ---------- */
 const $ = (sel, wo = document) => wo.querySelector(sel);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ansicht = $("#view");
 let UEBUNGEN = [];
+let neuerPlanHinweis = false;
 const alleAufgaben = () => UEBUNGEN.flatMap(u => u.aufgaben);
 const findeAufgabe = id => alleAufgaben().find(a => a.id === id);
+const meineAufgaben = () => meineListe.map(findeAufgabe).filter(Boolean);
+const geladeneSkripte = {};
+function ladeSkript(src) {
+  return geladeneSkripte[src] || (geladeneSkripte[src] = new Promise((ok, fehler) => {
+    const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fehler; document.head.appendChild(s);
+  }));
+}
+const datumText = iso => { try { return new Date(iso).toLocaleDateString("de-DE", { day: "numeric", month: "long" }); } catch (e) { return ""; } };
 
 const PLAY = '<path d="M7 4.5v15l13-7.5z"/>';
 const PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
-function abspieler(u) {
-  if (!u.mp3) return "";
-  return `<div class="player" data-src="audio/${esc(u.mp3)}">
-    <button class="play" type="button" aria-label="Aufnahme abspielen"><svg viewBox="0 0 24 24">${PLAY}</svg></button>
-    <div class="track"><b>Aufnahme</b><div class="bar" role="presentation"><i></i></div><div class="time">0:00</div></div>
-  </div>`;
+const KAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v2H5v4H3zm12 0h6v6h-2V5h-4zM3 15h2v4h4v2H3zm16 0h2v6h-6v-2h4zM7 7h4v4H7zm6 0h4v4h-4zm-6 6h4v4H7zm8 0h2v2h-2zm-2 2h2v2h-2zm2 2h2v-2h-2z"/></svg>';
+
+/* ---------- Startseite: Meine Übungen ---------- */
+function zeigeStart() {
+  const meine = meineAufgaben();
+  if (!meine.length) {
+    ansicht.innerHTML = `<div class="empty">
+      <h1>Willkommen!</h1>
+      <p class="hint">Deine Übungen bekommst du in der Gesangsstunde. Tippe auf den Knopf und halte die Kamera auf den QR-Code.</p>
+      <a class="btn big" href="#scannen">${KAMERA} Übungen einscannen</a>
+      <a class="link" href="#alle">Erst mal alle Übungen ansehen</a></div>`;
+    return;
+  }
+  const geschafft = heuteGeschafft();
+  const n = meine.filter(a => geschafft.has(a.id)).length;
+  const alle = n === meine.length;
+  const datum = Speicher.lesen("plan-datum", "");
+  let html = "";
+  if (neuerPlanHinweis) { html += `<div class="notice">Deine neue Übeliste ist da: ${meine.length} ${meine.length === 1 ? "Aufgabe" : "Aufgaben"}.</div>`; neuerPlanHinweis = false; }
+  html += `<div><div class="crumb">${datum ? "Übeliste vom " + esc(datumText(datum)) : "Deine Übeliste"}</div><h1>Deine Übungen</h1></div>
+    <p class="hint">${alle ? "Alles für heute geschafft. Verbeugung, bitte!" : n ? `Heute schon ${n} von ${meine.length} geschafft.` : `${meine.length} ${meine.length === 1 ? "Aufgabe" : "Aufgaben"} für heute.`}</p>
+    <a class="btn big" href="#ueben-${esc((meine.find(a => !geschafft.has(a.id)) || meine[0]).id)}">${alle ? "Nochmal von vorn üben" : n ? "Weiter üben" : "Jetzt üben"}</a>`;
+  for (const u of UEBUNGEN) {
+    const hier = meine.filter(a => a.uebung === u);
+    if (!hier.length) continue;
+    html += `<section class="card"><h2>${esc(u.titel)}</h2>
+      ${hier.map(a => `<a class="todo ${geschafft.has(a.id) ? "done" : ""}" href="#ueben-${esc(a.id)}">
+        <span class="n" aria-hidden="true">${geschafft.has(a.id) ? "✓" : a.nr}</span>
+        <span class="t">${esc(a.bereich || "Aufgabe " + a.nr)}${geschafft.has(a.id) ? "<small>heute geschafft</small>" : ""}</span></a>`).join("")}
+    </section>`;
+  }
+  html += `<a class="btn ghost" href="#scannen">${KAMERA} Neue Übungen einscannen</a>`;
+  ansicht.innerHTML = html;
 }
 
+/* ---------- Üben: eine Aufgabe nach der anderen ---------- */
+function zeigeUeben(a) {
+  const u = a.uebung;
+  const meine = meineAufgaben();
+  const inListe = meine.indexOf(a);
+  const naechste = inListe >= 0 ? meine[inListe + 1] : null;
+  const felder = FELD_REIHENFOLGE.filter(([k]) => a.felder[k]).map(([k, t]) => [t, a.felder[k]]).concat(a.extra.map(e => [e.name, e.wert]));
+  const schonGeschafft = heuteGeschafft().has(a.id);
+
+  ansicht.innerHTML = `
+    <div><div class="crumb">${inListe >= 0 ? `Aufgabe ${inListe + 1} von ${meine.length}` : esc(u.titel) + " · Aufgabe " + a.nr}</div>
+      <h1>${esc(a.bereich || "Aufgabe " + a.nr)}</h1></div>
+    <section class="card singen">
+      ${u.mp3 ? `<div class="player" data-src="audio/${esc(u.mp3)}">
+        <button class="play" type="button" aria-label="Aufnahme abspielen"><svg viewBox="0 0 24 24">${PLAY}</svg></button>
+        <div class="track"><b>${esc(u.titel)}</b><div class="bar"><i></i></div><div class="time">0:00</div></div></div>` : `<b>${esc(u.titel)}</b>`}
+      <p class="small" id="status">${schonGeschafft ? "✓ Heute schon gesungen. Du kannst gern nochmal." : "Lies die Aufgabe, dann sing mit der Aufnahme mit. Ist sie zu Ende, wird die Aufgabe abgehakt."}</p>
+    </section>
+    <section class="card">
+      ${u.singen ? `<div class="field"><small>Was wir singen</small><span>${esc(u.singen)}</span></div>` : ""}
+      ${felder.map(([k, v]) => `<div class="field"><small>${esc(k)}</small><span>${esc(v)}</span></div>`).join("")}
+    </section>
+    <div class="actionbar" id="fertig" hidden>
+      <div class="applaus"><b>Bravo!</b> <span id="spruch"></span></div>
+      <div class="row">
+        <button type="button" class="btn ghost" id="nochmal">Nochmal singen</button>
+        ${naechste ? `<a class="btn" href="#ueben-${esc(naechste.id)}">Nächste Aufgabe</a>`
+                   : `<a class="btn" href="#start">${inListe >= 0 ? "Fertig für heute" : "Zurück"}</a>`}
+      </div>
+    </div>
+    <a class="link" href="${inListe >= 0 ? "#start" : "#alle"}">← Zur Übersicht</a>`;
+
+  aktuelleAufgabe = a;
+  $("#nochmal").addEventListener("click", () => {
+    $("#fertig").hidden = true;
+    audio.src = "audio/" + u.mp3; audio.currentTime = 0; audio.play().catch(() => {});
+  });
+  // Bei „Nächste Aufgabe“ startet die Aufnahme nicht von selbst – erst lesen, dann singen.
+}
+let aktuelleAufgabe = null;
+function aufnahmeZuEnde() {
+  const a = aktuelleAufgabe;
+  if (!a || !location.hash.startsWith("#ueben-") || $(".player") === null) return;
+  alsGeschafftMerken(a.id);
+  $("#spruch").textContent = SPRUECHE[Math.floor(Math.random() * SPRUECHE.length)];
+  $("#status").textContent = "✓ Geschafft!";
+  const f = $("#fertig"); f.hidden = false;
+  f.classList.remove("pop"); void f.offsetWidth; f.classList.add("pop");
+  f.scrollIntoView({ behavior: "smooth", block: "end" });
+}
+
+/* ---------- Alle Übungen ---------- */
 function zeigeAlle() {
   let html = `<div><h1>Alle Übungen</h1></div>
-    <p class="hint">Hake die Aufgaben an, die du in deiner Stunde bekommen hast. Sie erscheinen dann unter „Meine Übeliste“.</p>`;
+    <p class="hint">Hier findest du alle Übungen. Tippe auf eine Aufgabe, um sie zu üben.</p>`;
   let kat = null;
   for (const u of UEBUNGEN) {
     if (u.kategorie !== kat) { kat = u.kategorie; html += `<div class="cat">${esc(kat)}</div>`; }
     html += `<section class="card"><h2>${esc(u.titel)}</h2>
       ${u.singen ? `<p class="hint">${esc(u.singen)}</p>` : ""}
-      ${abspieler(u)}
-      ${u.aufgaben.map(a => `<button type="button" class="pick" data-id="${esc(a.id)}" aria-pressed="${auswahl.has(a.id)}">
-          <span class="box" aria-hidden="true">${auswahl.has(a.id) ? "✓" : ""}</span>
-          <span class="txt">${a.bereich ? `<span class="area">${esc(a.bereich)}</span>` : ""}
-          <span>Aufgabe ${a.nr}: ${esc(a.felder.tut || "")}</span></span></button>`).join("")}
-    </section>`;
-  }
-  ansicht.innerHTML = html;
-  ansicht.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => {
-    auswahlUmschalten(b.dataset.id);
-    const an = auswahl.has(b.dataset.id);
-    b.setAttribute("aria-pressed", an);
-    $(".box", b).textContent = an ? "✓" : "";
-  }));
-}
-
-function zeigeListe() {
-  const gewaehlt = alleAufgaben().filter(a => auswahl.has(a.id));
-  if (!gewaehlt.length) {
-    ansicht.innerHTML = `<div class="empty"><h1>Deine Übeliste ist noch leer</h1>
-      <p class="hint">Such dir unter „Alle Übungen“ die Aufgaben aus, die du in deiner Stunde bekommen hast.</p>
-      <a class="btn" href="#alle">Aufgaben aussuchen</a></div>`;
-    return;
-  }
-  const geschafft = heuteGeschafft();
-  const n = gewaehlt.filter(a => geschafft.has(a.id)).length;
-  let html = `<div><div class="crumb">Heute</div><h1>Meine Übeliste</h1></div>
-    <p class="hint">${n === gewaehlt.length ? ALLES_GESCHAFFT : `${n} von ${gewaehlt.length} Aufgaben heute geschafft`}</p>`;
-  for (const u of UEBUNGEN) {
-    const meine = u.aufgaben.filter(a => auswahl.has(a.id));
-    if (!meine.length) continue;
-    html += `<section class="card"><h2>${esc(u.titel)}</h2>${abspieler(u)}
-      ${meine.map(a => `<a class="todo ${geschafft.has(a.id) ? "done" : ""}" href="#aufgabe-${esc(a.id)}">
-        <span class="n" aria-hidden="true">${geschafft.has(a.id) ? "✓" : a.nr}</span>
+      ${u.aufgaben.map(a => `<a class="todo" href="#ueben-${esc(a.id)}"><span class="n" aria-hidden="true">${a.nr}</span>
         <span class="t">${esc(a.bereich || "Aufgabe " + a.nr)}<small>${esc(a.felder.tut || "")}</small></span></a>`).join("")}
     </section>`;
   }
-  html += `<p class="hint" style="text-align:center">Neue Aufgaben bekommen? <a href="#alle" style="color:var(--gold)">Auswahl ändern</a></p>`;
+  html += `<a class="link small" href="#lehrerin">Für Sabine: Übeliste zusammenstellen</a>`;
   ansicht.innerHTML = html;
 }
 
-function zeigeAufgabe(a) {
-  const u = a.uebung;
-  const felder = FELD_REIHENFOLGE.filter(([k]) => a.felder[k]).map(([k, titel]) => [titel, a.felder[k]]).concat(a.extra.map(e => [e.name, e.wert]));
-  ansicht.innerHTML = `<div><div class="crumb">${esc(u.titel)} · Aufgabe ${a.nr}</div><h1>${esc(a.bereich || "Aufgabe " + a.nr)}</h1></div>
-    ${u.singen || u.mp3 ? `<section class="card">${u.singen ? `<p class="hint">${esc(u.singen)}</p>` : ""}${abspieler(u)}</section>` : ""}
-    <section class="card">
-      ${felder.map(([k, v]) => `<div class="field"><small>${esc(k)}</small><span>${esc(v)}</span></div>`).join("")}
-    </section>
-    <div class="actionbar">
-      <p class="praise" id="spruch" aria-live="polite"></p>
-      <div class="row"><a class="btn ghost" href="#liste" aria-label="Zurück zur Übeliste">←</a>
-      <button type="button" class="btn" id="geschafft">Geschafft!</button></div>
-    </div>`;
-  $("#geschafft").addEventListener("click", () => {
-    alsGeschafftMerken(a.id);
-    const offen = alleAufgaben().filter(x => auswahl.has(x.id) && !heuteGeschafft().has(x.id));
-    const s = $("#spruch");
-    s.textContent = auswahl.has(a.id) && !offen.length ? ALLES_GESCHAFFT : SPRUECHE[Math.floor(Math.random() * SPRUECHE.length)];
-    s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop");
-    $("#geschafft").textContent = "Geschafft ✓";
-    setTimeout(() => { if (location.hash === "#aufgabe-" + a.id) location.hash = "#liste"; }, 2200);
-  });
+/* ---------- Einscannen ---------- */
+let kameraStrom = null;
+function kameraAus() { if (kameraStrom) { kameraStrom.getTracks().forEach(t => t.stop()); kameraStrom = null; } }
+
+function gefunden(text) {
+  const ids = planLesen(text);
+  if (!ids) { $("#scanstatus").textContent = "Das ist leider kein QR-Code mit Übungen. Versuch es nochmal."; return false; }
+  kameraAus();
+  planUebernehmen(ids);
+  location.hash = "#start";
+  return true;
 }
 
+function zeigeScannen() {
+  ansicht.innerHTML = `<div><h1>Übungen einscannen</h1></div>
+    <p class="hint">Halte die Kamera auf den QR-Code, den dir deine Lehrerin zeigt.</p>
+    <div class="scanner"><video id="video" playsinline muted></video><div class="rahmen"></div></div>
+    <p class="hint" id="scanstatus" aria-live="polite">Kamera wird gestartet …</p>
+    <label class="btn ghost" for="foto">Stattdessen ein Foto vom QR-Code machen</label>
+    <input type="file" id="foto" accept="image/*" capture="environment" hidden>
+    <a class="link" href="#start">← Abbrechen</a>`;
+
+  $("#foto").addEventListener("change", async e => {
+    const datei = e.target.files[0]; if (!datei) return;
+    $("#scanstatus").textContent = "Foto wird gelesen …";
+    await ladeSkript("lib/jsQR.js");
+    const bild = new Image();
+    bild.onload = () => {
+      const c = document.createElement("canvas"), max = 1200, f = Math.min(1, max / Math.max(bild.width, bild.height));
+      c.width = bild.width * f; c.height = bild.height * f;
+      const ctx = c.getContext("2d"); ctx.drawImage(bild, 0, 0, c.width, c.height);
+      const code = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+      if (!code || !gefunden(code.data)) $("#scanstatus").textContent = "Auf dem Foto war kein passender QR-Code zu erkennen. Versuch es nochmal, etwas näher dran.";
+    };
+    bild.src = URL.createObjectURL(datei);
+  });
+
+  (async () => {
+    try {
+      const [strom] = await Promise.all([
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false }),
+        ladeSkript("lib/jsQR.js")
+      ]);
+      if (location.hash !== "#scannen") { strom.getTracks().forEach(t => t.stop()); return; }
+      kameraStrom = strom;
+      const v = $("#video"); v.srcObject = strom; await v.play();
+      $("#scanstatus").textContent = "Suche QR-Code …";
+      const c = document.createElement("canvas"), ctx = c.getContext("2d", { willReadFrequently: true });
+      const suchen = () => {
+        if (!kameraStrom || !document.body.contains(v)) return;
+        if (v.videoWidth) {
+          c.width = v.videoWidth; c.height = v.videoHeight; ctx.drawImage(v, 0, 0);
+          const code = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: "dontInvert" });
+          if (code && gefunden(code.data)) return;
+        }
+        requestAnimationFrame(suchen);
+      };
+      suchen();
+    } catch (e) {
+      $(".scanner").hidden = true;
+      $("#scanstatus").textContent = "Die Kamera lässt sich hier nicht starten. Tippe auf den Knopf darunter und mach einfach ein Foto vom QR-Code.";
+    }
+  })();
+}
+
+/* ---------- Für Sabine: Übeliste zusammenstellen ---------- */
+let lehrerAuswahl = new Set(Speicher.lesen("lehrer-auswahl", []));
+function zeigeLehrerin() {
+  let html = `<div><div class="crumb">Für Sabine</div><h1>Übeliste zusammenstellen</h1></div>
+    <p class="hint">Tippe die Aufgaben an, die dein Schüler üben soll. Dann bekommst du einen QR-Code.</p>`;
+  for (const u of UEBUNGEN) {
+    html += `<section class="card"><h2>${esc(u.titel)}</h2>
+      ${u.aufgaben.map(a => `<button type="button" class="pick" data-id="${esc(a.id)}" aria-pressed="${lehrerAuswahl.has(a.id)}">
+        <span class="box" aria-hidden="true">${lehrerAuswahl.has(a.id) ? "✓" : ""}</span>
+        <span class="txt"><b>${a.nr}. ${esc(a.bereich || "Aufgabe")}</b><span>${esc(a.felder.tut || "")}</span></span></button>`).join("")}
+    </section>`;
+  }
+  html += `<div class="actionbar"><div class="row">
+      <button type="button" class="btn ghost" id="leeren">Leeren</button>
+      <a class="btn" id="zumcode" href="#qrcode">QR-Code zeigen</a></div></div>
+    <section class="card">
+      <h2>Für neue Schüler</h2>
+      <p class="hint">Dieser Code führt nur zur App, ohne Übungen. Gut zum Ausdrucken oder Aufhängen.</p>
+      <a class="btn ghost" href="#qrcode-app">QR-Code zur App zeigen</a>
+    </section>`;
+  ansicht.innerHTML = html;
+  const knopf = () => {
+    const n = lehrerAuswahl.size;
+    $("#zumcode").textContent = n ? `QR-Code zeigen (${n})` : "QR-Code zeigen";
+    $("#zumcode").classList.toggle("aus", !n);
+  };
+  ansicht.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.id;
+    lehrerAuswahl.has(id) ? lehrerAuswahl.delete(id) : lehrerAuswahl.add(id);
+    Speicher.schreiben("lehrer-auswahl", [...lehrerAuswahl]);
+    b.setAttribute("aria-pressed", lehrerAuswahl.has(id)); $(".box", b).textContent = lehrerAuswahl.has(id) ? "✓" : "";
+    knopf();
+  }));
+  $("#leeren").addEventListener("click", () => { lehrerAuswahl.clear(); Speicher.schreiben("lehrer-auswahl", []); zeigeLehrerin(); });
+  knopf();
+}
+
+async function qrBild(text) {
+  await ladeSkript("lib/qrcode.js");
+  const q = qrcode(0, "M"); q.addData(text); q.make();
+  return q.createSvgTag({ cellSize: 8, margin: 4, scalable: true });
+}
+
+async function zeigeQrCode(nurApp) {
+  const ids = alleAufgaben().map(a => a.id).filter(id => lehrerAuswahl.has(id));
+  if (!nurApp && !ids.length) { location.hash = "#lehrerin"; return; }
+  const link = nurApp ? APP_ADRESSE : planLink(ids);
+  const liste = ids.map(findeAufgabe);
+  ansicht.innerHTML = `<div><div class="crumb">Für Sabine</div><h1>${nurApp ? "QR-Code zur App" : "QR-Code für die Übeliste"}</h1></div>
+    <div class="qr" id="qr" aria-label="QR-Code"></div>
+    ${nurApp ? `<section class="card"><h2>So kommt die App aufs Handy</h2>
+        <p class="hint"><b>iPhone:</b> Code mit der Kamera scannen, in Safari öffnen, unten auf Teilen tippen, dann „Zum Home-Bildschirm“.</p>
+        <p class="hint"><b>Android:</b> Code scannen, in Chrome oben rechts auf ⋮ tippen, dann „Zum Startbildschirm hinzufügen“.</p></section>`
+      : `<p class="hint">Der Schüler öffnet seine App, tippt auf <b>„Neue Übungen einscannen“</b> und hält die Kamera auf diesen Code.</p>
+         <section class="card"><h2>Diese Aufgaben sind drin</h2>
+         ${liste.map(a => `<p class="small">${esc(a.uebung.titel)}: ${a.nr}. ${esc(a.bereich)}</p>`).join("")}</section>`}
+    <div class="row wrap">
+      <button type="button" class="btn ghost" id="kopieren">Link kopieren</button>
+      ${navigator.share ? `<button type="button" class="btn ghost" id="teilen">Link verschicken</button>` : ""}
+    </div>
+    <p class="small" id="linkfeld" style="word-break:break-all">${esc(link)}</p>
+    ${nurApp ? "" : `<button type="button" class="btn ghost" id="selbst">Auf diesem Gerät ausprobieren</button>`}
+    <a class="link" href="#lehrerin">← Zurück zur Auswahl</a>`;
+  $("#qr").innerHTML = await qrBild(link);
+  $("#kopieren").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(link); $("#kopieren").textContent = "Kopiert ✓"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("#linkfeld")); getSelection().removeAllRanges(); getSelection().addRange(r); }
+  });
+  if ($("#teilen")) $("#teilen").addEventListener("click", () => navigator.share({ title: "Deine Übungen", text: "Deine Übungen für diese Woche:", url: link }).catch(() => {}));
+  if ($("#selbst")) $("#selbst").addEventListener("click", () => { planUebernehmen(ids); location.hash = "#start"; });
+}
+
+/* ---------- Seitenwechsel ---------- */
 function zeigen() {
-  const h = location.hash.slice(1) || (auswahl.size ? "liste" : "alle");
-  let tab = h === "alle" ? "alle" : "liste";
-  if (h.startsWith("aufgabe-")) {
-    const a = findeAufgabe(h.slice(8));
-    if (a) zeigeAufgabe(a); else zeigeListe();
-  } else if (h === "alle") zeigeAlle();
-  else zeigeListe();
-  for (const t of ["liste", "alle"]) {
+  if (location.hash !== "#scannen") kameraAus();
+  if (!location.hash.startsWith("#ueben-") && !audio.paused) audio.pause();
+  const h = location.hash.slice(1) || "start";
+  let tab = "start";
+  if (h.startsWith("ueben-")) {
+    const a = findeAufgabe(h.slice(6));
+    if (a) { zeigeUeben(a); if (!meineListe.includes(a.id)) tab = "alle"; } else zeigeStart();
+  } else if (h === "alle") { zeigeAlle(); tab = "alle"; }
+  else if (h === "scannen") zeigeScannen();
+  else if (h === "lehrerin") { zeigeLehrerin(); tab = ""; }
+  else if (h === "qrcode") { zeigeQrCode(false); tab = ""; }
+  else if (h === "qrcode-app") { zeigeQrCode(true); tab = ""; }
+  else zeigeStart();
+  for (const t of ["start", "alle"]) {
     const link = $("#tab-" + t);
     if (t === tab) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
   }
-  ansicht.scrollTop = 0;
+  ansicht.scrollTop = 0; window.scrollTo(0, 0);
   abspielerAktualisieren();
 }
 
@@ -230,21 +433,23 @@ function abspielerAktualisieren() {
     $(".play svg", p).innerHTML = laeuft ? PAUSE : PLAY;
     $(".play", p).setAttribute("aria-label", laeuft ? "Pause" : "Aufnahme abspielen");
     $(".bar i", p).style.width = aktiv && audio.duration ? (audio.currentTime / audio.duration * 100) + "%" : "0";
-    $(".time", p).textContent = aktiv ? zeit(audio.currentTime) + (audio.duration ? " / " + zeit(audio.duration) : "") : "0:00";
+    $(".time", p).textContent = aktiv && audio.duration ? zeit(audio.currentTime) + " / " + zeit(audio.duration) : "0:00";
   });
 }
 ansicht.addEventListener("click", e => {
   const p = e.target.closest(".player");
   if (!p) return;
   if (e.target.closest(".play")) {
-    if (p.dataset.src !== aktuelleQuelle()) { audio.src = p.dataset.src; audio.play().catch(() => {}); }
-    else audio.paused ? audio.play().catch(() => {}) : audio.pause();
+    if (p.dataset.src !== aktuelleQuelle()) { audio.src = p.dataset.src; }
+    if (audio.paused) { if (audio.ended) audio.currentTime = 0; $("#fertig") && ($("#fertig").hidden = true); audio.play().catch(() => {}); }
+    else audio.pause();
   } else if (e.target.closest(".bar") && p.dataset.src === aktuelleQuelle() && audio.duration) {
     const r = e.target.closest(".bar").getBoundingClientRect();
     audio.currentTime = (e.clientX - r.left) / r.width * audio.duration;
   }
 });
-["play", "pause", "timeupdate", "loadedmetadata", "ended"].forEach(ev => audio.addEventListener(ev, abspielerAktualisieren));
+["play", "pause", "timeupdate", "loadedmetadata"].forEach(ev => audio.addEventListener(ev, abspielerAktualisieren));
+audio.addEventListener("ended", () => { abspielerAktualisieren(); aufnahmeZuEnde(); });
 
 /* ---------- Start ---------- */
 async function start() {
@@ -256,14 +461,21 @@ async function start() {
     ansicht.innerHTML = `<div class="error">Die Übungen konnten gerade nicht geladen werden. Prüfe deine Internetverbindung und öffne die App noch einmal.</div>`;
     return;
   }
-  // Auswahl aufräumen, falls Aufgaben aus der Datei entfernt wurden
-  const gibt = new Set(alleAufgaben().map(a => a.id));
-  auswahl = new Set([...auswahl].filter(id => gibt.has(id)));
+  // Aufräumen, falls Aufgaben aus der Datei entfernt wurden
+  meineListe = meineListe.filter(id => findeAufgabe(id));
+  lehrerAuswahl = new Set([...lehrerAuswahl].filter(id => findeAufgabe(id)));
+
+  // Mit einem Übelisten-Link geöffnet? Dann Liste übernehmen.
+  const ids = planLesen(location.search);
+  if (ids) {
+    planUebernehmen(ids);
+    history.replaceState(null, "", location.pathname + "#start");
+  }
   window.addEventListener("hashchange", zeigen);
   zeigen();
 }
 start();
 
-if ("serviceWorker" in navigator && location.protocol === "https:") {
+if ("serviceWorker" in navigator && location.protocol === "https:" && location.hostname.endsWith("github.io")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }

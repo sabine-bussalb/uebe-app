@@ -1,4 +1,5 @@
-/* Bussalb Vocal – Look „Bühne“: Samtvorhang, Messing, ein Scheinwerfer von oben. */
+/* Bussalb Vocal – Look „Bühne“: Samtvorhang, Messing, ein Scheinwerfer von oben.
+   Große Schrift und große Knöpfe, damit es jeder bequem bedienen kann. */
 
 @font-face { font-family: "DM Serif Display"; src: url("fonts/dm-serif-display.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
@@ -13,7 +14,7 @@
   --on-gold: #2a1230;
   --card: rgba(255, 240, 220, .07);
   --card-border: rgba(233, 185, 73, .25);
-  --line: rgba(247, 236, 223, .2);
+  --line: rgba(247, 236, 223, .22);
   --tag-fg: #fde7ee;
   --head: "DM Serif Display", Georgia, "Times New Roman", serif;
   --body: "Figtree", -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -21,12 +22,13 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
 body {
   background: var(--velvet-deep);
   color: var(--ink);
   font-family: var(--body);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.45;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
@@ -43,9 +45,9 @@ body {
 
 .appbar {
   flex: none;
-  padding: calc(env(safe-area-inset-top, 0px) + 18px) max(20px, env(safe-area-inset-right, 0px)) 6px max(20px, env(safe-area-inset-left, 0px));
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) max(20px, env(safe-area-inset-right, 0px)) 4px max(20px, env(safe-area-inset-left, 0px));
 }
-.appname { font-family: var(--head); font-size: 26px; color: var(--gold); line-height: 1; }
+.appname { font-family: var(--head); font-size: 24px; color: var(--gold); line-height: 1; }
 
 .view {
   flex: 1;
@@ -53,72 +55,91 @@ body {
   -webkit-overflow-scrolling: touch;
   padding: 8px max(18px, env(safe-area-inset-right, 0px)) 28px max(18px, env(safe-area-inset-left, 0px));
   display: grid;
-  gap: 16px;
+  gap: 18px;
   align-content: start;
   outline: none;
 }
 
-h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; line-height: 1.08; text-wrap: balance; }
-h1 { font-size: 32px; }
-h2 { font-size: 22px; }
-.crumb { font-weight: 700; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
-.hint { font-size: 15px; opacity: .82; margin: 0; }
-.cat { font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 8px 0 -4px; }
-
-.card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 16px; display: grid; gap: 12px; }
-.area { justify-self: start; font-weight: 700; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--wine); color: var(--tag-fg); }
-
-/* Abspieler */
-.player { display: flex; align-items: center; gap: 12px; }
-.play { width: 50px; height: 50px; flex: none; border-radius: 50%; border: none; background: var(--gold); color: var(--on-gold); display: grid; place-items: center; cursor: pointer; }
-.play svg { width: 21px; height: 21px; fill: currentColor; }
-.track { flex: 1; min-width: 0; display: grid; gap: 6px; }
-.track b { font-size: 14px; }
-.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; cursor: pointer; }
-.bar i { display: block; height: 100%; width: 0; background: var(--gold); }
-.time { font-weight: 600; font-size: 12px; opacity: .7; font-variant-numeric: tabular-nums; }
-
-/* Aufgabe auswählen */
-.pick { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; background: transparent; color: var(--ink);
-  border: 0; border-top: 1px solid var(--line); padding: 12px 0 2px; cursor: pointer; font: inherit; font-size: 15px; }
-.pick .box { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--gold); display: grid; place-items: center; color: var(--on-gold); font-weight: 800; }
-.pick[aria-pressed="true"] .box { background: var(--gold); }
-.pick .txt { display: grid; gap: 4px; min-width: 0; }
-
-/* Übeliste */
-.todo { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; text-decoration: none; background: rgba(255, 240, 220, .05);
-  color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; font-weight: 600; font-size: 15px; }
-.todo .n { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; font-size: 13px; }
-.todo.done .n { background: var(--gold); color: var(--on-gold); }
-.todo .t { display: grid; min-width: 0; }
-.todo .t small { font-weight: 400; opacity: .75; font-size: 13px; }
-
-/* Aufgabe */
-.field { display: grid; gap: 2px; }
-.field small { font-weight: 800; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
-.field span { font-size: 16px; line-height: 1.45; white-space: pre-line; }
-.btn { display: inline-grid; place-items: center; font: inherit; font-weight: 700; font-size: 16px; padding: 13px 16px; border-radius: 12px; cursor: pointer;
-  border: 2px solid var(--gold); background: var(--gold); color: var(--on-gold); text-decoration: none; }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-.row { display: flex; gap: 8px; }
-.row .btn { flex: 1; }
-.row .btn.ghost { flex: 0 0 auto; }
-/* Knopfleiste bleibt immer unten sichtbar, auch bei langen Texten */
-.actionbar { position: sticky; bottom: -28px; margin: 0 -18px -28px; padding: 18px 18px 18px; display: grid; gap: 10px;
-  background: linear-gradient(to bottom, rgba(29, 13, 34, 0), var(--velvet-deep) 22px); }
-.praise { font-family: var(--head); font-size: 19px; text-align: center; color: var(--gold); margin: 0; }
-.praise:empty { display: none; }
-.praise.pop { animation: pop .5s ease; }
-@keyframes pop { 0% { transform: scale(.8); opacity: 0 } 60% { transform: scale(1.05) } 100% { transform: scale(1); opacity: 1 } }
-.empty { text-align: center; padding: 36px 8px; display: grid; gap: 14px; justify-items: center; }
+h1, h2 { font-family: var(--head); font-weight: 400; margin: 0; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: 34px; }
+h2 { font-size: 24px; }
+.crumb { font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin-bottom: 4px; }
+.hint { font-size: 18px; opacity: .88; margin: 0; }
+.small { font-size: 16px; opacity: .8; margin: 0; }
+.cat { font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 6px 0 -6px; }
+.notice { background: var(--gold); color: var(--on-gold); font-weight: 700; border-radius: 14px; padding: 14px 16px; }
 .error { background: rgba(138, 47, 77, .35); border: 1px solid var(--wine); border-radius: 12px; padding: 14px; }
 
-/* Menü unten */
-.tabs { flex: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); background: rgba(20, 8, 24, .7);
-  padding-bottom: env(safe-area-inset-bottom, 0px); }
-.tabs a { color: var(--ink); opacity: .6; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 6px 12px; display: grid; justify-items: center; gap: 2px; }
-.tabs a[aria-current="page"] { opacity: 1; color: var(--gold); }
-.tabs svg { width: 23px; height: 23px; fill: currentColor; }
+.card { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 18px; display: grid; gap: 14px; }
 
-button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .praise.pop { animation: none; } }
+/* Knöpfe */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; font: inherit; font-weight: 700; font-size: 19px;
+  padding: 12px 18px; border-radius: 14px; cursor: pointer; border: 2px solid var(--gold); background: var(--gold); color: var(--on-gold);
+  text-decoration: none; text-align: center; }
+.btn svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.btn.big { min-height: 68px; font-size: 21px; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.aus { opacity: .45; }
+.link { color: var(--gold); text-align: center; font-weight: 600; padding: 8px; }
+.row { display: flex; gap: 10px; }
+.row .btn { flex: 1; }
+.row.wrap { flex-wrap: wrap; }
+
+/* Übeliste */
+.todo { display: flex; gap: 14px; align-items: center; width: 100%; text-decoration: none; background: rgba(255, 240, 220, .05);
+  color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-weight: 700; font-size: 18px; min-height: 60px; }
+.todo .n { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; font-size: 16px; }
+.todo.done .n { background: var(--gold); color: var(--on-gold); }
+.todo .t { display: grid; min-width: 0; }
+.todo .t small { font-weight: 400; opacity: .75; font-size: 15px; }
+
+/* Aufgabe */
+.field { display: grid; gap: 3px; }
+.field small { font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.field span { font-size: 19px; line-height: 1.45; }
+.singen { border-color: var(--gold); }
+
+/* Abspieler */
+.player { display: flex; align-items: center; gap: 16px; }
+.play { width: 76px; height: 76px; flex: none; border-radius: 50%; border: none; background: var(--gold); color: var(--on-gold);
+  display: grid; place-items: center; cursor: pointer; box-shadow: 0 6px 20px rgba(233, 185, 73, .3); }
+.play svg { width: 32px; height: 32px; fill: currentColor; }
+.track { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.bar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; cursor: pointer; }
+.bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+.time { font-weight: 600; font-size: 15px; opacity: .75; font-variant-numeric: tabular-nums; }
+
+/* Applaus nach dem Singen – bleibt unten sichtbar */
+.actionbar { position: sticky; bottom: -28px; margin: 0 -18px -10px; padding: 20px 18px 28px; display: grid; gap: 12px;
+  background: linear-gradient(to bottom, rgba(29, 13, 34, 0), var(--velvet-deep) 24px); }
+.applaus { text-align: center; font-size: 18px; }
+.applaus b { display: block; font-family: var(--head); font-weight: 400; font-size: 34px; color: var(--gold); line-height: 1.1; }
+.pop { animation: pop .5s ease; }
+@keyframes pop { 0% { transform: translateY(16px); opacity: 0 } 100% { transform: none; opacity: 1 } }
+
+/* Auswahl für Sabine */
+.pick { display: flex; gap: 14px; align-items: flex-start; text-align: left; width: 100%; background: transparent; color: var(--ink);
+  border: 0; border-top: 1px solid var(--line); padding: 14px 0 4px; cursor: pointer; font: inherit; font-size: 17px; }
+.pick .box { flex: none; width: 32px; height: 32px; border-radius: 9px; border: 2px solid var(--gold); display: grid; place-items: center; color: var(--on-gold); font-weight: 800; }
+.pick[aria-pressed="true"] .box { background: var(--gold); }
+.pick .txt { display: grid; gap: 2px; min-width: 0; }
+.pick .txt span { opacity: .8; font-size: 16px; }
+
+/* QR-Code */
+.qr { background: #fff; border-radius: 18px; padding: 10px; width: 100%; max-width: 340px; justify-self: center; }
+.qr svg { display: block; width: 100%; height: auto; }
+.scanner { position: relative; border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 1; max-width: 100%; }
+.scanner video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rahmen { position: absolute; inset: 18%; border: 4px solid var(--gold); border-radius: 20px; box-shadow: 0 0 0 999px rgba(0, 0, 0, .35); }
+
+.empty { text-align: center; padding: 30px 4px; display: grid; gap: 18px; }
+
+/* Menü unten */
+.tabs { flex: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); background: rgba(20, 8, 24, .75);
+  padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tabs a { color: var(--ink); opacity: .65; text-decoration: none; font-weight: 700; font-size: 15px; padding: 10px 6px 12px; display: grid; justify-items: center; gap: 2px; }
+.tabs a[aria-current="page"] { opacity: 1; color: var(--gold); }
+.tabs svg { width: 26px; height: 26px; fill: currentColor; }
+
+button:focus-visible, a:focus-visible, label:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
