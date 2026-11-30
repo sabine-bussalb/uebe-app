@@ -16,6 +16,8 @@
 #  - „Aufgaben wie bei: …“ unter einer Übung übernimmt alle Aufgaben
 #    einer anderen Übung. Neue Aufgaben schreibst du einfach darunter.
 #    Nur einzelne übernehmen: „Aufgaben wie bei: … (nur 2–6 und 8)“
+#  - „Schwerpunkt: …“ unter einer Übung erscheint als kleines Schild
+#    unter dem Titel, z. B. „Nur Bruststimme“.
 #  - „Zuerst: 11, 12, 13“ unter einer Übung stellt diese Aufgaben an
 #    den Anfang. Die übrigen folgen der Reihe nach.
 #  - Die MP3-Datei legst du in den Ordner „audio“.
@@ -29,6 +31,7 @@ KATEGORIE: Technische Übungen
 ÜBUNG: Quinte auf „wi“
 Was wir singen: Sing diese Tonleiter innerhalb einer Quinte auf „wi“.
 MP3: quinte-wi.mp3
+Schwerpunkt: Mittelstimme · durch alle Register
 
   AUFGABE 1 – Bereich: Resonanz in Mittelstimme und Kopfstimme
   Was du tust: Sing deine Zähne an. Bleib dort, der Ton bewegt sich von alleine.
@@ -76,6 +79,7 @@ MP3: quinte-wi.mp3
 ÜBUNG: Arpeggio auf „wi – a“
 Was wir singen: Sing dieses Arpeggio über eine Quinte auf „wi – a“. Wechsle auf dem obersten Ton achtsam vom Vokal „i“ zum Vokal „a“ und sing auf „a“ wieder abwärts.
 MP3: arpeggio-wi-a.mp3
+Schwerpunkt: Mittelstimme · durch alle Register
 Aufgaben wie bei: Quinte auf „wi“
 
   AUFGABE 9 – Bereich: Vokalausgleich
@@ -92,6 +96,7 @@ Aufgaben wie bei: Quinte auf „wi“
 ÜBUNG: Tonleiter nach unten auf „ja“
 Was wir singen: Sing diese Tonleiter nach unten auf „ja“.
 MP3: tonleiter-ja.mp3
+Schwerpunkt: Nur Bruststimme
 Aufgaben wie bei: Quinte auf „wi“ (nur 2–6 und 8)
 Zuerst: 11, 12, 13
 
@@ -116,13 +121,15 @@ Zuerst: 11, 12, 13
 ÜBUNG: Arpeggio über eine Oktave auf „wi – a“
 Was wir singen: Sing dieses Arpeggio über eine Oktave auf „wi – a“.
 MP3: arpeggio-oktave-wi-a.mp3
+Schwerpunkt: Mittelstimme · durch alle Register
 Aufgaben wie bei: Arpeggio auf „wi – a“ (nur 1–10)
 Aufgaben wie bei: Tonleiter nach unten auf „ja“ (nur 12)
 
 
-ÜBUNG: Mischstimme: Oktavarpeggio auf „jä“
+ÜBUNG: Oktavarpeggio auf „jä“
 Was wir singen: Sing ein Oktavarpeggio auf „jä“.
 MP3: oktavarpeggio-jae.mp3
+Schwerpunkt: Mischstimme
 Aufgaben wie bei: Quinte auf „wi“ (nur 2–7)
 Aufgaben wie bei: Tonleiter nach unten auf „ja“ (nur 12)
 Zuerst: 14, 15, 16

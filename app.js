@@ -64,7 +64,7 @@ function uebungenLesen(text) {
     }
     if (gross.startsWith("ÜBUNG:") || gross.startsWith("UEBUNG:")) {
       const titel = zeile.slice(zeile.indexOf(":") + 1).trim();
-      uebung = { titel, kategorie, singen: "", mp3: "", aufgaben: [] };
+      uebung = { titel, kategorie, singen: "", mp3: "", schwerpunkt: "", aufgaben: [] };
       uebungen.push(uebung); aufgabe = letztesFeld = null; continue;
     }
     if (/^aufgabe\b/i.test(zeile) && uebung) {
@@ -80,6 +80,7 @@ function uebungenLesen(text) {
       if (!aufgabe) {
         if (klein === "mp3") uebung.mp3 = wert;
         else if (klein === "aufgaben wie bei" || klein === "alle aufgaben wie bei") (uebung.wieBei = uebung.wieBei || []).push(wert);
+        else if (klein === "schwerpunkt") uebung.schwerpunkt = wert;
         else if (klein === "zuerst") uebung.zuerst = (wert.match(/\d+/g) || []).map(Number);
         else if (klein === "was wir singen") { uebung.singen = wert; letztesFeld = { ziel: uebung, key: "singen" }; }
         continue;
@@ -189,6 +190,7 @@ function ladeSkript(src) {
 }
 const datumText = iso => { try { return new Date(iso).toLocaleDateString("de-DE", { day: "numeric", month: "long" }); } catch (e) { return ""; } };
 
+const schild = u => u.schwerpunkt ? `<span class="schild">${esc(u.schwerpunkt)}</span>` : "";
 const PLAY = '<path d="M7 4.5v15l13-7.5z"/>';
 const PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
 const KAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v2H5v4H3zm12 0h6v6h-2V5h-4zM3 15h2v4h4v2H3zm16 0h2v6h-6v-2h4zM7 7h4v4H7zm6 0h4v4h-4zm-6 6h4v4H7zm8 0h2v2h-2zm-2 2h2v2h-2zm2 2h2v-2h-2z"/></svg>';
@@ -216,7 +218,7 @@ function zeigeStart() {
   for (const u of UEBUNGEN) {
     const hier = meine.filter(a => a.uebung === u);
     if (!hier.length) continue;
-    html += `<section class="card"><h2>${esc(u.titel)}</h2>
+    html += `<section class="card"><div class="kopf"><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2>${schild(u)}</div>
       ${hier.map(a => `<a class="todo ${geschafft.has(a.id) ? "done" : ""}" href="#ueben-${esc(a.id)}">
         <span class="n" aria-hidden="true">${geschafft.has(a.id) ? "✓" : a.zahl}</span>
         <span class="t">${esc(a.bereich || "Aufgabe " + a.zahl)}${geschafft.has(a.id) ? "<small>heute geschafft</small>" : ""}</span></a>`).join("")}
@@ -241,7 +243,7 @@ function zeigeUeben(a) {
     <section class="card singen">
       ${u.mp3 ? `<div class="player" data-src="audio/${esc(u.mp3)}">
         <button class="play" type="button" aria-label="Aufnahme abspielen"><svg viewBox="0 0 24 24">${PLAY}</svg></button>
-        <div class="track"><b>${esc(u.titel)}</b><div class="bar"><i></i></div><div class="time">0:00</div></div></div>` : `<b>${esc(u.titel)}</b>`}
+        <div class="track"><b>${esc(u.titel)}</b>${schild(u)}<div class="bar"><i></i></div><div class="time">0:00</div></div></div>` : `<b>${esc(u.titel)}</b>`}
       <p class="small" id="status">${schonGeschafft ? "✓ Heute schon gesungen. Du kannst gern nochmal." : "Lies die Aufgabe, dann sing mit der Aufnahme mit. Ist sie zu Ende, wird die Aufgabe abgehakt."}</p>
     </section>
     <section class="card">
@@ -284,7 +286,7 @@ function zeigeAlle() {
   let kat = null;
   for (const u of UEBUNGEN) {
     if (u.kategorie !== kat) { kat = u.kategorie; html += `<div class="cat">${esc(kat)}</div>`; }
-    html += `<section class="card"><div><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2></div>
+    html += `<section class="card"><div class="kopf"><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2>${schild(u)}</div>
       ${u.singen ? `<p class="hint">${esc(u.singen)}</p>` : ""}
       ${u.aufgaben.map(a => `<a class="todo" href="#ueben-${esc(a.id)}"><span class="n" aria-hidden="true">${a.zahl}</span>
         <span class="t">${esc(a.bereich || "Aufgabe " + a.zahl)}<small>${esc(a.felder.tut || "")}</small></span></a>`).join("")}
@@ -365,7 +367,7 @@ function zeigeLehrerin() {
   let html = `<div><div class="crumb">Für Sabine</div><h1>Übeliste zusammenstellen</h1></div>
     <p class="hint">Tippe die Aufgaben an, die dein Schüler üben soll. Dann bekommst du einen QR-Code.</p>`;
   for (const u of UEBUNGEN) {
-    html += `<section class="card"><div><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2></div>
+    html += `<section class="card"><div class="kopf"><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2>${schild(u)}</div>
       ${u.aufgaben.map(a => `<button type="button" class="pick" data-id="${esc(a.id)}" aria-pressed="${lehrerAuswahl.has(a.id)}">
         <span class="box" aria-hidden="true">${lehrerAuswahl.has(a.id) ? "✓" : ""}</span>
         <span class="txt"><b>${a.zahl}. ${esc(a.bereich || "Aufgabe")}</b><span>${esc(a.felder.tut || "")}</span></span></button>`).join("")}

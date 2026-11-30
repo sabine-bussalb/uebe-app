@@ -62,6 +62,7 @@ Dann wie oben **„Commit changes“** klicken.
 | `KATEGORIE: Technische Übungen` | Eine Überschrift, unter der alle folgenden Übungen stehen. Für eine neue Gruppe (z. B. „Aufwärmen“) einfach eine neue KATEGORIE-Zeile schreiben. |
 | `ÜBUNG: …` | Beginnt eine neue Übung. |
 | `Was wir singen: …` | Kurze Beschreibung der Übung. |
+| `Schwerpunkt: Nur Bruststimme` | Ein kleines goldenes Schild unter dem Titel der Übung. |
 | `MP3: …` | Name der Aufnahme im Ordner `audio`. Genau gleich schreiben! |
 | `Aufgaben wie bei: Quinte auf „wi“` | Übernimmt alle Aufgaben einer anderen Übung, damit du sie nicht doppelt schreiben musst. Neue Aufgaben schreibst du darunter (z. B. ab AUFGABE 9). Gibt es eine Nummer in beiden, gilt deine neue. Nur einzelne Aufgaben übernehmen: `Aufgaben wie bei: Quinte auf „wi“ (nur 2–6 und 8)` |
 | `AUFGABE 1 – Bereich: …` | Beginnt eine neue Aufgabe. Der Bereich erscheint als farbiges Schild. |
