@@ -139,7 +139,8 @@ App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
   auch mehrere solche Zeilen.
 - „Zuerst: 14, 15, 16“ stellt Aufgaben einer Übung an den Anfang.
 - „Schwerpunkt: …“ zeigt ein kleines Schild unter dem Übungstitel
-  (Übung 1, 2, 4: Mittelstimme · durch alle Register; 3: Nur Bruststimme;
+  (Übung 1, 2: Mittelstimme und Übergang in die Kopfstimme;
+  3: Nur Bruststimme; 4: Bruststimme, Mittelstimme, Kopfstimme;
   5: Mischstimme).
 
 ## Hinweis zum Projekt
