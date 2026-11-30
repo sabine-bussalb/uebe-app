@@ -28,7 +28,7 @@ Look A „Bühne“: Samtvorhang-Farben (dunkles Aubergine, Weinrot),
 Gold als Akzent, elegante Überschriften-Schrift. Humorvoll, aber
 erwachsen.
 
-## Aufgabenwahl (Vorschlag, noch zu bestätigen)
+## Aufgabenwahl (entschieden, gebaut)
 Schüler haken unter „Alle Übungen“ die Aufgaben an, die sie in
 der Stunde bekommen haben. Unter „Meine Übeliste“ stehen dann nur
 diese. Die Auswahl wird nur auf dem Gerät gespeichert.
@@ -115,6 +115,16 @@ App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
   einstellbar – evtl. Teile der Musik-App wiederverwenden),
   Aufnahmefunktion, Übeprotokoll, Notizfeld „Fragen für die
   nächste Stunde“.
+
+## Stand
+- Version 1 ist gebaut: index.html, style.css, app.js, sw.js,
+  manifest.webmanifest, icons/, fonts/ (Schriften liegen im Projekt,
+  nichts wird bei Google nachgeladen).
+- Die App liest beim Start „uebungen.txt“. Anleitung für Sabine:
+  ANLEITUNG.md.
+- Gespeichert auf dem Gerät: gewählte Aufgaben und „heute geschafft“.
+- Aufgaben werden über Übung (MP3-Name) + Aufgabennummer erkannt,
+  deshalb Nummern nicht nachträglich ändern.
 
 ## Hinweis zum Projekt
 Das Projekt auf GitHub ist im Moment noch nicht öffentlich.

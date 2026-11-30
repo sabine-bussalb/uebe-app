@@ -1,0 +1,120 @@
+/* Bussalb Vocal – Look „Bühne“: Samtvorhang, Messing, ein Scheinwerfer von oben. */
+
+@font-face { font-family: "DM Serif Display"; src: url("fonts/dm-serif-display.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+:root {
+  --velvet: #2a1230;
+  --velvet-deep: #1d0d22;
+  --plum: #4a2347;
+  --wine: #8a2f4d;
+  --gold: #e9b949;
+  --ink: #f7ecdf;
+  --on-gold: #2a1230;
+  --card: rgba(255, 240, 220, .07);
+  --card-border: rgba(233, 185, 73, .25);
+  --line: rgba(247, 236, 223, .2);
+  --tag-fg: #fde7ee;
+  --head: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --body: "Figtree", -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--velvet-deep);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  height: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(120% 60% at 50% 0%, var(--plum) 0%, var(--velvet) 55%, var(--velvet-deep) 100%);
+}
+
+.appbar {
+  flex: none;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) max(20px, env(safe-area-inset-right, 0px)) 6px max(20px, env(safe-area-inset-left, 0px));
+}
+.appname { font-family: var(--head); font-size: 26px; color: var(--gold); line-height: 1; }
+
+.view {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px max(18px, env(safe-area-inset-right, 0px)) 28px max(18px, env(safe-area-inset-left, 0px));
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  outline: none;
+}
+
+h1, h2, h3 { font-family: var(--head); font-weight: 400; margin: 0; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: 32px; }
+h2 { font-size: 22px; }
+.crumb { font-weight: 700; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
+.hint { font-size: 15px; opacity: .82; margin: 0; }
+.cat { font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 8px 0 -4px; }
+
+.card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 16px; display: grid; gap: 12px; }
+.area { justify-self: start; font-weight: 700; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--wine); color: var(--tag-fg); }
+
+/* Abspieler */
+.player { display: flex; align-items: center; gap: 12px; }
+.play { width: 50px; height: 50px; flex: none; border-radius: 50%; border: none; background: var(--gold); color: var(--on-gold); display: grid; place-items: center; cursor: pointer; }
+.play svg { width: 21px; height: 21px; fill: currentColor; }
+.track { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.track b { font-size: 14px; }
+.bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; cursor: pointer; }
+.bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+.time { font-weight: 600; font-size: 12px; opacity: .7; font-variant-numeric: tabular-nums; }
+
+/* Aufgabe auswählen */
+.pick { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; background: transparent; color: var(--ink);
+  border: 0; border-top: 1px solid var(--line); padding: 12px 0 2px; cursor: pointer; font: inherit; font-size: 15px; }
+.pick .box { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--gold); display: grid; place-items: center; color: var(--on-gold); font-weight: 800; }
+.pick[aria-pressed="true"] .box { background: var(--gold); }
+.pick .txt { display: grid; gap: 4px; min-width: 0; }
+
+/* Übeliste */
+.todo { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; text-decoration: none; background: rgba(255, 240, 220, .05);
+  color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; font-weight: 600; font-size: 15px; }
+.todo .n { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; font-size: 13px; }
+.todo.done .n { background: var(--gold); color: var(--on-gold); }
+.todo .t { display: grid; min-width: 0; }
+.todo .t small { font-weight: 400; opacity: .75; font-size: 13px; }
+
+/* Aufgabe */
+.field { display: grid; gap: 2px; }
+.field small { font-weight: 800; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+.field span { font-size: 16px; line-height: 1.45; white-space: pre-line; }
+.btn { display: inline-grid; place-items: center; font: inherit; font-weight: 700; font-size: 16px; padding: 13px 16px; border-radius: 12px; cursor: pointer;
+  border: 2px solid var(--gold); background: var(--gold); color: var(--on-gold); text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.row { display: flex; gap: 8px; }
+.row .btn { flex: 1; }
+.row .btn.ghost { flex: 0 0 auto; }
+.praise { font-family: var(--head); font-size: 19px; text-align: center; color: var(--gold); margin: 0; min-height: 28px; }
+.praise.pop { animation: pop .5s ease; }
+@keyframes pop { 0% { transform: scale(.8); opacity: 0 } 60% { transform: scale(1.05) } 100% { transform: scale(1); opacity: 1 } }
+.empty { text-align: center; padding: 36px 8px; display: grid; gap: 14px; justify-items: center; }
+.error { background: rgba(138, 47, 77, .35); border: 1px solid var(--wine); border-radius: 12px; padding: 14px; }
+
+/* Menü unten */
+.tabs { flex: none; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); background: rgba(20, 8, 24, .7);
+  padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tabs a { color: var(--ink); opacity: .6; text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 6px 12px; display: grid; justify-items: center; gap: 2px; }
+.tabs a[aria-current="page"] { opacity: 1; color: var(--gold); }
+.tabs svg { width: 23px; height: 23px; fill: currentColor; }
+
+button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .praise.pop { animation: none; } }

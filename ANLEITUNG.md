@@ -1,0 +1,75 @@
+# Anleitung: Übungen selbst ändern und ergänzen
+
+Alle Übungen der App stehen in **einer einzigen Datei: `uebungen.txt`**.
+Die Aufnahmen liegen im Ordner **`audio`**.
+Mehr musst du nie anfassen. Alles andere ist das Programm der App.
+
+---
+
+## 1. Einen Text ändern (z. B. einen Tippfehler)
+
+1. Öffne dein Projekt auf github.com (**uebe-app**).
+2. Klicke auf die Datei **`uebungen.txt`**.
+3. Klicke rechts oben auf den **Stift** ✏️ („Edit this file“).
+4. Ändere den Text, ganz normal wie in einem Schreibprogramm.
+5. Klicke rechts oben auf den grünen Knopf **„Commit changes…“**.
+   Das heißt auf Deutsch einfach „Änderungen speichern“.
+6. Im kleinen Fenster noch einmal auf **„Commit changes“** klicken. Fertig.
+
+Nach ein bis zwei Minuten sehen deine Schüler die Änderung in der App.
+
+---
+
+## 2. Eine neue Übung hinzufügen
+
+### Schritt A: Die Aufnahme hochladen
+1. Wandle deine Aufnahme in eine **MP3** um (oder schick sie mir, dann mache ich das).
+2. Gib ihr einen Namen: **kleingeschrieben, ohne Umlaute, ohne Leerzeichen**.
+   Beispiele: `quinte-wi.mp3`, `oktave-ng.mp3`, `lippenflattern.mp3`
+3. Auf github.com den Ordner **`audio`** öffnen.
+4. Rechts oben **„Add file“** → **„Upload files“** klicken.
+5. Die MP3 in das Fenster ziehen und unten auf **„Commit changes“** klicken.
+
+### Schritt B: Den Text eintragen
+Öffne `uebungen.txt` (wie oben bei 1.) und füge am Ende diesen Block ein.
+Ersetze die Beispieltexte durch deine eigenen:
+
+```
+ÜBUNG: Oktave auf „ng“
+Was wir singen: Eine Oktave hoch und runter auf „ng“.
+MP3: oktave-ng.mp3
+
+  AUFGABE 1 – Bereich: Resonanz
+  Was du tust: …
+  Darauf achten: …
+  Hilfe: …
+  Ziel: …
+  Wie oft: 3 Durchgänge
+
+  AUFGABE 2 – Bereich: Atmung
+  Was du tust: …
+  Darauf achten: …
+```
+
+Dann wie oben **„Commit changes“** klicken.
+
+---
+
+## Die Spielregeln der Datei
+
+| Was du schreibst | Was die App daraus macht |
+|---|---|
+| `KATEGORIE: Technische Übungen` | Eine Überschrift, unter der alle folgenden Übungen stehen. Für eine neue Gruppe (z. B. „Aufwärmen“) einfach eine neue KATEGORIE-Zeile schreiben. |
+| `ÜBUNG: …` | Beginnt eine neue Übung. |
+| `Was wir singen: …` | Kurze Beschreibung der Übung. |
+| `MP3: …` | Name der Aufnahme im Ordner `audio`. Genau gleich schreiben! |
+| `AUFGABE 1 – Bereich: …` | Beginnt eine neue Aufgabe. Der Bereich erscheint als farbiges Schild. |
+| `Was du tust:` `Darauf achten:` `Hilfe:` `Ziel:` `Wie oft:` | Die Felder einer Aufgabe. Was nicht passt, lässt du einfach weg. |
+| Eine Zeile **ohne** Doppelpunkt | Gehört noch zum Feld darüber. So kannst du lange Texte über mehrere Zeilen schreiben. |
+| Eine Zeile, die mit `#` beginnt | Eine Notiz nur für dich. Die App zeigt sie nicht an. |
+
+**Gut zu wissen:**
+- Die Einrückung (Leerzeichen am Zeilenanfang) ist egal. Sie macht es nur übersichtlicher.
+- Du kannst auch eigene Felder erfinden, z. B. `Bild: Stell dir eine Luftmatratze vor.` Die App zeigt sie mit deiner Überschrift an.
+- **Bitte die Nummer einer Aufgabe nicht nachträglich ändern.** Daran merkt sich die App, welche Aufgaben deine Schüler angehakt haben. Neue Aufgaben einfach mit der nächsten Nummer hinten anhängen.
+- Wenn etwas nicht klappt: Schick mir einfach deinen Text, ich trage ihn ein.
