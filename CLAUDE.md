@@ -19,7 +19,9 @@ Aussehen, Sprache und Motivationsideen müssen zu Erwachsenen
 passen: humorvoll und charmant, aber nicht kindlich.
 
 ## Name der App (noch zu entscheiden)
-Meine Favoriten: **Singsalabim**, **Trällerei** oder **Träller-App**.
+Meine Favoriten: **Singsalabine** (Wortspiel mit meinem Namen
+Sabine – gefällt mir besonders), **Singsalabim**, **Trällerei**
+oder **Träller-App**.
 Auf dem Home-Bildschirm sind nur etwa 12 Buchstaben sichtbar.
 Zeig mir die Namen am besten in einem Entwurf, dann entscheide ich.
 
