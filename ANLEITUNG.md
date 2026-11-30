@@ -72,6 +72,10 @@ Dann wie oben **„Commit changes“** klicken.
 **Gut zu wissen:**
 - Die Einrückung (Leerzeichen am Zeilenanfang) ist egal. Sie macht es nur übersichtlicher.
 - Du kannst auch eigene Felder erfinden, z. B. `Bild: Stell dir eine Luftmatratze vor.` Die App zeigt sie mit deiner Überschrift an.
+- **Nummern:** In der Datei benutzt du deine eigenen Aufgaben-Nummern (Aufgabe 3 ist immer „Luftfluss“).
+  Die Schüler sehen davon nichts: In der App fängt jede Übung bei Aufgabe 1 an, und die Übungen
+  sind der Reihe nach durchnummeriert (Übung 1, Übung 2 …).
+- Mehrere Zeilen „Aufgaben wie bei: …“ untereinander sind erlaubt, z. B. Aufgaben aus zwei Übungen.
 - **Bitte die Nummer einer Aufgabe nicht nachträglich ändern.** Daran merkt sich die App, welche Aufgaben deine Schüler angehakt haben. Neue Aufgaben einfach mit der nächsten Nummer hinten anhängen.
 - Wenn etwas nicht klappt: Schick mir einfach deinen Text, ich trage ihn ein.
 

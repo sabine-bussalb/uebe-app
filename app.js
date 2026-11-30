@@ -79,7 +79,7 @@ function uebungenLesen(text) {
       const name = m[1].trim(), wert = m[2].trim(), klein = name.toLowerCase();
       if (!aufgabe) {
         if (klein === "mp3") uebung.mp3 = wert;
-        else if (klein === "aufgaben wie bei" || klein === "alle aufgaben wie bei") uebung.wieBei = wert;
+        else if (klein === "aufgaben wie bei" || klein === "alle aufgaben wie bei") (uebung.wieBei = uebung.wieBei || []).push(wert);
         else if (klein === "was wir singen") { uebung.singen = wert; letztesFeld = { ziel: uebung, key: "singen" }; }
         continue;
       }
@@ -100,9 +100,9 @@ function uebungenLesen(text) {
 
   // „Aufgaben wie bei: …“ – die Aufgaben einer anderen Übung übernehmen.
   // Mit „(nur 2–6 und 8)“ dahinter werden nur diese Nummern übernommen.
-  for (const u of uebungen) {
-    if (!u.wieBei) continue;
-    let name = u.wieBei, nur = null;
+  // Es darf mehrere solche Zeilen geben, z. B. Aufgaben aus zwei Übungen.
+  for (const u of uebungen) for (const wieBei of u.wieBei || []) {
+    let name = wieBei, nur = null;
     const klammer = name.match(/\(([^)]*)\)\s*$/);
     if (klammer) {
       name = name.slice(0, klammer.index);
@@ -125,7 +125,10 @@ function uebungenLesen(text) {
     while (vergeben.has(id)) id += "-2";
     vergeben.add(id);
     u.id = id;
-    for (const a of u.aufgaben) { a.id = id + "-" + a.nr; a.uebung = u; }
+    u.zahl = uebungen.indexOf(u) + 1;
+    // a.nr = Sabines Nummer (bleibt fest, steht im QR-Code)
+    // a.zahl = die Nummer, die Schüler sehen: in jeder Übung neu ab 1
+    u.aufgaben.forEach((a, i) => { a.id = id + "-" + a.nr; a.uebung = u; a.zahl = i + 1; });
   }
   return uebungen;
 }
@@ -207,8 +210,8 @@ function zeigeStart() {
     if (!hier.length) continue;
     html += `<section class="card"><h2>${esc(u.titel)}</h2>
       ${hier.map(a => `<a class="todo ${geschafft.has(a.id) ? "done" : ""}" href="#ueben-${esc(a.id)}">
-        <span class="n" aria-hidden="true">${geschafft.has(a.id) ? "✓" : a.nr}</span>
-        <span class="t">${esc(a.bereich || "Aufgabe " + a.nr)}${geschafft.has(a.id) ? "<small>heute geschafft</small>" : ""}</span></a>`).join("")}
+        <span class="n" aria-hidden="true">${geschafft.has(a.id) ? "✓" : a.zahl}</span>
+        <span class="t">${esc(a.bereich || "Aufgabe " + a.zahl)}${geschafft.has(a.id) ? "<small>heute geschafft</small>" : ""}</span></a>`).join("")}
     </section>`;
   }
   html += `<a class="btn ghost" href="#scannen">${KAMERA} Neue Übungen einscannen</a>`;
@@ -225,8 +228,8 @@ function zeigeUeben(a) {
   const schonGeschafft = heuteGeschafft().has(a.id);
 
   ansicht.innerHTML = `
-    <div><div class="crumb">${inListe >= 0 ? `Aufgabe ${inListe + 1} von ${meine.length}` : esc(u.titel) + " · Aufgabe " + a.nr}</div>
-      <h1>${esc(a.bereich || "Aufgabe " + a.nr)}</h1></div>
+    <div><div class="crumb">${inListe >= 0 ? `Aufgabe ${inListe + 1} von ${meine.length}` : esc(u.titel) + " · Aufgabe " + a.zahl}</div>
+      <h1>${esc(a.bereich || "Aufgabe " + a.zahl)}</h1></div>
     <section class="card singen">
       ${u.mp3 ? `<div class="player" data-src="audio/${esc(u.mp3)}">
         <button class="play" type="button" aria-label="Aufnahme abspielen"><svg viewBox="0 0 24 24">${PLAY}</svg></button>
@@ -273,10 +276,10 @@ function zeigeAlle() {
   let kat = null;
   for (const u of UEBUNGEN) {
     if (u.kategorie !== kat) { kat = u.kategorie; html += `<div class="cat">${esc(kat)}</div>`; }
-    html += `<section class="card"><h2>${esc(u.titel)}</h2>
+    html += `<section class="card"><div><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2></div>
       ${u.singen ? `<p class="hint">${esc(u.singen)}</p>` : ""}
-      ${u.aufgaben.map(a => `<a class="todo" href="#ueben-${esc(a.id)}"><span class="n" aria-hidden="true">${a.nr}</span>
-        <span class="t">${esc(a.bereich || "Aufgabe " + a.nr)}<small>${esc(a.felder.tut || "")}</small></span></a>`).join("")}
+      ${u.aufgaben.map(a => `<a class="todo" href="#ueben-${esc(a.id)}"><span class="n" aria-hidden="true">${a.zahl}</span>
+        <span class="t">${esc(a.bereich || "Aufgabe " + a.zahl)}<small>${esc(a.felder.tut || "")}</small></span></a>`).join("")}
     </section>`;
   }
   html += `<a class="link small" href="#lehrerin">Für Sabine: Übeliste zusammenstellen</a>`;
@@ -354,10 +357,10 @@ function zeigeLehrerin() {
   let html = `<div><div class="crumb">Für Sabine</div><h1>Übeliste zusammenstellen</h1></div>
     <p class="hint">Tippe die Aufgaben an, die dein Schüler üben soll. Dann bekommst du einen QR-Code.</p>`;
   for (const u of UEBUNGEN) {
-    html += `<section class="card"><h2>${esc(u.titel)}</h2>
+    html += `<section class="card"><div><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2></div>
       ${u.aufgaben.map(a => `<button type="button" class="pick" data-id="${esc(a.id)}" aria-pressed="${lehrerAuswahl.has(a.id)}">
         <span class="box" aria-hidden="true">${lehrerAuswahl.has(a.id) ? "✓" : ""}</span>
-        <span class="txt"><b>${a.nr}. ${esc(a.bereich || "Aufgabe")}</b><span>${esc(a.felder.tut || "")}</span></span></button>`).join("")}
+        <span class="txt"><b>${a.zahl}. ${esc(a.bereich || "Aufgabe")}</b><span>${esc(a.felder.tut || "")}</span></span></button>`).join("")}
     </section>`;
   }
   html += `<div class="actionbar"><div class="row">
@@ -403,7 +406,7 @@ async function zeigeQrCode(nurApp) {
         <p class="hint"><b>Android:</b> Code scannen, in Chrome oben rechts auf ⋮ tippen, dann „Zum Startbildschirm hinzufügen“.</p></section>`
       : `<p class="hint">Der Schüler öffnet seine App, tippt auf <b>„Neue Übungen einscannen“</b> und hält die Kamera auf diesen Code.</p>
          <section class="card"><h2>Diese Aufgaben sind drin</h2>
-         ${liste.map(a => `<p class="small">${esc(a.uebung.titel)}: ${a.nr}. ${esc(a.bereich)}</p>`).join("")}</section>`}
+         ${liste.map(a => `<p class="small">Übung ${a.uebung.zahl} „${esc(a.uebung.titel)}“, Aufgabe ${a.zahl}: ${esc(a.bereich)}</p>`).join("")}</section>`}
     <div class="row wrap">
       <button type="button" class="btn ghost" id="kopieren">Link kopieren</button>
       ${navigator.share ? `<button type="button" class="btn ghost" id="teilen">Link verschicken</button>` : ""}

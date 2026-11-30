@@ -130,8 +130,13 @@ App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
   ANLEITUNG.md.
 - Gespeichert auf dem Gerät: Übeliste und „heute geschafft“.
 - lib/: QR-Code erzeugen (qrcode-generator, MIT) und lesen (jsQR, Apache 2.0).
-- Aufgaben werden über Übung (MP3-Name) + Aufgabennummer erkannt,
+- Aufgaben werden über Übung (MP3-Name) + Sabines Aufgabennummer erkannt,
   deshalb Nummern nicht nachträglich ändern.
+- Nummern (entschieden): In der Datei stehen Sabines feste Nummern.
+  Schüler sehen „Übung 1, 2, 3 …“ (Reihenfolge in der Datei) und in jeder
+  Übung „Aufgabe 1, 2, 3 …“ neu ab 1.
+- „Aufgaben wie bei: <Übung> (nur 2–6 und 8)“ übernimmt Aufgaben,
+  auch mehrere solche Zeilen.
 
 ## Hinweis zum Projekt
 Das Projekt auf GitHub ist im Moment noch nicht öffentlich.
