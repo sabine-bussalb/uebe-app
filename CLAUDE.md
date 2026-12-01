@@ -23,6 +23,12 @@ passen: humorvoll und charmant, aber nicht kindlich.
 - Auf dem Home-Bildschirm (unter dem Symbol): **Bussalb**
   (dort passen nur etwa 12 Zeichen)
 
+## App-Symbol (entschieden)
+Geschwungenes goldenes B (Schrift Parisienne), dahinter ein halb
+durchsichtiger goldener Notenschlüssel (Noto Music), auf lila Samt,
+mit viel Samt drumherum (Zeichen auf 74 % verkleinert).
+Dateien: icons/icon-512.png, icon-192.png, icon-180.png, favicon-64.png.
+
 ## Aussehen (entschieden)
 Look A „Bühne“: Samtvorhang-Farben (dunkles Aubergine, Weinrot),
 Gold als Akzent, elegante Überschriften-Schrift. Humorvoll, aber
@@ -154,10 +160,10 @@ App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
   5: Mischstimme).
 
 ## Hinweis zum Projekt
-Das Projekt auf GitHub ist im Moment noch nicht öffentlich.
-Damit die Schüler die App über einen Link öffnen können, muss es
-öffentlich werden. Das machen wir gemeinsam, wenn Version 1 fertig
-ist – vorher fragen.
+Das Projekt ist öffentlich und online (GitHub Pages aus „main“):
+https://sabine-bussalb.github.io/uebe-app/
+Änderungen gehen erst online, wenn sie in „main“ landen. Sabine vorher
+Bescheid geben.
 
 ## Regeln
 - Keine Noten, Playbacks oder Aufnahmen urheberrechtlich
