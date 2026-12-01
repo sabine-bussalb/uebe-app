@@ -86,9 +86,10 @@ Dann wie oben **„Commit changes“** klicken.
 
 ## 3. Übeliste und Freischaltung für einen Schüler
 
-**Einmalig pro Gerät (Mac, iPad, Handy):** Öffne
-**https://sabine-bussalb.github.io/uebe-app/#lehrerin** und füge den Text aus deiner
-**Schlüssel-Datei** ein. Danach ist dieses Gerät „dein“ Gerät: Die App ist dort immer
+**Einmalig pro Gerät (Mac, iPad, Handy) und pro App-Symbol:** Öffne die App und tippe auf dem
+Willkommen-Bildschirm unten auf **„Für Sabine: Gerät einrichten“** (oder öffne
+**https://sabine-bussalb.github.io/uebe-app/#lehrerin**). Füge den Schlüssel ein
+(steht in „Passwörter“ unter „Bussalb Vocal Schlüssel“, Feld Notizen). Danach ist dieses Gerät „dein“ Gerät: Die App ist dort immer
 freigeschaltet, und unter „Alle Übungen“ erscheint ganz unten „Für Sabine: Übeliste zusammenstellen“.
 
 **Die Schlüssel-Datei gut aufheben und niemandem geben.** Wer sie hat, kann die App freischalten.

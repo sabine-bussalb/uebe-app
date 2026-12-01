@@ -93,6 +93,7 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, Menlo, monospace; color: va
 .punkt { width: 14px; height: 14px; border-radius: 50%; background: #ff5a6e; flex: none; animation: puls 1.2s ease-in-out infinite; }
 @keyframes puls { 50% { opacity: .3; } }
 .link { color: var(--gold); text-align: center; font-weight: 600; padding: 8px; }
+.leise-link { opacity: .55; font-weight: 400; margin-top: 18px; }
 .row { display: flex; gap: 10px; }
 .row .btn { flex: 1; }
 .row.wrap { flex-wrap: wrap; }

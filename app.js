@@ -265,7 +265,8 @@ function zeigeStart() {
       <h1>Willkommen!</h1>
       <p class="hint">Deine Übungen bekommst du in der Gesangsstunde. Tippe auf den Knopf und halte die Kamera auf den QR-Code.</p>
       <a class="btn big" href="#scannen">${KAMERA} Übungen einscannen</a>
-      <a class="link" href="#alle">Erst mal alle Übungen ansehen</a></div>`;
+      <a class="link" href="#alle">Erst mal alle Übungen ansehen</a>
+      ${istSabine() ? `<a class="btn ghost" href="#lehrerin">Für Sabine: Übeliste zusammenstellen</a>` : ""}</div>`;
     hinweis = "";
     return;
   }
@@ -289,6 +290,7 @@ function zeigeStart() {
     </section>`;
   }
   html += `<a class="btn ghost" href="#scannen">${KAMERA} Neue Übungen einscannen</a>`;
+  if (istSabine()) html += `<a class="btn ghost" href="#lehrerin">Für Sabine: Übeliste zusammenstellen</a>`;
   ansicht.innerHTML = html;
 }
 
@@ -307,7 +309,9 @@ function zeigeGesperrt() {
       <p class="hint">Scanne in deiner nächsten Gesangsstunde einfach einen neuen Code, dann geht es weiter. Fragen? Melde dich gern bei Sabine.</p>`
     : `<h1>Willkommen!</h1>
       <p class="hint">Die App wird in deiner Gesangsstunde freigeschaltet. Tippe auf den Knopf und halte die Kamera auf den QR-Code, den dir Sabine zeigt.</p>`}
-    <a class="btn big" href="#scannen">${KAMERA} Code einscannen</a></div>`;  hinweis = "";
+    <a class="btn big" href="#scannen">${KAMERA} Code einscannen</a>
+    <a class="link small leise-link" href="#lehrerin">Für Sabine: Gerät einrichten</a></div>`;
+  hinweis = "";
 }
 
 /* ---------- Üben: eine Aufgabe nach der anderen ---------- */
@@ -568,7 +572,8 @@ function zeigeEinrichten() {
       <button type="button" class="btn" id="einrichten">Gerät einrichten</button>
       <p class="small" id="einrichtstatus" aria-live="polite"></p>
     </section>
-    <p class="small">Der Schlüssel bleibt nur auf diesem Gerät. Gib ihn niemandem weiter, denn wer ihn hat, kann die App freischalten.</p>`;
+    <p class="small">Der Schlüssel bleibt nur auf diesem Gerät. Gib ihn niemandem weiter, denn wer ihn hat, kann die App freischalten.</p>
+    <a class="link" href="#start">← Zurück</a>`;
   $("#einrichten").addEventListener("click", async () => {
     const st = $("#einrichtstatus");
     try {
