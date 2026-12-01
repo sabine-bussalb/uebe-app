@@ -84,21 +84,33 @@ Dann wie oben **„Commit changes“** klicken.
 
 ---
 
-## 3. Eine Übeliste für einen Schüler zusammenstellen
+## 3. Übeliste und Freischaltung für einen Schüler
 
-1. Öffne die App und tippe unten auf **„Alle Übungen“**.
-2. Ganz unten steht klein **„Für Sabine: Übeliste zusammenstellen“**. Tippe darauf.
-   (Tipp: Lege dir diese Seite als eigenes Symbol auf deinen Home-Bildschirm.)
-3. Tippe die Aufgaben an, die der Schüler üben soll.
-4. Tippe auf **„QR-Code zeigen“**.
-5. Der Schüler öffnet **seine** App, tippt auf **„Neue Übungen einscannen“**
-   und hält die Kamera auf deinen Bildschirm. Fertig.
+**Einmalig pro Gerät (Mac, iPad, Handy):** Öffne
+**https://sabine-bussalb.github.io/uebe-app/#lehrerin** und füge den Text aus deiner
+**Schlüssel-Datei** ein. Danach ist dieses Gerät „dein“ Gerät: Die App ist dort immer
+freigeschaltet, und unter „Alle Übungen“ erscheint ganz unten „Für Sabine: Übeliste zusammenstellen“.
 
-Ist der Schüler nicht da? Dann tippe auf **„Link kopieren“** oder **„Link verschicken“**
-und schick ihm den Link per WhatsApp oder E-Mail.
+**Die Schlüssel-Datei gut aufheben und niemandem geben.** Wer sie hat, kann die App freischalten.
+Geht sie verloren, kann ich einen neuen Schlüssel machen (dann gelten alte Codes nicht mehr).
 
-**Neue Schüler:** Unten auf derselben Seite gibt es einen QR-Code, der nur zur App führt.
-Darunter steht, wie man die App auf den Home-Bildschirm legt.
+**In jeder Stunde:**
+1. Öffne „Für Sabine“.
+2. Wähle oben **Monatsabo** oder **Zehnerkarte**.
+   - Monatsabo: freigeschaltet bis Ende des nächsten Monats
+   - Zehnerkarte: freigeschaltet für 4 Wochen ab heute
+3. Tippe die Aufgaben an und dann **„QR-Code zeigen“**.
+   Bleibt die Übeliste gleich: **„Nur verlängern“**.
+4. Der Schüler öffnet **seine** App, tippt auf **„Neue Übungen einscannen“** und hält die
+   Kamera auf deinen Bildschirm. Fertig.
 
-**Datenschutz:** Im QR-Code und im Link steht nur, welche Aufgaben gemeint sind
-(z. B. „Quinte auf wi, Aufgaben 1, 3 und 7“). Keine Namen, nichts Persönliches.
+Ist der Schüler nicht da? Dann tippe auf **„Link kopieren“** oder **„Link verschicken“**.
+
+**Hört ein Schüler auf**, bekommt er keinen neuen Code mehr. Die App sperrt sich dann von selbst,
+sobald die Freischaltung abgelaufen ist. Eine Woche vorher sieht er einen Hinweis.
+
+**Neue Schüler:** Das Blatt `QR-Code-zum-Ausdrucken.pdf` führt zur App. Ohne deinen Code
+zeigt die App nur „Willkommen! Die App wird in deiner Gesangsstunde freigeschaltet“.
+
+**Datenschutz:** Im QR-Code steht nur, welche Aufgaben gemeint sind und bis wann die App
+freigeschaltet ist. Keine Namen, nichts Persönliches.

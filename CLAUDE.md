@@ -36,7 +36,8 @@ erwachsen.
 
 ## Übelisten (entschieden, gebaut)
 - Alle Schüler sehen alle Übungen („Alle Übungen“).
-- Sabine stellt auf der Seite „Für Sabine“ (#lehrerin) eine Übeliste
+- Sabine stellt auf der Seite „Für Sabine“ (#lehrerin, Link nur auf
+  ihren eingerichteten Geräten sichtbar) eine Übeliste
   zusammen und zeigt einen QR-Code. Der Schüler scannt ihn IN der App
   („Neue Übungen einscannen“), weil das iPhone Browser und
   Home-Bildschirm-App getrennt speichert. Alternativ Link verschicken.
@@ -44,6 +45,21 @@ erwachsen.
 - Geführtes Üben: Aufgabe für Aufgabe; abgehakt wird automatisch,
   wenn die Aufnahme zu Ende ist; dann „Nochmal singen“ / „Nächste Aufgabe“.
 - Große Schrift und Knöpfe (auch für ältere Schüler).
+
+## Freischaltung (entschieden, gebaut)
+- Die App ist nur nutzbar mit einem gültigen QR-Code/Link von Sabine.
+  Ohne Code oder nach Ablauf: Sperrseite („Willkommen!“ / „Vorhang zu“).
+- Monatsabo: frei bis Ende des nächsten Monats. Zehnerkarte: 4 Wochen
+  ab dem Tag des Codes. Keine Schonfrist; 7 Tage vorher ein Hinweis.
+- Code: ?plan=…&bis=JJJJ-MM-TT&sig=… – Unterschrift (ECDSA P-256).
+  Der öffentliche Prüfschlüssel steht in app.js (PRUEF_SCHLUESSEL).
+  Den GEHEIMEN Schlüssel hat nur Sabine (Schlüssel-Datei); er wird auf
+  ihrer Seite „Für Sabine“ einmal pro Gerät eingefügt und liegt dann nur
+  im Speicher dieses Geräts. NIE ins Projekt legen.
+- „Nur verlängern“: Code ohne Übeliste, verlängert nur die Freischaltung.
+- Freischaltung wird nie verkürzt (es gilt das spätere Datum).
+- Ein Schloss, kein Tresor: Texte und MP3s sind auf GitHub öffentlich.
+- Bisher hat noch niemand die App; zuerst testen zwei Schüler.
 
 ## Sich selbst aufnehmen (entschieden, gebaut)
 - Sabines MP3s sind reine Klavierbegleitung (sie singt nicht mit),

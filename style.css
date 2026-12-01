@@ -68,6 +68,10 @@ h2 { font-size: 24px; }
 .small { font-size: 16px; opacity: .8; margin: 0; }
 .cat { font-weight: 800; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 6px 0 -6px; }
 .notice { background: var(--gold); color: var(--on-gold); font-weight: 700; border-radius: 14px; padding: 14px 16px; }
+.notice.leise { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); font-weight: 600; }
+.art[aria-checked="true"] { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
+textarea { width: 100%; font: 14px/1.4 ui-monospace, Menlo, monospace; color: var(--ink); background: rgba(0, 0, 0, .25);
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px; resize: vertical; }
 .error { background: rgba(138, 47, 77, .35); border: 1px solid var(--wine); border-radius: 12px; padding: 14px; }
 
 .kopf { display: grid; gap: 6px; justify-items: start; }

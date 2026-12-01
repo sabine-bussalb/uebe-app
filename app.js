@@ -169,16 +169,78 @@ function planUebernehmen(ids) {
   meineListe = alleAufgaben().map(a => a.id).filter(id => ids.includes(id));   // Reihenfolge wie in der Datei
   Speicher.schreiben("auswahl", meineListe);
   Speicher.schreiben("plan-datum", new Date().toISOString());
-  neuerPlanHinweis = true;
+  hinweis = "Deine neue Übeliste ist da: " + meineListe.length + (meineListe.length === 1 ? " Aufgabe." : " Aufgaben.");
 }
-const planLink = ids => APP_ADRESSE + "?plan=" + planAlsText(ids);
+
+/* ---------- Freischaltung ----------
+   Ein QR-Code von Sabine enthält „bis“ (Datum) und eine Unterschrift („sig“).
+   Die Unterschrift kann nur Sabine mit ihrem geheimen Schlüssel erzeugen;
+   die App prüft sie mit dem öffentlichen Teil unten. */
+const PRUEF_SCHLUESSEL = {"kty":"EC","crv":"P-256","x":"O3QiLgv_YPbiojH0bF9lhhpbhOhMFgCZh98fqa3wkfQ","y":"_qlPN_BytMWl2Q4eCrogknO1PoAw1pvw023g8I8QSL8"};
+const ZEHNERKARTE_TAGE = 28;      // Zehnerkarte: 4 Wochen ab dem Scannen
+const WARNEN_TAGE = 7;            // so viele Tage vorher erscheint ein Hinweis
+
+const tagText = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const tagAusText = t => { const [j, m, d] = t.split("-").map(Number); return new Date(j, m - 1, d); };
+const langesDatum = t => tagAusText(t).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
+const b64 = {
+  aus: bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
+  zu: text => Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))
+};
+const zuUnterschreiben = (plan, bis) => new TextEncoder().encode("bussalb|" + (plan || "") + "|" + bis);
+const ECDSA = { name: "ECDSA", namedCurve: "P-256" }, SIGNIEREN = { name: "ECDSA", hash: "SHA-256" };
+
+let lehrerSchluessel = Speicher.lesen("lehrer-schluessel", null);   // nur auf Sabines Geräten
+const istSabine = () => !!lehrerSchluessel;
+const freiBis = () => Speicher.lesen("frei-bis", "");
+const istFrei = () => istSabine() || (freiBis() && tagText(new Date()) <= freiBis());
+
+function codeTeile(text) {
+  const t = String(text), i = t.indexOf("?");
+  const q = new URLSearchParams(i >= 0 ? t.slice(i + 1).split("#")[0] : "");
+  return { plan: q.get("plan") || "", bis: q.get("bis") || "", sig: q.get("sig") || "" };
+}
+async function codePruefen(text) {
+  const { plan, bis, sig } = codeTeile(text);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(bis) || !sig || !crypto.subtle) return null;
+  try {
+    const k = await crypto.subtle.importKey("jwk", PRUEF_SCHLUESSEL, ECDSA, false, ["verify"]);
+    const ok = await crypto.subtle.verify(SIGNIEREN, k, b64.zu(sig), zuUnterschreiben(plan, bis));
+    return ok ? { plan, bis } : null;
+  } catch (e) { return null; }
+}
+async function unterschreiben(plan, bis) {
+  const k = await crypto.subtle.importKey("jwk", lehrerSchluessel, ECDSA, false, ["sign"]);
+  return b64.aus(await crypto.subtle.sign(SIGNIEREN, k, zuUnterschreiben(plan, bis)));
+}
+async function codeLink(plan, bis) {
+  const sig = await unterschreiben(plan, bis);
+  return APP_ADRESSE + "?" + (plan ? "plan=" + plan + "&" : "") + "bis=" + bis + "&sig=" + sig;
+}
+function freischaltungBis(art) {
+  const h = new Date();
+  if (art === "monat") return tagText(new Date(h.getFullYear(), h.getMonth() + 2, 0));     // Ende nächster Monat
+  return tagText(new Date(h.getFullYear(), h.getMonth(), h.getDate() + ZEHNERKARTE_TAGE));
+}
+/* Prüft einen gescannten Code und übernimmt Freischaltung und Übeliste. */
+async function codeUebernehmen(text) {
+  const c = await codePruefen(text);
+  if (!c) return false;
+  const vorher = freiBis();
+  const neu = vorher > c.bis ? vorher : c.bis;           // nie verkürzen
+  Speicher.schreiben("frei-bis", neu);
+  const ids = c.plan ? planLesen("plan=" + c.plan) : null;
+  if (ids) planUebernehmen(ids);
+  else hinweis = "Deine Freischaltung gilt jetzt bis " + langesDatum(neu) + ".";
+  return true;
+}
 
 /* ---------- Hilfen ---------- */
 const $ = (sel, wo = document) => wo.querySelector(sel);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ansicht = $("#view");
 let UEBUNGEN = [];
-let neuerPlanHinweis = false;
+let hinweis = "";
 const alleAufgaben = () => UEBUNGEN.flatMap(u => u.aufgaben);
 const findeAufgabe = id => alleAufgaben().find(a => a.id === id);
 const meineAufgaben = () => meineListe.map(findeAufgabe).filter(Boolean);
@@ -199,11 +261,12 @@ const KAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v2H5v
 function zeigeStart() {
   const meine = meineAufgaben();
   if (!meine.length) {
-    ansicht.innerHTML = `<div class="empty">
+    ansicht.innerHTML = (hinweis ? `<div class="notice">${esc(hinweis)}</div>` : "") + ablaufHinweis() + `<div class="empty">
       <h1>Willkommen!</h1>
       <p class="hint">Deine Übungen bekommst du in der Gesangsstunde. Tippe auf den Knopf und halte die Kamera auf den QR-Code.</p>
       <a class="btn big" href="#scannen">${KAMERA} Übungen einscannen</a>
       <a class="link" href="#alle">Erst mal alle Übungen ansehen</a></div>`;
+    hinweis = "";
     return;
   }
   const geschafft = heuteGeschafft();
@@ -211,7 +274,8 @@ function zeigeStart() {
   const alle = n === meine.length;
   const datum = Speicher.lesen("plan-datum", "");
   let html = "";
-  if (neuerPlanHinweis) { html += `<div class="notice">Deine neue Übeliste ist da: ${meine.length} ${meine.length === 1 ? "Aufgabe" : "Aufgaben"}.</div>`; neuerPlanHinweis = false; }
+  if (hinweis) { html += `<div class="notice">${esc(hinweis)}</div>`; hinweis = ""; }
+  html += ablaufHinweis();
   html += `<div><div class="crumb">${datum ? "Übeliste vom " + esc(datumText(datum)) : "Deine Übeliste"}</div><h1>Deine Übungen</h1></div>
     <p class="hint">${alle ? "Alles für heute geschafft. Verbeugung, bitte!" : n ? `Heute schon ${n} von ${meine.length} geschafft.` : `${meine.length} ${meine.length === 1 ? "Aufgabe" : "Aufgaben"} für heute.`}</p>
     <a class="btn big" href="#ueben-${esc((meine.find(a => !geschafft.has(a.id)) || meine[0]).id)}">${alle ? "Nochmal von vorn üben" : n ? "Weiter üben" : "Jetzt üben"}</a>`;
@@ -226,6 +290,24 @@ function zeigeStart() {
   }
   html += `<a class="btn ghost" href="#scannen">${KAMERA} Neue Übungen einscannen</a>`;
   ansicht.innerHTML = html;
+}
+
+/* ---------- Gesperrt ---------- */
+function ablaufHinweis() {
+  if (istSabine() || !freiBis()) return "";
+  const rest = Math.round((tagAusText(freiBis()) - tagAusText(tagText(new Date()))) / 864e5);
+  if (rest > WARNEN_TAGE || rest < 0) return "";
+  return `<div class="notice leise">Deine Freischaltung läuft ${rest === 0 ? "heute" : rest === 1 ? "morgen" : "am " + esc(langesDatum(freiBis()))} ab. In deiner nächsten Gesangsstunde bekommst du einen neuen Code.</div>`;
+}
+function zeigeGesperrt() {
+  const war = freiBis();
+  ansicht.innerHTML = (hinweis ? `<div class="notice">${esc(hinweis)}</div>` : "") + `<div class="empty">
+    ${war ? `<h1>Vorhang zu</h1>
+      <p class="hint">Deine Freischaltung ist am ${esc(langesDatum(war))} abgelaufen.</p>
+      <p class="hint">Scanne in deiner nächsten Gesangsstunde einfach einen neuen Code, dann geht es weiter. Fragen? Melde dich gern bei Sabine.</p>`
+    : `<h1>Willkommen!</h1>
+      <p class="hint">Die App wird in deiner Gesangsstunde freigeschaltet. Tippe auf den Knopf und halte die Kamera auf den QR-Code, den dir Sabine zeigt.</p>`}
+    <a class="btn big" href="#scannen">${KAMERA} Code einscannen</a></div>`;  hinweis = "";
 }
 
 /* ---------- Üben: eine Aufgabe nach der anderen ---------- */
@@ -401,7 +483,7 @@ function zeigeAlle() {
         <span class="t">${esc(a.bereich || "Aufgabe " + a.zahl)}<small>${esc(a.felder.tut || "")}</small></span></a>`).join("")}
     </section>`;
   }
-  html += `<a class="link small" href="#lehrerin">Für Sabine: Übeliste zusammenstellen</a>`;
+  if (istSabine()) html += `<a class="link small" href="#lehrerin">Für Sabine: Übeliste zusammenstellen</a>`;
   ansicht.innerHTML = html;
 }
 
@@ -409,11 +491,14 @@ function zeigeAlle() {
 let kameraStrom = null;
 function kameraAus() { if (kameraStrom) { kameraStrom.getTracks().forEach(t => t.stop()); kameraStrom = null; } }
 
-function gefunden(text) {
-  const ids = planLesen(text);
-  if (!ids) { $("#scanstatus").textContent = "Das ist leider kein QR-Code mit Übungen. Versuch es nochmal."; return false; }
+let pruefeGerade = false;
+async function gefunden(text) {
+  if (pruefeGerade) return false;
+  pruefeGerade = true;
+  const ok = await codeUebernehmen(text);
+  pruefeGerade = false;
+  if (!ok) { const s = $("#scanstatus"); if (s) s.textContent = "Das ist leider kein gültiger Code von Sabine. Versuch es nochmal oder lass dir einen neuen zeigen."; return false; }
   kameraAus();
-  planUebernehmen(ids);
   location.hash = "#start";
   return true;
 }
@@ -437,7 +522,8 @@ function zeigeScannen() {
       c.width = bild.width * f; c.height = bild.height * f;
       const ctx = c.getContext("2d"); ctx.drawImage(bild, 0, 0, c.width, c.height);
       const code = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
-      if (!code || !gefunden(code.data)) $("#scanstatus").textContent = "Auf dem Foto war kein passender QR-Code zu erkennen. Versuch es nochmal, etwas näher dran.";
+      if (!code) $("#scanstatus").textContent = "Auf dem Foto war kein QR-Code zu erkennen. Versuch es nochmal, etwas näher dran.";
+      else gefunden(code.data);
     };
     bild.src = URL.createObjectURL(datei);
   });
@@ -458,7 +544,7 @@ function zeigeScannen() {
         if (v.videoWidth) {
           c.width = v.videoWidth; c.height = v.videoHeight; ctx.drawImage(v, 0, 0);
           const code = jsQR(ctx.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: "dontInvert" });
-          if (code && gefunden(code.data)) return;
+          if (code && !pruefeGerade) { gefunden(code.data).then(ok => { if (!ok) setTimeout(() => requestAnimationFrame(suchen), 1500); }); return; }
         }
         requestAnimationFrame(suchen);
       };
@@ -472,8 +558,46 @@ function zeigeScannen() {
 
 /* ---------- Für Sabine: Übeliste zusammenstellen ---------- */
 let lehrerAuswahl = new Set(Speicher.lesen("lehrer-auswahl", []));
+let lehrerArt = Speicher.lesen("lehrer-art", "monat");
+function zeigeEinrichten() {
+  ansicht.innerHTML = `<div><div class="crumb">Für Sabine</div><h1>Dieses Gerät einrichten</h1></div>
+    <p class="hint">Hier stellst du Übelisten und Freischaltungen zusammen. Dafür braucht dieses Gerät einmalig deinen persönlichen Schlüssel.</p>
+    <section class="card">
+      <label class="hint" for="schluesselfeld">Füge hier den Text aus deiner Schlüssel-Datei ein:</label>
+      <textarea id="schluesselfeld" rows="5" spellcheck="false" autocomplete="off"></textarea>
+      <button type="button" class="btn" id="einrichten">Gerät einrichten</button>
+      <p class="small" id="einrichtstatus" aria-live="polite"></p>
+    </section>
+    <p class="small">Der Schlüssel bleibt nur auf diesem Gerät. Gib ihn niemandem weiter, denn wer ihn hat, kann die App freischalten.</p>`;
+  $("#einrichten").addEventListener("click", async () => {
+    const st = $("#einrichtstatus");
+    try {
+      const text = $("#schluesselfeld").value.trim();
+      const jwk = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+      lehrerSchluessel = { kty: jwk.kty, crv: jwk.crv, x: jwk.x, y: jwk.y, d: jwk.d };
+      const probe = tagText(new Date());
+      const ok = await codePruefen("?bis=" + probe + "&sig=" + await unterschreiben("", probe));
+      if (!ok) throw new Error("passt nicht");
+      Speicher.schreiben("lehrer-schluessel", lehrerSchluessel);
+      zeigeLehrerin();
+    } catch (e) {
+      lehrerSchluessel = Speicher.lesen("lehrer-schluessel", null);
+      st.textContent = "Das hat nicht geklappt. Bitte kopiere den ganzen Text aus der Schlüssel-Datei, mit den geschweiften Klammern am Anfang und Ende.";
+    }
+  });
+}
+
 function zeigeLehrerin() {
+  if (!istSabine()) return zeigeEinrichten();
   let html = `<div><div class="crumb">Für Sabine</div><h1>Übeliste zusammenstellen</h1></div>
+    <section class="card">
+      <h2>Wie bucht dein Schüler?</h2>
+      <div class="row wrap" role="radiogroup" aria-label="Art der Buchung">
+        <button type="button" class="btn ghost art" data-art="monat" aria-checked="${lehrerArt === "monat"}" role="radio">Monatsabo</button>
+        <button type="button" class="btn ghost art" data-art="zehner" aria-checked="${lehrerArt === "zehner"}" role="radio">Zehnerkarte</button>
+      </div>
+      <p class="small" id="artinfo"></p>
+    </section>
     <p class="hint">Tippe die Aufgaben an, die dein Schüler üben soll. Dann bekommst du einen QR-Code.</p>`;
   for (const u of UEBUNGEN) {
     html += `<section class="card"><div class="kopf"><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2>${schild(u)}</div>
@@ -484,7 +608,8 @@ function zeigeLehrerin() {
   }
   html += `<div class="actionbar"><div class="row">
       <button type="button" class="btn ghost" id="leeren">Leeren</button>
-      <a class="btn" id="zumcode" href="#qrcode">QR-Code zeigen</a></div></div>
+      <a class="btn" id="zumcode" href="#qrcode">QR-Code zeigen</a></div>
+      <a class="btn ghost" href="#verlaengern">Nur verlängern (Übeliste bleibt)</a></div>
     <section class="card">
       <h2>Für neue Schüler</h2>
       <p class="hint">Dieser Code führt nur zur App, ohne Übungen. Gut zum Ausdrucken oder Aufhängen.</p>
@@ -504,6 +629,13 @@ function zeigeLehrerin() {
     knopf();
   }));
   $("#leeren").addEventListener("click", () => { lehrerAuswahl.clear(); Speicher.schreiben("lehrer-auswahl", []); zeigeLehrerin(); });
+  const artZeigen = () => {
+    ansicht.querySelectorAll(".art").forEach(b => b.setAttribute("aria-checked", b.dataset.art === lehrerArt));
+    $("#artinfo").textContent = "Freigeschaltet bis " + langesDatum(freischaltungBis(lehrerArt)) +
+      (lehrerArt === "monat" ? " (Ende nächster Monat)." : " (4 Wochen ab heute).");
+  };
+  ansicht.querySelectorAll(".art").forEach(b => b.addEventListener("click", () => { lehrerArt = b.dataset.art; Speicher.schreiben("lehrer-art", lehrerArt); artZeigen(); }));
+  artZeigen();
   knopf();
 }
 
@@ -513,19 +645,24 @@ async function qrBild(text) {
   return q.createSvgTag({ cellSize: 8, margin: 4, scalable: true });
 }
 
-async function zeigeQrCode(nurApp) {
-  const ids = alleAufgaben().map(a => a.id).filter(id => lehrerAuswahl.has(id));
-  if (!nurApp && !ids.length) { location.hash = "#lehrerin"; return; }
-  const link = nurApp ? APP_ADRESSE : planLink(ids);
+async function zeigeQrCode(modus) {     // "plan", "verlaengern" oder "app"
+  if (!istSabine()) return zeigeEinrichten();
+  const nurApp = modus === "app", nurVerl = modus === "verlaengern";
+  const ids = nurVerl ? [] : alleAufgaben().map(a => a.id).filter(id => lehrerAuswahl.has(id));
+  if (modus === "plan" && !ids.length) { location.hash = "#lehrerin"; return; }
+  const bis = freischaltungBis(lehrerArt);
+  const link = nurApp ? APP_ADRESSE : await codeLink(nurVerl ? "" : planAlsText(ids), bis);
   const liste = ids.map(findeAufgabe);
-  ansicht.innerHTML = `<div><div class="crumb">Für Sabine</div><h1>${nurApp ? "QR-Code zur App" : "QR-Code für die Übeliste"}</h1></div>
+  ansicht.innerHTML = `<div><div class="crumb">Für Sabine</div><h1>${nurApp ? "QR-Code zur App" : nurVerl ? "Freischaltung verlängern" : "QR-Code für die Übeliste"}</h1></div>
+    ${nurApp ? "" : `<div class="notice">Freigeschaltet bis ${esc(langesDatum(bis))} · ${lehrerArt === "monat" ? "Monatsabo" : "Zehnerkarte"}</div>`}
     <div class="qr" id="qr" aria-label="QR-Code"></div>
     ${nurApp ? `<section class="card"><h2>So kommt die App aufs Handy</h2>
         <p class="hint"><b>iPhone:</b> Code mit der Kamera scannen, in Safari öffnen, unten auf Teilen tippen, dann „Zum Home-Bildschirm“.</p>
         <p class="hint"><b>Android:</b> Code scannen, in Chrome oben rechts auf ⋮ tippen, dann „Zum Startbildschirm hinzufügen“.</p></section>`
       : `<p class="hint">Der Schüler öffnet seine App, tippt auf <b>„Neue Übungen einscannen“</b> und hält die Kamera auf diesen Code.</p>
-         <section class="card"><h2>Diese Aufgaben sind drin</h2>
-         ${liste.map(a => `<p class="small">Übung ${a.uebung.zahl} „${esc(a.uebung.titel)}“, Aufgabe ${a.zahl}: ${esc(a.bereich)}</p>`).join("")}</section>`}
+         ${nurVerl ? `<p class="small">Die Übeliste des Schülers bleibt, wie sie ist. Nur die Freischaltung wird verlängert.</p>`
+         : `<section class="card"><h2>Diese Aufgaben sind drin</h2>
+         ${liste.map(a => `<p class="small">Übung ${a.uebung.zahl} „${esc(a.uebung.titel)}“, Aufgabe ${a.zahl}: ${esc(a.bereich)}</p>`).join("")}</section>`}`}
     <div class="row wrap">
       <button type="button" class="btn ghost" id="kopieren">Link kopieren</button>
       ${navigator.share ? `<button type="button" class="btn ghost" id="teilen">Link verschicken</button>` : ""}
@@ -539,7 +676,7 @@ async function zeigeQrCode(nurApp) {
     catch (e) { const r = document.createRange(); r.selectNodeContents($("#linkfeld")); getSelection().removeAllRanges(); getSelection().addRange(r); }
   });
   if ($("#teilen")) $("#teilen").addEventListener("click", () => navigator.share({ title: "Deine Übungen", text: "Deine Übungen für diese Woche:", url: link }).catch(() => {}));
-  if ($("#selbst")) $("#selbst").addEventListener("click", () => { planUebernehmen(ids); location.hash = "#start"; });
+  if ($("#selbst")) $("#selbst").addEventListener("click", async () => { await codeUebernehmen(link); location.hash = "#start"; });
 }
 
 /* ---------- Seitenwechsel ---------- */
@@ -549,14 +686,17 @@ function zeigen() {
   if (!location.hash.startsWith("#ueben-") && !audio.paused) audio.pause();
   const h = location.hash.slice(1) || "start";
   let tab = "start";
-  if (h.startsWith("ueben-")) {
+  const immerOffen = ["scannen", "lehrerin", "qrcode", "qrcode-app", "verlaengern"];
+  if (!istFrei() && !immerOffen.includes(h)) zeigeGesperrt();
+  else if (h.startsWith("ueben-")) {
     const a = findeAufgabe(h.slice(6));
     if (a) { zeigeUeben(a); if (!meineListe.includes(a.id)) tab = "alle"; } else zeigeStart();
   } else if (h === "alle") { zeigeAlle(); tab = "alle"; }
   else if (h === "scannen") zeigeScannen();
   else if (h === "lehrerin") { zeigeLehrerin(); tab = ""; }
-  else if (h === "qrcode") { zeigeQrCode(false); tab = ""; }
-  else if (h === "qrcode-app") { zeigeQrCode(true); tab = ""; }
+  else if (h === "qrcode") { zeigeQrCode("plan"); tab = ""; }
+  else if (h === "verlaengern") { zeigeQrCode("verlaengern"); tab = ""; }
+  else if (h === "qrcode-app") { zeigeQrCode("app"); tab = ""; }
   else zeigeStart();
   for (const t of ["start", "alle"]) {
     const link = $("#tab-" + t);
@@ -610,10 +750,9 @@ async function start() {
   meineListe = meineListe.filter(id => findeAufgabe(id));
   lehrerAuswahl = new Set([...lehrerAuswahl].filter(id => findeAufgabe(id)));
 
-  // Mit einem Übelisten-Link geöffnet? Dann Liste übernehmen.
-  const ids = planLesen(location.search);
-  if (ids) {
-    planUebernehmen(ids);
+  // Mit einem Link von Sabine geöffnet? Dann Freischaltung und Übeliste übernehmen.
+  if (location.search.includes("sig=")) {
+    if (!(await codeUebernehmen(location.search))) hinweis = "Dieser Link ist leider nicht gültig. Bitte lass dir von Sabine einen neuen geben.";
     history.replaceState(null, "", location.pathname + "#start");
   }
   window.addEventListener("hashchange", zeigen);
