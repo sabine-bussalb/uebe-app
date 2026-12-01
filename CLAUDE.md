@@ -27,7 +27,7 @@ passen: humorvoll und charmant, aber nicht kindlich.
 Geschwungenes goldenes B (Schrift Parisienne), dahinter ein halb
 durchsichtiger goldener Notenschlüssel (Noto Music), auf lila Samt,
 mit viel Samt drumherum (Zeichen auf 74 % verkleinert).
-Dateien: icons/icon-512.png, icon-192.png, icon-180.png, favicon-64.png.
+Dateien: icons/bussalb-512.png, bussalb-192.png, bussalb-180.png, bussalb-favicon-64.png.
 
 ## Aussehen (entschieden)
 Look A „Bühne“: Samtvorhang-Farben (dunkles Aubergine, Weinrot),
