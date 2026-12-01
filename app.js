@@ -176,7 +176,7 @@ function planUebernehmen(ids) {
    Ein QR-Code von Sabine enthält „bis“ (Datum) und eine Unterschrift („sig“).
    Die Unterschrift kann nur Sabine mit ihrem geheimen Schlüssel erzeugen;
    die App prüft sie mit dem öffentlichen Teil unten. */
-const PRUEF_SCHLUESSEL = {"kty":"EC","crv":"P-256","x":"O3QiLgv_YPbiojH0bF9lhhpbhOhMFgCZh98fqa3wkfQ","y":"_qlPN_BytMWl2Q4eCrogknO1PoAw1pvw023g8I8QSL8"};
+const PRUEF_SCHLUESSEL = {"kty":"EC","crv":"P-256","x":"OK1Qx7MaKfrqUTtA9Vs7Exv303-Be_eaxUpkElPvWCQ","y":"f5PM6oRRUb9Coi8UOE_JW5gKYequQvViuxLIVqX9Q9I"};
 const ZEHNERKARTE_TAGE = 28;      // Zehnerkarte: 4 Wochen ab dem Scannen
 const WARNEN_TAGE = 7;            // so viele Tage vorher erscheint ein Hinweis
 
@@ -754,6 +754,12 @@ async function start() {
   } catch (e) {
     ansicht.innerHTML = `<div class="error">Die Übungen konnten gerade nicht geladen werden. Prüfe deine Internetverbindung und öffne die App noch einmal.</div>`;
     return;
+  }
+  // Passt ein gespeicherter Lehrerinnen-Schlüssel nicht mehr (z. B. nach einem Austausch)? Dann entfernen.
+  if (lehrerSchluessel) {
+    let passt = false;
+    try { const t = tagText(new Date()); passt = !!(await codePruefen("?bis=" + t + "&sig=" + await unterschreiben("", t))); } catch (e) { }
+    if (!passt) { lehrerSchluessel = null; try { localStorage.removeItem("bv-lehrer-schluessel"); } catch (e) { } }
   }
   // Aufräumen, falls Aufgaben aus der Datei entfernt wurden
   meineListe = meineListe.filter(id => findeAufgabe(id));
