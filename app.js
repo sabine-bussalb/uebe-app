@@ -630,7 +630,11 @@ function zeigeLehrerin() {
   }));
   $("#leeren").addEventListener("click", () => { lehrerAuswahl.clear(); Speicher.schreiben("lehrer-auswahl", []); zeigeLehrerin(); });
   const artZeigen = () => {
-    ansicht.querySelectorAll(".art").forEach(b => b.setAttribute("aria-checked", b.dataset.art === lehrerArt));
+    ansicht.querySelectorAll(".art").forEach(b => {
+      const an = b.dataset.art === lehrerArt;
+      b.setAttribute("aria-checked", an);
+      b.textContent = (an ? "✓\u00a0" : "") + (b.dataset.art === "monat" ? "Monatsabo" : "Zehnerkarte");
+    });
     $("#artinfo").textContent = "Freigeschaltet bis " + langesDatum(freischaltungBis(lehrerArt)) +
       (lehrerArt === "monat" ? " (Ende nächster Monat)." : " (4 Wochen ab heute).");
   };
