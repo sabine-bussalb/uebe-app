@@ -74,6 +74,8 @@ erwachsen.
 - Tag zählt, wenn das Tagesziel erreicht ist (Anzahl bis zum Ende
   gesungener Aufgaben, auch Wiederholungen). Standard 2, pro Schüler
   über den QR-Code (&ziel=1–4) einstellbar.
+- Bühnenlichter: 7 Lichter, gehen von links nach rechts an (1 pro Übetag);
+  sind alle 7 an, gibt es einen Frosttag, dann beginnt die Reihe neu.
 - Frosttag ❄️ („Serie einfrieren“, nicht Speiseeis!): 1 pro 7 Übetage,
   max. 2, wird automatisch eingesetzt. Ohne Frosttag reißt die Serie.
 - Meilensteine 3/7/14/30/60/100/365 mit Bühnennamen; Meldungen nur bei

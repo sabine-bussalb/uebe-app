@@ -364,10 +364,11 @@ function serieAufgabeGeschafft() {
 
 function serieKarte() {
   const s = serieLesen(), ziel = tagesziel(), heute = tagText(new Date()), n = Math.min(heuteGezaehlt(), ziel);
-  const lichter = [...Array(7)].map((_, i) => {
-    const t = tagPlus(heute, i - 6), v = s.verlauf[t];
-    return `<i class="${v === "an" ? "an" : v === "frost" ? "frost" : t === heute ? "heute" : ""}" title="${esc(langesDatum(t))}"></i>`;
-  }).join("");
+  // Die Lichter gehen von links nach rechts an: ein Licht pro Übetag. Sind alle 7 an, gibt es einen Frosttag.
+  const heuteGeuebt = s.bis === heute && s.verlauf[heute] === "an";
+  const an = s.laenge && heuteGeuebt && s.seitFrost === 0 ? FROST_ALLE : s.seitFrost;
+  const lichter = [...Array(FROST_ALLE)].map((_, i) =>
+    `<i class="${i < an ? "an" : i === an && !heuteGeuebt ? "heute" : ""}"></i>`).join("");
   const naechster = MEILENSTEINE.find(m => m[0] > s.laenge);
   const punkte = [...Array(ziel)].map((_, i) => `<u class="${i < n ? "ok" : ""}"></u>`).join("");
   const frostText = s.frost ? `❄️ ${s.frost} Frosttag${s.frost === 1 ? "" : "e"} auf Vorrat` : "❄️ Noch kein Frosttag";
