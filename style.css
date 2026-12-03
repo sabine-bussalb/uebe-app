@@ -2,7 +2,7 @@
    Große Schrift und große Knöpfe, damit es jeder bequem bedienen kann. */
 
 @font-face { font-family: "DM Serif Display"; src: url("fonts/dm-serif-display.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Parisienne"; src: url("fonts/parisienne-ziffern.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Playfair Ziffern"; src: url("fonts/playfair-ziffern.woff2") format("woff2"); font-style: italic; font-weight: 900; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 
 :root {
@@ -148,12 +148,26 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, Menlo, monospace; color: va
 
 /* Übe-Serie */
 .serie { background: linear-gradient(160deg, rgba(233, 185, 73, .16), rgba(138, 47, 77, .28)); border: 1px solid rgba(233, 185, 73, .45); border-radius: 18px; padding: 14px 16px; display: grid; gap: 9px; }
-.serie .zahl { display: flex; align-items: baseline; gap: 10px; }
-.serie .zahl { align-items: center; gap: 14px; }
-.serie .zahl b { font-family: "Parisienne", var(--head); font-weight: 400; font-size: 88px; line-height: .9; padding: 4px 16px 0 2px;
-  background: linear-gradient(180deg, #fff3c4 0%, var(--gold) 45%, #c58f22 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 10px rgba(233, 185, 73, .45)); }
-.serie .zahl span { font-weight: 700; font-size: 19px; line-height: 1.2; }
+.serie { justify-items: stretch; contain: paint; position: relative; }
+.zahl-buehne { position: relative; display: grid; place-items: center; height: 150px; justify-self: center; width: 220px; }
+.zahl-buehne .strahlen { position: absolute; inset: -50px; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 226, 140, .36) 0deg 6deg, rgba(255, 226, 140, 0) 6deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 66%); mask: radial-gradient(circle, #000 18%, transparent 66%); animation: drehen 24s linear infinite; }
+.zahl-buehne .hof { position: absolute; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 107, .5), rgba(255, 214, 107, 0) 65%); animation: pulsieren 2.6s ease-in-out infinite; }
+.zahl-buehne .zahl { position: relative; z-index: 2; font-family: "Playfair Ziffern", var(--head); font-style: italic; font-weight: 900; font-size: 116px; line-height: .9; padding: 0 16px 6px 4px;
+  background: linear-gradient(180deg, #fffbe6 0%, #ffe08a 30%, #e9b949 60%, #b9801a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 #7a4d0a) drop-shadow(0 0 16px rgba(255, 214, 107, .7)); animation: hops 2.6s ease-in-out infinite; font-variant-numeric: lining-nums; }
+.zahl-buehne .zahl.lang { font-size: 84px; }
+.funkel { position: absolute; z-index: 3; width: 14px; height: 14px; pointer-events: none; animation: funkeln 2.4s ease-in-out infinite; }
+.funkel::before, .funkel::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2px; height: 14px; margin: -7px 0 0 -1px; background: #fff3c4; border-radius: 2px; box-shadow: 0 0 6px #ffe08a; }
+.funkel::after { transform: rotate(90deg); }
+@keyframes drehen { to { transform: rotate(360deg); } }
+@keyframes pulsieren { 50% { transform: scale(1.12); opacity: .75; } }
+@keyframes hops { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.04); } }
+@keyframes funkeln { 0%, 100% { transform: scale(.2) rotate(0); opacity: 0; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+.zahl-text { display: grid; gap: 2px; text-align: center; margin-top: -4px; }
+.zahl-text b { font-size: 19px; font-weight: 800; }
+.zahl-text span { color: #fff3c4; font-size: 16px; }
 .lichter { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .lichter i { height: 18px; border-radius: 50% 50% 4px 4px; background: rgba(247, 236, 223, .14); }
 .lichter i.an { background: radial-gradient(circle at 50% 30%, #fff3c4, var(--gold)); box-shadow: 0 0 9px rgba(233, 185, 73, .7); }
@@ -202,4 +216,4 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, Menlo, monospace; color: va
 .tabs svg { width: 26px; height: 26px; fill: currentColor; }
 
 button:focus-visible, a:focus-visible, label:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .pop, .punkt, .meldung-box { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pop, .punkt, .meldung-box, .zahl-buehne *, .funkel { animation: none !important; } }

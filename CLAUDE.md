@@ -81,6 +81,10 @@ erwachsen.
 - Meilensteine 3/7/14/30/60/100/365 mit Bühnennamen; Meldungen nur bei
   Meilenstein, Frosttag-Einsatz und gerissener Serie (ab 3 Tagen).
 - Nicht nerven: keine Töne, keine Benachrichtigungen.
+- Serie-Zahl (Sabines Wahl „A“): große, kräftige, kursive Goldziffern
+  (Playfair Display 900 kursiv, fonts/playfair-ziffern.woff2) mit
+  drehendem Strahlenkranz, Leuchten, Funkeln und Hüpfer. Darunter
+  „Weiter so, du schaffst das!“ (bei 0: „Heute ist ein guter Tag zum Anfangen!“).
 
 ## Feiern und Sprüche (entschieden, gebaut) – feier.js
 - Nach jeder geschafften Aufgabe: „Bravo!“ + Spruch, dazu abwechselnd

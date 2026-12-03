@@ -374,7 +374,11 @@ function serieKarte() {
   const frostText = s.frost ? `❄️ ${s.frost} Frosttag${s.frost === 1 ? "" : "e"} auf Vorrat` : "❄️ Noch kein Frosttag";
   const bisFrost = s.frost >= FROST_MAX ? "Vorrat voll" : `nächster nach ${FROST_ALLE - s.seitFrost} Übetag${FROST_ALLE - s.seitFrost === 1 ? "" : "en"}`;
   return `<section class="serie" aria-label="Übe-Serie">
-    <div class="zahl"><b>${s.laenge}</b><span>${s.laenge === 1 ? "Tag" : "Tage"}<br>in Folge geübt</span></div>
+    <div class="zahl-buehne" aria-hidden="true"><div class="strahlen"></div><div class="hof"></div>
+      <b class="zahl${s.laenge >= 100 ? " lang" : ""}">${s.laenge}</b>
+      <i class="funkel" style="left:18%;top:14%"></i><i class="funkel" style="right:14%;top:40%;animation-delay:.9s"></i><i class="funkel" style="left:26%;bottom:4%;animation-delay:1.6s"></i></div>
+    <div class="zahl-text"><b>${s.laenge === 1 ? "Tag" : "Tage"} in Folge geübt</b>
+      <span>${s.laenge ? "Weiter so, du schaffst das!" : "Heute ist ein guter Tag zum Anfangen!"}</span></div>
     <div class="lichter" aria-hidden="true">${lichter}</div>
     <div class="heute">Heute: ${punkte} <span>${n >= ziel ? "Tagesziel erreicht ✓" : `${n} von ${ziel} Aufgaben`}</span></div>
     <div class="zeile"><span>${frostText}</span><span>${bisFrost}</span></div>
