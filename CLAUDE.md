@@ -219,6 +219,13 @@ App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
   3: Nur Bruststimme; 4: Bruststimme, Mittelstimme, Kopfstimme;
   5: Mischstimme).
 
+## Aufgaben-Übersicht für Sabine
+- Aufgaben-Uebersicht.pdf (im Projekt): Kurzliste aller Aufgaben mit
+  Sabines Nummern, Übungen mit ihren Aufgaben, alle Texte.
+- Wird aus uebungen.txt erzeugt; nach jeder Änderung an Übungen neu
+  erzeugen und Sabine schicken. Nummern 17/18/19/20 stehen nicht in
+  ihrem eigenen PDF (17/18 diktiert, 19/20 vergeben).
+
 ## Hinweis zum Projekt
 Das Projekt ist öffentlich und online (GitHub Pages aus „main“):
 https://sabine-bussalb.github.io/uebe-app/
