@@ -378,7 +378,7 @@ function serieKarte() {
       <b class="zahl${s.laenge >= 100 ? " lang" : ""}">${s.laenge}</b>
       <i class="funkel" style="left:18%;top:14%"></i><i class="funkel" style="right:14%;top:40%;animation-delay:.9s"></i><i class="funkel" style="left:26%;bottom:4%;animation-delay:1.6s"></i></div>
     <div class="zahl-text"><b>${s.laenge === 1 ? "Tag" : "Tage"} in Folge geübt</b>
-      <span>${s.laenge ? "Weiter so, du schaffst das!" : "Heute ist ein guter Tag zum Anfangen!"}</span></div>
+      <span>${s.laenge ? "Weiter so, du schaffst das!" : s.beste ? "Jetzt bloß nicht aufgeben! Du schaffst das!" : "Heute ist ein guter Tag zum Anfangen!"}</span></div>
     <div class="lichter" aria-hidden="true">${lichter}</div>
     <div class="heute">Heute: ${punkte} <span>${n >= ziel ? "Tagesziel erreicht ✓" : `${n} von ${ziel} Aufgaben`}</span></div>
     <div class="zeile"><span>${frostText}</span><span>${bisFrost}</span></div>
@@ -406,7 +406,7 @@ function meldungZeigen() {
     klein = `Noch ${m.rest} Frosttag${m.rest === 1 ? "" : "e"} auf Vorrat.`; knopf = "Auf geht's";
   } else {
     bild = "🌙"; titel = "Vorhang, Pause, neuer Akt";
-    text = `Deine Serie von ${m.laenge} Tagen ist zu Ende. Auch die Callas hatte spielfreie Abende. Heute beginnt der zweite Akt.`;
+    text = `Deine Serie von ${m.laenge} Tagen ist zu Ende. Auch die Callas hatte spielfreie Abende. Jetzt bloß nicht aufgeben! Du schaffst das!`;
     klein = `Deine beste Serie bisher: ${m.beste} Tage.`; knopf = "Neue Serie starten";
   }
   const d = document.createElement("div");

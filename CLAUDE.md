@@ -84,7 +84,8 @@ erwachsen.
 - Serie-Zahl (Sabines Wahl „A“): große, kräftige, kursive Goldziffern
   (Playfair Display 900 kursiv, fonts/playfair-ziffern.woff2) mit
   drehendem Strahlenkranz, Leuchten, Funkeln und Hüpfer. Darunter
-  „Weiter so, du schaffst das!“ (bei 0: „Heute ist ein guter Tag zum Anfangen!“).
+  „Weiter so, du schaffst das!“ (ganz am Anfang: „Heute ist ein guter Tag zum
+  Anfangen!“; nach gerissener Serie: „Jetzt bloß nicht aufgeben! Du schaffst das!“).
 
 ## Feiern und Sprüche (entschieden, gebaut) – feier.js
 - Nach jeder geschafften Aufgabe: „Bravo!“ + Spruch, dazu abwechselnd
