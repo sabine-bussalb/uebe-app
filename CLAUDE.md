@@ -87,7 +87,7 @@ erwachsen.
   „Weiter so! So wirst du jeden Tag besser!“ (ganz am Anfang: „Juhu, endlich
   geht es los!“; nach gerissener Serie: „Einmal ist keinmal! Jetzt bloß nicht aufgeben.“).
   Meldung bei gerissener Serie ohne Callas: „Macht nichts, einmal ist keinmal!
-  Heute geht es einfach weiter.“
+  Lass dich jetzt nicht unterkriegen.“
 - Willkommensgeschenk: beim ersten gültigen Code einmalig 1 Frosttag.
 
 ## Feiern und Sprüche (entschieden, gebaut) – feier.js

@@ -412,7 +412,7 @@ function meldungZeigen() {
     klein = `Noch ${m.rest} Frosttag${m.rest === 1 ? "" : "e"} auf Vorrat.`; knopf = "Auf geht's";
   } else {
     bild = "🌙"; titel = "Vorhang, Pause, neuer Akt";
-    text = `Deine Serie von ${m.laenge} Tagen ist zu Ende. Macht nichts, einmal ist keinmal! Heute geht es einfach weiter.`;
+    text = `Deine Serie von ${m.laenge} Tagen ist zu Ende. Macht nichts, einmal ist keinmal! Lass dich jetzt nicht unterkriegen.`;
     klein = `Deine beste Serie bisher: ${m.beste} Tage.`; knopf = "Neue Serie starten";
   }
   const d = document.createElement("div");
