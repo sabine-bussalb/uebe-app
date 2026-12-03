@@ -307,9 +307,9 @@ function zeigeStart() {
 const MEILENSTEINE = [
   [3, "Erste Probe", "🎶", "Die ersten Töne sind gesetzt. Das Ensemble ist beeindruckt."],
   [7, "Generalprobe", "🎭", "Alles sitzt, die Kostüme passen, nur der Kaffee ist kalt."],
-  [14, "Premiere", "🌹", "Vorhang auf! Zwei Wochen am Stück, das Publikum hält den Atem an."],
+  [14, "Premiere", "🌹", "Vorhang auf! Bereit für den großen Auftritt!"],
   [30, "Standing Ovations", "👏", "Ein ganzer Monat. Der Saal steht, und die Rosen fliegen."],
-  [60, "Zugabe", "🎤", "Das Publikum geht nicht nach Hause, bevor du noch einmal singst."],
+  [60, "Zugabe", "🎤", "Applaus, Applaus, der Saal tobt!"],
   [100, "Tournee", "✨", "Hundert Tage. Deine Stimme ist jetzt offiziell auf Reisen."],
   [365, "Ehrenmitglied des Hauses", "🏛️", "Ein ganzes Jahr. Dein Name steht jetzt auf einem Stuhl im Foyer."]
 ];
