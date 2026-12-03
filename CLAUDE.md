@@ -57,6 +57,9 @@ erwachsen.
   ihrer Seite „Für Sabine“ einmal pro Gerät eingefügt und liegt dann nur
   im Speicher dieses Geräts. NIE ins Projekt legen.
 - „Nur verlängern“: Code ohne Übeliste, verlängert nur die Freischaltung.
+- „Nur neue Übungen“ (dritte Wahl neben Monatsabo/Zehnerkarte): neue Übeliste,
+  Freischaltung bleibt unverändert (Code trägt das Datum von gestern). Neue
+  Codes verlängern also nicht mehr jede Woche. Abgelaufen bleibt abgelaufen.
 - Freischaltung wird nie verkürzt (es gilt das spätere Datum).
 - Ein Schloss, kein Tresor: Texte und MP3s sind auf GitHub öffentlich.
 - Bisher hat noch niemand die App; zuerst testen zwei Schüler.

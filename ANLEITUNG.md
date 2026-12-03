@@ -100,12 +100,14 @@ Geht sie verloren, kann ich einen neuen Schlüssel machen (dann gelten alte Code
 
 **In jeder Stunde:**
 1. Öffne „Für Sabine“.
-2. Wähle oben **Monatsabo** oder **Zehnerkarte** und das **Tagesziel** (1–4 Aufgaben pro Tag
+2. Wähle oben, was dein Schüler heute bekommt, und das **Tagesziel** (1–4 Aufgaben pro Tag
    für die Übe-Serie; ohne Angabe gilt 2).
-   - Monatsabo: freigeschaltet bis Ende des nächsten Monats
-   - Zehnerkarte: freigeschaltet für 4 Wochen ab heute
+   - **Monatsabo** (neu gebucht): freigeschaltet bis Ende des nächsten Monats
+   - **Zehnerkarte** (neu gebucht): freigeschaltet für 4 Wochen ab heute
+   - **Nur neue Übungen** (für die Wochen dazwischen): neue Übeliste, die Freischaltung bleibt,
+     wie sie ist. Ist sie schon abgelaufen, bleibt die App zu, bis du neu buchst.
 3. Tippe die Aufgaben an und dann **„QR-Code zeigen“**.
-   Bleibt die Übeliste gleich: **„Nur verlängern“**.
+   Neu gebucht, aber die Übeliste bleibt gleich: **„Nur verlängern“**.
 4. Der Schüler öffnet **seine** App, tippt auf **„Übungen einscannen“** und hält die
    Kamera auf deinen Bildschirm. Fertig.
 

@@ -222,6 +222,8 @@ button:focus-visible, a:focus-visible, label:focus-visible { outline: 3px solid 
 .view { overflow-x: hidden; }
 .btn { overflow-wrap: anywhere; }
 .btn.art { flex: 1 1 0 !important; min-width: 0; padding-inline: 8px; }
+.artwahl { display: grid; gap: 10px; }
+.btn.art.breit { width: 100%; }
 .actionbar { margin-inline: calc(-1 * max(18px, env(safe-area-inset-left, 0px))); padding-inline: max(18px, env(safe-area-inset-left, 0px)); }
 
 /* Schmale Bildschirme: alles etwas kompakter */

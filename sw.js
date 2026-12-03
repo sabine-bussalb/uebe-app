@@ -1,7 +1,7 @@
 /* Sorgt dafür, dass die App auch ohne Internet startet.
    Immer zuerst frisch aus dem Netz laden, damit neue Übungen sofort erscheinen.
    Nur wenn kein Netz da ist, wird die zuletzt gespeicherte Fassung genommen. */
-const SPEICHER = "bussalb-vocal-v14";
+const SPEICHER = "bussalb-vocal-v15";
 const GRUNDDATEIEN = ["./", "index.html", "style.css", "feier.js", "app.js", "uebungen.txt", "manifest.webmanifest",
   "fonts/dm-serif-display.woff2", "fonts/figtree.woff2", "fonts/playfair-ziffern.woff2", "icons/bussalb-192.png",
   "lib/qrcode.js", "lib/jsQR.js"];

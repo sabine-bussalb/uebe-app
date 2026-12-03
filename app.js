@@ -220,6 +220,8 @@ async function codeLink(plan, bis, ziel) {
 }
 function freischaltungBis(art) {
   const h = new Date();
+  // „Nur neue Übungen“: Datum von gestern. Da nie verkürzt wird, bleibt die Freischaltung genau, wie sie ist.
+  if (art === "uebungen") return tagText(new Date(h.getFullYear(), h.getMonth(), h.getDate() - 1));
   if (art === "monat") return tagText(new Date(h.getFullYear(), h.getMonth() + 2, 0));     // Ende nächster Monat
   return tagText(new Date(h.getFullYear(), h.getMonth(), h.getDate() + ZEHNERKARTE_TAGE));
 }
@@ -229,14 +231,14 @@ async function codeUebernehmen(text) {
   if (!c) return false;
   const vorher = freiBis();
   const neu = vorher > c.bis ? vorher : c.bis;           // nie verkürzen
-  Speicher.schreiben("frei-bis", neu);
+  if (neu !== vorher && neu >= tagText(new Date())) Speicher.schreiben("frei-bis", neu);
   const z = +codeTeile(text).ziel;
   if (z >= 1 && z <= 4) Speicher.schreiben("tagesziel", z);
   const ids = c.plan ? planLesen("plan=" + c.plan) : null;
   if (ids) planUebernehmen(ids);
   else hinweis = "Deine Freischaltung gilt jetzt bis " + langesDatum(neu) + ".";
   // Willkommensgeschenk: einmalig ein Frosttag, damit die erste Woche nicht gleich an einem Tag scheitert
-  if (!Speicher.lesen("frost-geschenk", false)) {
+  if (!Speicher.lesen("frost-geschenk", false) && istFrei()) {
     const s = serieLesen(); s.frost = Math.max(s.frost, 1); serieSchreiben(s);
     Speicher.schreiben("frost-geschenk", true);
     hinweis += " Willkommensgeschenk: 1 Frosttag ❄️. Er rettet deine Serie, falls du mal einen Tag nicht zum Üben kommst.";
@@ -772,6 +774,7 @@ function zeigeScannen() {
 /* ---------- Für Sabine: Übeliste zusammenstellen ---------- */
 let lehrerAuswahl = new Set(Speicher.lesen("lehrer-auswahl", []));
 let lehrerArt = Speicher.lesen("lehrer-art", "monat");
+const ARTNAME = { monat: "Monatsabo", zehner: "Zehnerkarte", uebungen: "Nur neue Übungen" };
 let lehrerZiel = Speicher.lesen("lehrer-ziel", 2);
 function zeigeEinrichten() {
   ansicht.innerHTML = `<div><div class="crumb">Für Sabine</div><h1>Dieses Gerät einrichten</h1></div>
@@ -806,10 +809,13 @@ function zeigeLehrerin() {
   if (!istSabine()) return zeigeEinrichten();
   let html = `<div><div class="crumb">Für Sabine</div><h1>Übeliste zusammenstellen</h1></div>
     <section class="card">
-      <h2>Wie bucht dein Schüler?</h2>
-      <div class="row wrap" role="radiogroup" aria-label="Art der Buchung">
-        <button type="button" class="btn ghost art" data-art="monat" aria-checked="${lehrerArt === "monat"}" role="radio">Monatsabo</button>
-        <button type="button" class="btn ghost art" data-art="zehner" aria-checked="${lehrerArt === "zehner"}" role="radio">Zehnerkarte</button>
+      <h2>Was bekommt dein Schüler heute?</h2>
+      <div role="radiogroup" aria-label="Art der Buchung" class="artwahl">
+        <div class="row">
+          <button type="button" class="btn ghost art" data-art="monat" aria-checked="${lehrerArt === "monat"}" role="radio">Monatsabo</button>
+          <button type="button" class="btn ghost art" data-art="zehner" aria-checked="${lehrerArt === "zehner"}" role="radio">Zehnerkarte</button>
+        </div>
+        <button type="button" class="btn ghost art breit" data-art="uebungen" aria-checked="${lehrerArt === "uebungen"}" role="radio">Nur neue Übungen</button>
       </div>
       <p class="small" id="artinfo"></p>
     </section>
@@ -838,7 +844,7 @@ function zeigeLehrerin() {
   html += `<div class="actionbar"><div class="row">
       <button type="button" class="btn ghost" id="leeren">Leeren</button>
       <a class="btn" id="zumcode" href="#qrcode">QR-Code zeigen</a></div>
-      <a class="btn ghost" href="#verlaengern">Nur verlängern (Übeliste bleibt)</a></div>
+      <a class="btn ghost" id="nurverl" href="#verlaengern">Nur verlängern (Übeliste bleibt)</a></div>
     <section class="card">
       <h2>Für neue Schüler</h2>
       <p class="hint">Dieser Code führt nur zur App, ohne Übungen. Gut zum Ausdrucken oder Aufhängen.</p>
@@ -869,10 +875,13 @@ function zeigeLehrerin() {
     ansicht.querySelectorAll(".art[data-art]").forEach(b => {
       const an = b.dataset.art === lehrerArt;
       b.setAttribute("aria-checked", an);
-      b.textContent = (an ? "✓\u00a0" : "") + (b.dataset.art === "monat" ? "Monatsabo" : "Zehnerkarte");
+      b.textContent = (an ? "✓\u00a0" : "") + ARTNAME[b.dataset.art];
     });
-    $("#artinfo").textContent = "Freigeschaltet bis " + langesDatum(freischaltungBis(lehrerArt)) +
-      (lehrerArt === "monat" ? " (Ende nächster Monat)." : " (4 Wochen ab heute).");
+    $("#artinfo").textContent = lehrerArt === "uebungen"
+      ? "Die Freischaltung bleibt, wie sie ist. Dein Schüler bekommt nur die neue Übeliste."
+      : "Neu gebucht: freigeschaltet bis " + langesDatum(freischaltungBis(lehrerArt)) +
+        (lehrerArt === "monat" ? " (Ende nächster Monat)." : " (4 Wochen ab heute).");
+    $("#nurverl").hidden = lehrerArt === "uebungen";
   };
   ansicht.querySelectorAll(".zielwahl").forEach(b => b.addEventListener("click", () => {
     lehrerZiel = +b.dataset.ziel; Speicher.schreiben("lehrer-ziel", lehrerZiel);
@@ -893,12 +902,12 @@ async function zeigeQrCode(modus) {     // "plan", "verlaengern" oder "app"
   if (!istSabine()) return zeigeEinrichten();
   const nurApp = modus === "app", nurVerl = modus === "verlaengern";
   const ids = nurVerl ? [] : alleAufgaben().map(a => a.id).filter(id => lehrerAuswahl.has(id));
-  if (modus === "plan" && !ids.length) { location.hash = "#lehrerin"; return; }
+  if ((modus === "plan" && !ids.length) || (nurVerl && lehrerArt === "uebungen")) { location.hash = "#lehrerin"; return; }
   const bis = freischaltungBis(lehrerArt);
   const link = nurApp ? APP_ADRESSE : await codeLink(nurVerl ? "" : planAlsText(ids), bis, lehrerZiel);
   const liste = ids.map(findeAufgabe);
   ansicht.innerHTML = `<div><div class="crumb">Für Sabine</div><h1>${nurApp ? "QR-Code zur App" : nurVerl ? "Freischaltung verlängern" : "QR-Code für die Übeliste"}</h1></div>
-    ${nurApp ? "" : `<div class="notice">Freigeschaltet bis ${esc(langesDatum(bis))} · ${lehrerArt === "monat" ? "Monatsabo" : "Zehnerkarte"} · Tagesziel ${lehrerZiel}</div>`}
+    ${nurApp ? "" : `<div class="notice">${lehrerArt === "uebungen" ? "Nur neue Übungen · Freischaltung bleibt, wie sie ist" : "Freigeschaltet bis " + esc(langesDatum(bis)) + " · " + ARTNAME[lehrerArt]} · Tagesziel ${lehrerZiel}</div>`}
     <div class="qr" id="qr" aria-label="QR-Code"></div>
     ${nurApp ? `<section class="card"><h2>So kommt die App aufs Handy</h2>
         <p class="hint"><b>iPhone:</b> Code mit der Kamera scannen, in Safari öffnen, unten auf Teilen tippen, dann „Zum Home-Bildschirm“.</p>
