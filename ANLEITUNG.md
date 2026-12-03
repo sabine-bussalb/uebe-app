@@ -66,7 +66,7 @@ Dann wie oben **„Commit changes“** klicken.
 | `Schwerpunkt: Nur Bruststimme` | Ein kleines goldenes Schild unter dem Titel der Übung. |
 | `MP3: …` | Name der Aufnahme im Ordner `audio`. Genau gleich schreiben! |
 | `Aufgaben wie bei: Quinte auf „wi“` | Übernimmt alle Aufgaben einer anderen Übung, damit du sie nicht doppelt schreiben musst. Neue Aufgaben schreibst du darunter (z. B. ab AUFGABE 9). Gibt es eine Nummer in beiden, gilt deine neue. Nur einzelne Aufgaben übernehmen: `Aufgaben wie bei: Quinte auf „wi“ (nur 2–6 und 8)` |
-| `AUFGABE 1 – Bereich: …` | Beginnt eine neue Aufgabe. Der Bereich erscheint als farbiges Schild. |
+| `AUFGABE 1 – Bereich: …` | Beginnt eine neue Aufgabe. Der Bereich ist der Name der Aufgabe, so steht sie in der App als Überschrift. |
 | `Kategorie: Zunge` | Unter welcher Kategorie die Aufgabe bei „Nach Kategorien“ steht. Zwei gehen auch: `Kategorie: Zunge, Kiefer`. |
 | `Etikett: Mischstimme` | Die Aufgabe bekommt ein rotes Etikett und steht in ihrer Kategorie unten im Abschnitt „Nur Mischstimme“. |
 | `Was du tust:` `Darauf achten:` `Hilfe:` `Ziel:` | Die Felder einer Aufgabe. Was nicht passt, lässt du einfach weg. |
@@ -82,7 +82,7 @@ Dann wie oben **„Commit changes“** klicken.
 - **Reihenfolge:** Mit der Zeile `Zuerst: 11, 12, 13` unter einer Übung stehen diese Aufgaben vorne.
   Die übrigen folgen der Reihe nach. Ohne diese Zeile gilt die Reihenfolge deiner Nummern.
 - Mehrere Zeilen „Aufgaben wie bei: …“ untereinander sind erlaubt, z. B. Aufgaben aus zwei Übungen.
-- **Bitte die Nummer einer Aufgabe nicht nachträglich ändern.** Daran merkt sich die App, welche Aufgaben deine Schüler angehakt haben. Neue Aufgaben einfach mit der nächsten Nummer hinten anhängen.
+- **Bitte die Nummer einer Aufgabe nicht nachträglich ändern.** Daran erkennt die App, welche Aufgaben auf der Übeliste deiner Schüler stehen. Neue Aufgaben einfach mit der nächsten Nummer hinten anhängen.
 - Wenn etwas nicht klappt: Schick mir einfach deinen Text, ich trage ihn ein.
 
 ---
@@ -106,7 +106,7 @@ Geht sie verloren, kann ich einen neuen Schlüssel machen (dann gelten alte Code
    - Zehnerkarte: freigeschaltet für 4 Wochen ab heute
 3. Tippe die Aufgaben an und dann **„QR-Code zeigen“**.
    Bleibt die Übeliste gleich: **„Nur verlängern“**.
-4. Der Schüler öffnet **seine** App, tippt auf **„Neue Übungen einscannen“** und hält die
+4. Der Schüler öffnet **seine** App, tippt auf **„Übungen einscannen“** und hält die
    Kamera auf deinen Bildschirm. Fertig.
 
 Ist der Schüler nicht da? Dann tippe auf **„Link kopieren“** oder **„Link verschicken“**.
@@ -129,5 +129,6 @@ freigeschaltet ist. Keine Namen, nichts Persönliches.
 - Für je **7 geübte Tage** gibt es einen **Frosttag ❄️** (höchstens 2 auf Vorrat).
   Fehlt ein Tag, wird automatisch ein Frosttag eingesetzt und die Serie bleibt stehen.
 - Ohne Frosttag reißt die Serie; die beste Serie merkt sich die App.
+- **Willkommensgeschenk:** Beim allerersten Einscannen bekommt jeder Schüler einmalig 1 Frosttag geschenkt.
 - Meilensteine: Erste Probe (3), Generalprobe (7), Premiere (14), Standing Ovations (30),
   Zugabe (60), Tournee (100), Ehrenmitglied des Hauses (365).

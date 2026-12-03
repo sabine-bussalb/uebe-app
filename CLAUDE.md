@@ -39,7 +39,7 @@ erwachsen.
 - Sabine stellt auf der Seite „Für Sabine“ (#lehrerin, Link nur auf
   ihren eingerichteten Geräten sichtbar) eine Übeliste
   zusammen und zeigt einen QR-Code. Der Schüler scannt ihn IN der App
-  („Neue Übungen einscannen“), weil das iPhone Browser und
+  („Übungen einscannen“), weil das iPhone Browser und
   Home-Bildschirm-App getrennt speichert. Alternativ Link verschicken.
 - Im Code/Link steht nur ?plan=quinte-wi.1.3.7 – keine Namen.
 - Geführtes Üben: Aufgabe für Aufgabe; abgehakt wird automatisch,

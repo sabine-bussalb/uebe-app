@@ -298,7 +298,7 @@ function zeigeStart() {
         <span class="t">${esc(a.bereich || "Aufgabe " + a.zahl)}${geschafft.has(a.id) ? "<small>heute geschafft</small>" : ""}</span></a>`).join("")}
     </section>`;
   }
-  html += `<a class="btn ghost" href="#scannen">${KAMERA} Neue Übungen einscannen</a>`;
+  html += `<a class="btn ghost" href="#scannen">${KAMERA} Übungen einscannen</a>`;
   if (istSabine()) html += `<a class="btn ghost" href="#lehrerin">Für Sabine: Übeliste zusammenstellen</a>`;
   ansicht.innerHTML = html;
 }
@@ -378,7 +378,7 @@ function serieKarte() {
   const naechster = MEILENSTEINE.find(m => m[0] > s.laenge);
   const punkte = [...Array(ziel)].map((_, i) => `<u class="${i < n ? "ok" : ""}"></u>`).join("");
   const frostText = s.frost ? `❄️ ${s.frost} Frosttag${s.frost === 1 ? "" : "e"} auf Vorrat` : "❄️ Noch kein Frosttag";
-  const bisFrost = s.frost >= FROST_MAX ? "Vorrat voll" : `nächster nach ${FROST_ALLE - s.seitFrost} Übetag${FROST_ALLE - s.seitFrost === 1 ? "" : "en"}`;
+  const bisFrost = s.frost >= FROST_MAX ? "Vorrat voll" : `Nächster nach ${FROST_ALLE - s.seitFrost} Übetag${FROST_ALLE - s.seitFrost === 1 ? "" : "en"}`;
   return `<section class="serie" aria-label="Übe-Serie">
     <div class="zahl-buehne" aria-hidden="true"><div class="strahlen"></div><div class="hof"></div>
       <b class="zahl${s.laenge >= 100 ? " lang" : ""}">${s.laenge}</b>
@@ -461,7 +461,7 @@ function zeigeGesperrt() {
       <p class="hint">Scanne in deiner nächsten Gesangsstunde einfach einen neuen Code, dann geht es weiter. Fragen? Melde dich gern bei Sabine.</p>`
     : `<h1>Willkommen!</h1>
       <p class="hint">Die App wird in deiner Gesangsstunde freigeschaltet. Tippe auf den Knopf und halte die Kamera auf den QR-Code, den dir Sabine zeigt.</p>`}
-    <a class="btn big" href="#scannen">${KAMERA} Code einscannen</a>
+    <a class="btn big" href="#scannen">${KAMERA} Übungen einscannen</a>
     <a class="link small leise-link" href="#lehrerin">Für Sabine: Gerät einrichten</a></div>`;
   hinweis = "";
 }
@@ -718,7 +718,7 @@ async function gefunden(text) {
 
 function zeigeScannen() {
   ansicht.innerHTML = `<div><h1>Übungen einscannen</h1></div>
-    <p class="hint">Halte die Kamera auf den QR-Code, den dir deine Lehrerin zeigt.</p>
+    <p class="hint">Halte die Kamera auf den QR-Code, den dir Sabine zeigt.</p>
     <div class="scanner"><video id="video" playsinline muted></video><div class="rahmen"></div></div>
     <p class="hint" id="scanstatus" aria-live="polite">Kamera wird gestartet …</p>
     <label class="btn ghost" for="foto">Stattdessen ein Foto vom QR-Code machen</label>
@@ -903,10 +903,10 @@ async function zeigeQrCode(modus) {     // "plan", "verlaengern" oder "app"
     ${nurApp ? `<section class="card"><h2>So kommt die App aufs Handy</h2>
         <p class="hint"><b>iPhone:</b> Code mit der Kamera scannen, in Safari öffnen, unten auf Teilen tippen, dann „Zum Home-Bildschirm“.</p>
         <p class="hint"><b>Android:</b> Code scannen, in Chrome oben rechts auf ⋮ tippen, dann „Zum Startbildschirm hinzufügen“.</p></section>`
-      : `<p class="hint">Der Schüler öffnet seine App, tippt auf <b>„Neue Übungen einscannen“</b> und hält die Kamera auf diesen Code.</p>
+      : `<p class="hint">Der Schüler öffnet seine App, tippt auf <b>„Übungen einscannen“</b> und hält die Kamera auf diesen Code.</p>
          ${nurVerl ? `<p class="small">Die Übeliste des Schülers bleibt, wie sie ist. Nur die Freischaltung wird verlängert.</p>`
          : `<section class="card"><h2>Diese Aufgaben sind drin</h2>
-         ${liste.map(a => `<p class="small">Übung ${a.uebung.zahl} „${esc(a.uebung.titel)}“, Aufgabe ${a.zahl}: ${esc(a.bereich)}</p>`).join("")}</section>`}`}
+         ${liste.map(a => `<p class="small">Übung ${a.uebung.zahl} · ${esc(a.uebung.titel)} · Aufgabe ${a.zahl}: ${esc(a.bereich)}</p>`).join("")}</section>`}`}
     <div class="row wrap">
       <button type="button" class="btn ghost" id="kopieren">Link kopieren</button>
       ${navigator.share ? `<button type="button" class="btn ghost" id="teilen">Link verschicken</button>` : ""}
