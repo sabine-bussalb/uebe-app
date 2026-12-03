@@ -222,7 +222,7 @@ App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
 ## Aufgaben-Übersicht für Sabine
 - Aufgaben-Uebersicht.pdf (im Projekt): Kurzliste aller Aufgaben mit
   Sabines Nummern, Übungen mit ihren Aufgaben, alle Texte.
-- Wird aus uebungen.txt erzeugt; nach jeder Änderung an Übungen neu
+- Wird mit „node werkzeuge/uebersicht.js“ aus uebungen.txt erzeugt; nach jeder Änderung an Übungen neu
   erzeugen und Sabine schicken. Nummern 17/18/19/20 stehen nicht in
   ihrem eigenen PDF (17/18 diktiert, 19/20 vergeben).
 
