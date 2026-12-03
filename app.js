@@ -7,15 +7,12 @@
 const APP_ADRESSE = "https://sabine-bussalb.github.io/uebe-app/";
 
 const SPRUECHE = [
-  "Irgendwo hat gerade ein Nachbar heimlich applaudiert.",
-  "Dein Duschkopf ist ab heute offiziell neidisch.",
-  "Standing Ovations, zumindest von der Kaffeemaschine.",
-  "Bitte keine Blumen auf die Bühne werfen.",
-  "Callas hätte genickt. Vielleicht. Bestimmt.",
-  "Die Zimmerpflanze hat sich gerade zu dir gedreht.",
-  "Die Stimmbänder bedanken sich und bitten um ein Glas Wasser.",
-  "Ein Ton wie Samt. Gut, sagen wir: wie sehr guter Cord.",
-  "Das Publikum tobt. Also du. Zu Recht."
+  "Toll gemacht!",
+  "Klasse! Dranbleiben lohnt sich.",
+  "Jippie! 🎉",
+  "Jawoll! 💪🏻",
+  "Super! Weiter so!",
+  "Jetzt geht's voran!"
 ];
 
 /* ---------- Speichern auf dem Gerät ---------- */
@@ -352,7 +349,7 @@ function serieAufgabeGeschafft() {
   const anzahl = heuteGezaehlt() + 1;
   Speicher.schreiben("tageszaehler", { datum: heute, anzahl });
   const s = serieLesen();
-  if (anzahl < tagesziel() || s.bis === heute) return;
+  if (anzahl < tagesziel() || s.bis === heute) return false;
   s.laenge = s.bis === tagPlus(heute, -1) ? s.laenge + 1 : 1;
   s.bis = heute; s.verlauf[heute] = "an"; s.beste = Math.max(s.beste, s.laenge);
   let neuerFrost = false;
@@ -361,7 +358,8 @@ function serieAufgabeGeschafft() {
   const m = MEILENSTEINE.find(x => x[0] === s.laenge);
   if (m) meldungDazu({ art: "meilenstein", tage: m[0], name: m[1], bild: m[2], text: m[3], frost: neuerFrost });
   else if (neuerFrost) hinweis = "Neuer Frosttag ❄️ für 7 Übetage. Er rettet deine Serie, falls du mal einen Tag nicht übst.";
-  else hinweis = "Tagesziel erreicht! Deine Serie steht jetzt bei " + s.laenge + (s.laenge === 1 ? " Tag." : " Tagen.");
+  meldungDazu({ art: "ziel", laenge: s.laenge });
+  return true;
 }
 
 function serieKarte() {
@@ -390,7 +388,10 @@ function meldungZeigen() {
   if (!liste.length || $(".meldung")) return;
   const m = liste[0];
   let bild, titel, text, klein = "", knopf = "Weiter";
-  if (m.art === "meilenstein") {
+  if (m.art === "ziel") {
+    bild = "🎯"; titel = "Tagesziel erreicht!"; text = "Hast du Lust, noch weiter zu üben?";
+    klein = `Deine Serie: ${m.laenge} ${m.laenge === 1 ? "Tag" : "Tage"} in Folge.`;
+  } else if (m.art === "meilenstein") {
     bild = m.bild; titel = m.name + "!"; text = m.text;
     klein = `${m.tage} Tage in Folge` + (m.frost ? ". Dazu gibt's einen Frosttag ❄️." : "");
   } else if (m.art === "frost") {
@@ -409,11 +410,29 @@ function meldungZeigen() {
     ${m.art === "meilenstein" ? `<div class="crumb">${esc(klein)}</div>` : ""}
     <h2>${esc(titel)}</h2><p class="hint">${esc(text)}</p>
     ${m.art !== "meilenstein" ? `<p class="small">${esc(klein)}</p>` : ""}
-    <button type="button" class="btn">${esc(knopf)}</button></div>`;
+    ${m.art === "ziel" ? `<div class="row"><button type="button" class="btn" data-weiter="ja">Ja, weiter üben</button>
+        <button type="button" class="btn ghost" data-weiter="nein">Für heute genug</button></div>`
+      : `<button type="button" class="btn">${esc(knopf)}</button>`}</div>`;
   document.querySelector(".app").appendChild(d);
-  const zu = () => { d.remove(); Speicher.schreiben("serie-meldungen", meldungen().slice(1)); meldungZeigen(); };
-  $("button", d).addEventListener("click", zu);
+  const zu = e => {
+    d.remove(); Speicher.schreiben("serie-meldungen", meldungen().slice(1));
+    if (e.currentTarget.dataset.weiter === "nein") location.hash = "#start";
+    meldungZeigen();
+  };
+  d.querySelectorAll("button").forEach(b => b.addEventListener("click", zu));
   $("button", d).focus();
+  // Feier passend zur Meldung
+  const h2 = $("h2", d), box = $(".meldung-box", d);
+  h2.animate([{ transform: "scale(.7)", opacity: 0 }, { transform: "scale(1.08)", opacity: 1, offset: .6 }, { transform: "scale(1)" }], { duration: 500, easing: "ease-out" });
+  requestAnimationFrame(() => {
+    if (m.art === "ziel") Feier.konfetti(h2);
+    else if (m.art === "meilenstein") {
+      if (m.tage <= 7) Feier.ballons();
+      else if (m.tage === 14) Feier.rosen(h2, box);
+      else if (m.tage === 30 || m.tage >= 365) { Feier.rosen(h2, box); Feier.grossesFeuerwerk(); }
+      else Feier.feuerwerk();
+    }
+  });
 }
 
 /* ---------- Gesperrt ---------- */
@@ -585,12 +604,14 @@ function aufnahmeStoppen() {
   if (aufnahme && aufnahme.rekorder.state !== "inactive") aufnahme.rekorder.stop();
 }
 let aktuelleAufgabe = null;
+let feierWechsel = false;     // abwechselnd Funkenregen und Noten
 function aufnahmeZuEnde() {
   const a = aktuelleAufgabe;
   if (!a || !location.hash.startsWith("#ueben-") || $(".player") === null) return;
   alsGeschafftMerken(a.id);
-  serieAufgabeGeschafft();
-  setTimeout(meldungZeigen, 900);
+  const grosseMeldung = serieAufgabeGeschafft();
+  if (grosseMeldung) setTimeout(meldungZeigen, 900);
+  else { feierWechsel = !feierWechsel; feierWechsel ? Feier.funken() : Feier.noten(); }
   $("#spruch").textContent = SPRUECHE[Math.floor(Math.random() * SPRUECHE.length)];
   $("#status").textContent = "✓ Geschafft!";
   const f = $("#fertig"); f.hidden = false;

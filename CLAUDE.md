@@ -80,6 +80,21 @@ erwachsen.
   Meilenstein, Frosttag-Einsatz und gerissener Serie (ab 3 Tagen).
 - Nicht nerven: keine Töne, keine Benachrichtigungen.
 
+## Feiern und Sprüche (entschieden, gebaut) – feier.js
+- Nach jeder geschafften Aufgabe: „Bravo!“ + Spruch, dazu abwechselnd
+  goldener Funkenregen / aufsteigende goldene Noten.
+- Sprüche (von Sabine ausgewählt): Toll gemacht! · Klasse! Dranbleiben
+  lohnt sich. · Jippie! 🎉 · Jawoll! 💪🏻 · Super! Weiter so! · Jetzt geht's voran!
+- Tagesziel erreicht: Meldung „Tagesziel erreicht! Hast du Lust, noch
+  weiter zu üben?“ (Ja, weiter üben / Für heute genug) mit Konfetti-
+  Kanonen; ein paar Schnipsel bleiben auf der Überschrift liegen.
+- Meilensteine: 3 und 7 Tage Luftballons (bunt); 14 Rosen (fliegen kreuz
+  und quer aufs Häufchen, eine hängt an einem Buchstaben, goldene
+  Explosion + Funken); 30 und 365 Rosen + großes Feuerwerk mit Finale;
+  60 und 100 Feuerwerk. Premiere-Spruch: „Vorhang auf! Bereit für den
+  großen Auftritt!“, Zugabe: „Applaus, Applaus, der Saal tobt!“
+- Bei „Bewegung reduzieren“ im System: keine Animationen.
+
 ## Sich selbst aufnehmen (entschieden, gebaut)
 - Sabines MP3s sind reine Klavierbegleitung (sie singt nicht mit),
   in der App heißen sie „Klavier“.

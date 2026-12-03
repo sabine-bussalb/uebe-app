@@ -167,6 +167,12 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, Menlo, monospace; color: va
 .meldung-box .btn { width: 100%; }
 .meldung-bild { font-size: 60px; line-height: 1; }
 
+/* Feiern (Animationen über der ganzen App) */
+.feier { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.feier canvas { position: absolute; left: 0; top: 0; }
+.feier-teil { position: absolute; left: 0; top: 0; will-change: transform, opacity; line-height: 1; }
+.meldung-box .row { width: 100%; }
+
 /* Kategorien */
 .seg { display: grid; grid-template-columns: 1fr 1fr; background: rgba(0, 0, 0, .3); border-radius: 14px; padding: 4px; gap: 4px; }
 .seg button { font: inherit; font-weight: 700; font-size: 16px; padding: 11px 6px; border-radius: 11px; border: 0; background: transparent; color: var(--ink); opacity: .75; cursor: pointer; }
