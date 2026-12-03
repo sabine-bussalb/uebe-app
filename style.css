@@ -96,7 +96,7 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, Menlo, monospace; color: va
 .link { color: var(--gold); text-align: center; font-weight: 600; padding: 8px; }
 .leise-link { opacity: .55; font-weight: 400; margin-top: 18px; }
 .row { display: flex; gap: 10px; }
-.row .btn { flex: 1; }
+.row .btn { flex: 1 1 0; min-width: 0; }
 .row.wrap { flex-wrap: wrap; }
 
 /* Übeliste */
@@ -217,3 +217,30 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, Menlo, monospace; color: va
 
 button:focus-visible, a:focus-visible, label:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .pop, .punkt, .meldung-box, .zahl-buehne *, .funkel { animation: none !important; } }
+
+/* Nichts darf seitlich überstehen (z. B. iPhone mit „Anzeigezoom: Größerer Text“) */
+.view { overflow-x: hidden; }
+.btn { overflow-wrap: anywhere; }
+.btn.art { flex: 1 1 0 !important; min-width: 0; padding-inline: 8px; }
+.actionbar { margin-inline: calc(-1 * max(18px, env(safe-area-inset-left, 0px))); padding-inline: max(18px, env(safe-area-inset-left, 0px)); }
+
+/* Schmale Bildschirme: alles etwas kompakter */
+@media (max-width: 360px) {
+  body { font-size: 17px; }
+  h1 { font-size: 29px; }
+  h2 { font-size: 21px; }
+  .hint { font-size: 16px; }
+  .view { gap: 14px; padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+  .actionbar { margin-inline: calc(-1 * max(14px, env(safe-area-inset-left, 0px))); padding-inline: max(14px, env(safe-area-inset-left, 0px)); }
+  .card { padding: 14px; gap: 12px; }
+  .btn { font-size: 16px; min-height: 50px; padding: 10px 12px; }
+  .btn.big { font-size: 18px; min-height: 58px; }
+  .field span { font-size: 17px; }
+  .todo { font-size: 16px; padding: 10px 12px; }
+  .seg button { font-size: 14px; }
+  .zahl-buehne { height: 128px; }
+  .zahl-buehne .zahl { font-size: 96px; }
+  .zahl-buehne .zahl.lang { font-size: 70px; }
+  .play { width: 64px; height: 64px; }
+  .appname { font-size: 21px; }
+}
