@@ -217,7 +217,8 @@ App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
 - „Schwerpunkt: …“ zeigt ein kleines Schild unter dem Übungstitel
   (Übung 1, 2: Mittelstimme und Übergang in die Kopfstimme;
   3: Nur Bruststimme; 4: Bruststimme, Mittelstimme, Kopfstimme;
-  5: Mischstimme).
+  5: Mischstimme; 6: Bruststimme, Mittelstimme, Kopfstimme; 7, 8: Mischstimme;
+  9: Übergänge durch alle Register: Brust-, Mittel-, Kopfstimme).
 
 ## Aufgaben-Übersicht für Sabine
 - Aufgaben-Uebersicht.pdf (im Projekt): Kurzliste aller Aufgaben mit
