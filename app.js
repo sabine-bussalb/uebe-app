@@ -59,8 +59,9 @@ function uebungenLesen(text) {
     if (!zeile || zeile.startsWith("#")) { if (!zeile) letztesFeld = null; continue; }
     const gross = zeile.toUpperCase();
 
-    if (gross.startsWith("KATEGORIE:")) {
-      kategorie = zeile.slice(10).trim(); uebung = aufgabe = letztesFeld = null; continue;
+    // RUBRIK: Überschrift über einer Gruppe von Übungen (früher „KATEGORIE:“ vor der ersten Aufgabe)
+    if (gross.startsWith("RUBRIK:") || (gross.startsWith("KATEGORIE:") && !aufgabe)) {
+      kategorie = zeile.slice(zeile.indexOf(":") + 1).trim(); uebung = aufgabe = letztesFeld = null; continue;
     }
     if (gross.startsWith("ÜBUNG:") || gross.startsWith("UEBUNG:")) {
       const titel = zeile.slice(zeile.indexOf(":") + 1).trim();
@@ -70,7 +71,7 @@ function uebungenLesen(text) {
     if (/^aufgabe\b/i.test(zeile) && uebung) {
       const nr = (zeile.match(/^aufgabe\s*(\d+)/i) || [])[1];
       const bereich = (zeile.match(/bereich\s*:\s*(.+)$/i) || [])[1];
-      aufgabe = { nr: nr ? +nr : uebung.aufgaben.length + 1, bereich: bereich ? bereich.trim() : "", felder: {}, extra: [] };
+      aufgabe = { nr: nr ? +nr : uebung.aufgaben.length + 1, bereich: bereich ? bereich.trim() : "", kategorien: [], etikett: "", felder: {}, extra: [] };
       uebung.aufgaben.push(aufgabe); letztesFeld = null; continue;
     }
 
@@ -86,6 +87,9 @@ function uebungenLesen(text) {
         continue;
       }
       if (klein === "bereich") { aufgabe.bereich = wert; continue; }
+      if (klein === "kategorie" || klein === "kategorien") { aufgabe.kategorien = wert.split(/\s*(?:,|\bund\b)\s*/).map(k => k.trim()).filter(Boolean); continue; }
+      if (klein === "etikett") { aufgabe.etikett = wert; continue; }
+      if (klein === "wie oft") continue;   // wird nicht mehr angezeigt
       if (FELDNAMEN[klein]) {
         aufgabe.felder[FELDNAMEN[klein]] = wert;
         letztesFeld = { ziel: aufgabe.felder, key: FELDNAMEN[klein] };
@@ -117,7 +121,7 @@ function uebungenLesen(text) {
     if (!quelle) continue;
     const eigene = new Set(u.aufgaben.map(a => a.nr));
     const kopien = quelle.aufgaben.filter(a => !eigene.has(a.nr) && (!nur || nur.has(a.nr)))
-      .map(a => ({ nr: a.nr, bereich: a.bereich, felder: { ...a.felder }, extra: a.extra.map(e => ({ ...e })) }));
+      .map(a => ({ nr: a.nr, bereich: a.bereich, kategorien: [...a.kategorien], etikett: a.etikett, felder: { ...a.felder }, extra: a.extra.map(e => ({ ...e })) }));
     u.aufgaben = kopien.concat(u.aufgaben).sort((x, y) => x.nr - y.nr);
   }
 
@@ -198,7 +202,7 @@ const istFrei = () => istSabine() || (freiBis() && tagText(new Date()) <= freiBi
 function codeTeile(text) {
   const t = String(text), i = t.indexOf("?");
   const q = new URLSearchParams(i >= 0 ? t.slice(i + 1).split("#")[0] : "");
-  return { plan: q.get("plan") || "", bis: q.get("bis") || "", sig: q.get("sig") || "" };
+  return { plan: q.get("plan") || "", bis: q.get("bis") || "", sig: q.get("sig") || "", ziel: q.get("ziel") || "" };
 }
 async function codePruefen(text) {
   const { plan, bis, sig } = codeTeile(text);
@@ -213,9 +217,9 @@ async function unterschreiben(plan, bis) {
   const k = await crypto.subtle.importKey("jwk", lehrerSchluessel, ECDSA, false, ["sign"]);
   return b64.aus(await crypto.subtle.sign(SIGNIEREN, k, zuUnterschreiben(plan, bis)));
 }
-async function codeLink(plan, bis) {
+async function codeLink(plan, bis, ziel) {
   const sig = await unterschreiben(plan, bis);
-  return APP_ADRESSE + "?" + (plan ? "plan=" + plan + "&" : "") + "bis=" + bis + "&sig=" + sig;
+  return APP_ADRESSE + "?" + (plan ? "plan=" + plan + "&" : "") + "bis=" + bis + (ziel ? "&ziel=" + ziel : "") + "&sig=" + sig;
 }
 function freischaltungBis(art) {
   const h = new Date();
@@ -229,6 +233,8 @@ async function codeUebernehmen(text) {
   const vorher = freiBis();
   const neu = vorher > c.bis ? vorher : c.bis;           // nie verkürzen
   Speicher.schreiben("frei-bis", neu);
+  const z = +codeTeile(text).ziel;
+  if (z >= 1 && z <= 4) Speicher.schreiben("tagesziel", z);
   const ids = c.plan ? planLesen("plan=" + c.plan) : null;
   if (ids) planUebernehmen(ids);
   else hinweis = "Deine Freischaltung gilt jetzt bis " + langesDatum(neu) + ".";
@@ -276,9 +282,9 @@ function zeigeStart() {
   const datum = Speicher.lesen("plan-datum", "");
   let html = "";
   if (hinweis) { html += `<div class="notice">${esc(hinweis)}</div>`; hinweis = ""; }
-  html += ablaufHinweis();
+  html += ablaufHinweis() + serieKarte();
   html += `<div><div class="crumb">${datum ? "Übeliste vom " + esc(datumText(datum)) : "Deine Übeliste"}</div><h1>Deine Übungen</h1></div>
-    <p class="hint">${alle ? "Alles für heute geschafft. Verbeugung, bitte!" : n ? `Heute schon ${n} von ${meine.length} geschafft.` : `${meine.length} ${meine.length === 1 ? "Aufgabe" : "Aufgaben"} für heute.`}</p>
+    <p class="hint">${alle ? "Alles von deiner Liste ist heute geschafft. Verbeugung, bitte!" : `${meine.length} ${meine.length === 1 ? "Aufgabe" : "Aufgaben"} auf deiner Liste.`}</p>
     <a class="btn big" href="#ueben-${esc((meine.find(a => !geschafft.has(a.id)) || meine[0]).id)}">${alle ? "Nochmal von vorn üben" : n ? "Weiter üben" : "Jetzt üben"}</a>`;
   for (const u of UEBUNGEN) {
     const hier = meine.filter(a => a.uebung === u);
@@ -292,6 +298,122 @@ function zeigeStart() {
   html += `<a class="btn ghost" href="#scannen">${KAMERA} Neue Übungen einscannen</a>`;
   if (istSabine()) html += `<a class="btn ghost" href="#lehrerin">Für Sabine: Übeliste zusammenstellen</a>`;
   ansicht.innerHTML = html;
+}
+
+/* ---------- Übe-Serie ----------
+   Ein Tag zählt als geübt, wenn das Tagesziel erreicht ist (Aufgaben bis zum Ende gesungen).
+   Für je 7 geübte Tage gibt es einen Frosttag (höchstens 2). Fehlt ein Tag, wird automatisch
+   ein Frosttag eingesetzt: Die Serie bleibt stehen. Ohne Frosttag reißt sie. */
+const MEILENSTEINE = [
+  [3, "Erste Probe", "🎶", "Die ersten Töne sind gesetzt. Das Ensemble ist beeindruckt."],
+  [7, "Generalprobe", "🎭", "Alles sitzt, die Kostüme passen, nur der Kaffee ist kalt."],
+  [14, "Premiere", "🌹", "Vorhang auf! Zwei Wochen am Stück, das Publikum hält den Atem an."],
+  [30, "Standing Ovations", "👏", "Ein ganzer Monat. Der Saal steht, und die Rosen fliegen."],
+  [60, "Zugabe", "🎤", "Das Publikum geht nicht nach Hause, bevor du noch einmal singst."],
+  [100, "Tournee", "✨", "Hundert Tage. Deine Stimme ist jetzt offiziell auf Reisen."],
+  [365, "Ehrenmitglied des Hauses", "🏛️", "Ein ganzes Jahr. Dein Name steht jetzt auf einem Stuhl im Foyer."]
+];
+const FROST_ALLE = 7, FROST_MAX = 2;
+const tagPlus = (t, n) => { const d = tagAusText(t); return tagText(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)); };
+const tagesziel = () => Speicher.lesen("tagesziel", 2);
+const serieLesen = () => Object.assign({ laenge: 0, frost: 0, beste: 0, bis: "", seitFrost: 0, verlauf: {} }, Speicher.lesen("serie", {}));
+function serieSchreiben(s) {
+  const grenze = tagPlus(tagText(new Date()), -14);
+  for (const t of Object.keys(s.verlauf)) if (t < grenze) delete s.verlauf[t];
+  Speicher.schreiben("serie", s);
+}
+const meldungen = () => Speicher.lesen("serie-meldungen", []);
+const meldungDazu = m => Speicher.schreiben("serie-meldungen", meldungen().concat([m]));
+function heuteGezaehlt() { const z = Speicher.lesen("tageszaehler", { datum: "", anzahl: 0 }); return z.datum === tagText(new Date()) ? z.anzahl : 0; }
+
+/* Beim Öffnen: Tage seit dem letzten Übetag verbuchen (Frosttag einsetzen oder Serie beenden). */
+function serieAbgleichen() {
+  const s = serieLesen();
+  if (!s.bis || !s.laenge) return;
+  const gestern = tagPlus(tagText(new Date()), -1);
+  let t = tagPlus(s.bis, 1), gerettet = 0;
+  while (t <= gestern) {
+    if (s.frost > 0) { s.frost--; s.verlauf[t] = "frost"; s.bis = t; gerettet++; }
+    else {
+      if (s.laenge >= 3) meldungDazu({ art: "gerissen", laenge: s.laenge, beste: s.beste });
+      s.laenge = 0; s.seitFrost = 0; s.bis = ""; s.verlauf = {}; gerettet = 0;
+      break;
+    }
+    t = tagPlus(t, 1);
+  }
+  if (gerettet) meldungDazu({ art: "frost", anzahl: gerettet, laenge: s.laenge, rest: s.frost });
+  serieSchreiben(s);
+}
+
+/* Nach jeder bis zum Ende gesungenen Aufgabe. */
+function serieAufgabeGeschafft() {
+  serieAbgleichen();
+  const heute = tagText(new Date());
+  const anzahl = heuteGezaehlt() + 1;
+  Speicher.schreiben("tageszaehler", { datum: heute, anzahl });
+  const s = serieLesen();
+  if (anzahl < tagesziel() || s.bis === heute) return;
+  s.laenge = s.bis === tagPlus(heute, -1) ? s.laenge + 1 : 1;
+  s.bis = heute; s.verlauf[heute] = "an"; s.beste = Math.max(s.beste, s.laenge);
+  let neuerFrost = false;
+  if (++s.seitFrost >= FROST_ALLE) { s.seitFrost = 0; if (s.frost < FROST_MAX) { s.frost++; neuerFrost = true; } }
+  serieSchreiben(s);
+  const m = MEILENSTEINE.find(x => x[0] === s.laenge);
+  if (m) meldungDazu({ art: "meilenstein", tage: m[0], name: m[1], bild: m[2], text: m[3], frost: neuerFrost });
+  else if (neuerFrost) hinweis = "Neuer Frosttag ❄️ für 7 Übetage. Er rettet deine Serie, falls du mal einen Tag nicht übst.";
+  else hinweis = "Tagesziel erreicht! Deine Serie steht jetzt bei " + s.laenge + (s.laenge === 1 ? " Tag." : " Tagen.");
+}
+
+function serieKarte() {
+  const s = serieLesen(), ziel = tagesziel(), heute = tagText(new Date()), n = Math.min(heuteGezaehlt(), ziel);
+  const lichter = [...Array(7)].map((_, i) => {
+    const t = tagPlus(heute, i - 6), v = s.verlauf[t];
+    return `<i class="${v === "an" ? "an" : v === "frost" ? "frost" : t === heute ? "heute" : ""}" title="${esc(langesDatum(t))}"></i>`;
+  }).join("");
+  const naechster = MEILENSTEINE.find(m => m[0] > s.laenge);
+  const punkte = [...Array(ziel)].map((_, i) => `<u class="${i < n ? "ok" : ""}"></u>`).join("");
+  const frostText = s.frost ? `❄️ ${s.frost} Frosttag${s.frost === 1 ? "" : "e"} auf Vorrat` : "❄️ Noch kein Frosttag";
+  const bisFrost = s.frost >= FROST_MAX ? "Vorrat voll" : `nächster nach ${FROST_ALLE - s.seitFrost} Übetag${FROST_ALLE - s.seitFrost === 1 ? "" : "en"}`;
+  return `<section class="serie" aria-label="Übe-Serie">
+    <div class="zahl"><b>${s.laenge}</b><span>${s.laenge === 1 ? "Tag" : "Tage"} in Folge</span></div>
+    <div class="lichter" aria-hidden="true">${lichter}</div>
+    <div class="heute">Heute: ${punkte} <span>${n >= ziel ? "Tagesziel erreicht ✓" : `${n} von ${ziel} Aufgaben`}</span></div>
+    <div class="zeile"><span>${frostText}</span><span>${bisFrost}</span></div>
+    ${naechster ? `<div class="zeile"><span>Nächster Meilenstein: <b>${esc(naechster[1])}</b> bei ${naechster[0]} Tagen</span></div>` : ""}
+    ${s.beste > s.laenge ? `<div class="zeile"><span>Deine beste Serie: ${s.beste} Tage</span></div>` : ""}
+  </section>`;
+}
+
+/* Meldungen (Meilenstein, Frosttag, Serie gerissen) einmal als Fenster zeigen. */
+function meldungZeigen() {
+  const liste = meldungen();
+  if (!liste.length || $(".meldung")) return;
+  const m = liste[0];
+  let bild, titel, text, klein = "", knopf = "Weiter";
+  if (m.art === "meilenstein") {
+    bild = m.bild; titel = m.name + "!"; text = m.text;
+    klein = `${m.tage} Tage in Folge` + (m.frost ? ". Dazu gibt's einen Frosttag ❄️." : "");
+  } else if (m.art === "frost") {
+    bild = "❄️"; titel = "Serie eingefroren";
+    text = (m.anzahl === 1 ? "Gestern war keine Probe. Ein Frosttag hat" : `An ${m.anzahl} Tagen war keine Probe. ${m.anzahl} Frosttage haben`) +
+      ` deine Serie gerettet. Sie steht weiter bei ${m.laenge} ${m.laenge === 1 ? "Tag" : "Tagen"}.`;
+    klein = `Noch ${m.rest} Frosttag${m.rest === 1 ? "" : "e"} auf Vorrat.`; knopf = "Auf geht's";
+  } else {
+    bild = "🌙"; titel = "Vorhang, Pause, neuer Akt";
+    text = `Deine Serie von ${m.laenge} Tagen ist zu Ende. Auch die Callas hatte spielfreie Abende. Heute beginnt der zweite Akt.`;
+    klein = `Deine beste Serie bisher: ${m.beste} Tage.`; knopf = "Neue Serie starten";
+  }
+  const d = document.createElement("div");
+  d.className = "meldung"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true");
+  d.innerHTML = `<div class="meldung-box"><div class="meldung-bild" aria-hidden="true">${bild}</div>
+    ${m.art === "meilenstein" ? `<div class="crumb">${esc(klein)}</div>` : ""}
+    <h2>${esc(titel)}</h2><p class="hint">${esc(text)}</p>
+    ${m.art !== "meilenstein" ? `<p class="small">${esc(klein)}</p>` : ""}
+    <button type="button" class="btn">${esc(knopf)}</button></div>`;
+  document.querySelector(".app").appendChild(d);
+  const zu = () => { d.remove(); Speicher.schreiben("serie-meldungen", meldungen().slice(1)); meldungZeigen(); };
+  $("button", d).addEventListener("click", zu);
+  $("button", d).focus();
 }
 
 /* ---------- Gesperrt ---------- */
@@ -325,7 +447,7 @@ function zeigeUeben(a) {
 
   ansicht.innerHTML = `
     <div><div class="crumb">${inListe >= 0 ? `Aufgabe ${inListe + 1} von ${meine.length}` : esc(u.titel) + " · Aufgabe " + a.zahl}</div>
-      <h1>${esc(a.bereich || "Aufgabe " + a.zahl)}</h1></div>
+      <h1>${esc(a.bereich || "Aufgabe " + a.zahl)}</h1>${a.etikett ? `<div style="margin-top:8px">${etikettHtml(a)}</div>` : ""}</div>
     <section class="card singen">
       ${u.mp3 ? `<div class="player" data-src="audio/${esc(u.mp3)}">
         <button class="play" type="button" aria-label="Klavier abspielen"><svg viewBox="0 0 24 24">${PLAY}</svg></button>
@@ -467,6 +589,8 @@ function aufnahmeZuEnde() {
   const a = aktuelleAufgabe;
   if (!a || !location.hash.startsWith("#ueben-") || $(".player") === null) return;
   alsGeschafftMerken(a.id);
+  serieAufgabeGeschafft();
+  setTimeout(meldungZeigen, 900);
   $("#spruch").textContent = SPRUECHE[Math.floor(Math.random() * SPRUECHE.length)];
   $("#status").textContent = "✓ Geschafft!";
   const f = $("#fertig"); f.hidden = false;
@@ -475,20 +599,73 @@ function aufnahmeZuEnde() {
 }
 
 /* ---------- Alle Übungen ---------- */
+/* ---------- Kategorien ---------- */
+/* Reihenfolge der Kategorien (neue Kategorien kommen ans Ende) */
+const KATEGORIEN_REIHENFOLGE = ["Stimmsitz", "Zunge", "Luftfluss", "Atmung", "Kiefer", "Stütze", "Stimmbandschluss", "Übergänge"];
+const istMisch = a => /misch/i.test(a.etikett || "");
+const etikettHtml = a => a.etikett ? `<span class="etikett">${esc(a.etikett)}</span>` : "";
+let ansichtArt = Speicher.lesen("ansicht", "uebungen");
+/* Sammelt alle Aufgaben je Kategorie. Dieselbe Aufgabe (gleiche Nummer) steht nur einmal da,
+   mit allen Übungen, in denen sie vorkommt. Mischstimme-Aufgaben kommen in einen eigenen Teil. */
+function kategorienListe() {
+  const karte = new Map();
+  for (const u of UEBUNGEN) for (const a of u.aufgaben) for (const k of a.kategorien) {
+    if (!karte.has(k)) karte.set(k, new Map());
+    const m = karte.get(k);
+    if (!m.has(a.nr)) m.set(a.nr, []);
+    m.get(a.nr).push(a);
+  }
+  const platz = n => { const i = KATEGORIEN_REIHENFOLGE.indexOf(n); return i < 0 ? 99 : i; };
+  return [...karte].sort((x, y) => platz(x[0]) - platz(y[0])).map(([name, m]) => {
+    const eintraege = [...m.values()].map(alle => ({ a: alle[0], alle }));
+    return { name, slug: kurzname(name), normal: eintraege.filter(e => !istMisch(e.a)), misch: eintraege.filter(e => istMisch(e.a)) };
+  });
+}
+function umschalterHtml() {
+  return `<div class="seg" role="group" aria-label="Sortierung">
+    <button type="button" data-ansicht="uebungen" aria-pressed="${ansichtArt === "uebungen"}">Nach Übungen</button>
+    <button type="button" data-ansicht="kategorien" aria-pressed="${ansichtArt === "kategorien"}">Nach Kategorien</button></div>`;
+}
+function umschalterVerdrahten(neuZeichnen) {
+  ansicht.querySelectorAll("[data-ansicht]").forEach(b => b.addEventListener("click", () => {
+    ansichtArt = b.dataset.ansicht; Speicher.schreiben("ansicht", ansichtArt); neuZeichnen();
+  }));
+}
+function zeigeKategorie(slug) {
+  const k = kategorienListe().find(x => x.slug === slug);
+  if (!k) { location.hash = "#alle"; return; }
+  const eintrag = e => `<div class="ktask">${etikettHtml(e.a)}<b>${esc(e.a.bereich || "Aufgabe")}</b>
+      <small>${esc(e.a.felder.tut || "")}</small>
+      <div class="chips">${e.alle.map(a => `<a class="chip" href="#ueben-${esc(a.id)}">Übung ${a.uebung.zahl}</a>`).join("")}</div></div>`;
+  ansicht.innerHTML = `<div><div class="crumb">Kategorie</div><h1>${esc(k.name)}</h1></div>
+    <p class="hint">Tippe auf eine Übung, um die Aufgabe mit dem passenden Klavier zu üben.</p>
+    ${k.normal.length ? `<section class="card">${k.normal.map(eintrag).join("")}</section>` : ""}
+    ${k.misch.length ? `<div class="trenn">Nur Mischstimme</div><section class="card">${k.misch.map(eintrag).join("")}</section>` : ""}
+    <a class="link" href="#alle">← Alle Kategorien</a>`;
+}
+
 function zeigeAlle() {
-  let html = `<div><h1>Alle Übungen</h1></div>
-    <p class="hint">Hier findest du alle Übungen. Tippe auf eine Aufgabe, um sie zu üben.</p>`;
+  let html = `<div><h1>Alle Übungen</h1></div>` + umschalterHtml();
+  if (ansichtArt === "kategorien") {
+    html += `<p class="hint">Tippe auf eine Kategorie.</p>` + kategorienListe().map(k =>
+      `<a class="todo" href="#kategorie-${esc(k.slug)}"><span class="t">${esc(k.name)}</span>
+        <span class="anzahl">${k.normal.length}${k.misch.length ? ` + <span class="etikett">Misch</span>` : ""}</span></a>`).join("");
+    if (istSabine()) html += `<a class="link small" href="#lehrerin">Für Sabine: Übeliste zusammenstellen</a>`;
+    ansicht.innerHTML = html; umschalterVerdrahten(zeigeAlle); return;
+  }
+  html += `<p class="hint">Hier findest du alle Übungen. Tippe auf eine Aufgabe, um sie zu üben.</p>`;
   let kat = null;
   for (const u of UEBUNGEN) {
     if (u.kategorie !== kat) { kat = u.kategorie; html += `<div class="cat">${esc(kat)}</div>`; }
     html += `<section class="card"><div class="kopf"><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2>${schild(u)}</div>
       ${u.singen ? `<p class="hint">${esc(u.singen)}</p>` : ""}
       ${u.aufgaben.map(a => `<a class="todo" href="#ueben-${esc(a.id)}"><span class="n" aria-hidden="true">${a.zahl}</span>
-        <span class="t">${esc(a.bereich || "Aufgabe " + a.zahl)}<small>${esc(a.felder.tut || "")}</small></span></a>`).join("")}
+        <span class="t">${esc(a.bereich || "Aufgabe " + a.zahl)}${a.etikett ? " " + etikettHtml(a) : ""}<small>${esc(a.felder.tut || "")}</small></span></a>`).join("")}
     </section>`;
   }
   if (istSabine()) html += `<a class="link small" href="#lehrerin">Für Sabine: Übeliste zusammenstellen</a>`;
   ansicht.innerHTML = html;
+  umschalterVerdrahten(zeigeAlle);
 }
 
 /* ---------- Einscannen ---------- */
@@ -563,6 +740,7 @@ function zeigeScannen() {
 /* ---------- Für Sabine: Übeliste zusammenstellen ---------- */
 let lehrerAuswahl = new Set(Speicher.lesen("lehrer-auswahl", []));
 let lehrerArt = Speicher.lesen("lehrer-art", "monat");
+let lehrerZiel = Speicher.lesen("lehrer-ziel", 2);
 function zeigeEinrichten() {
   ansicht.innerHTML = `<div><div class="crumb">Für Sabine</div><h1>Dieses Gerät einrichten</h1></div>
     <p class="hint">Hier stellst du Übelisten und Freischaltungen zusammen. Dafür braucht dieses Gerät einmalig deinen persönlichen Schlüssel.</p>
@@ -603,12 +781,26 @@ function zeigeLehrerin() {
       </div>
       <p class="small" id="artinfo"></p>
     </section>
-    <p class="hint">Tippe die Aufgaben an, die dein Schüler üben soll. Dann bekommst du einen QR-Code.</p>`;
-  for (const u of UEBUNGEN) {
+    <section class="card">
+      <h2>Tagesziel für die Übe-Serie</h2>
+      <div class="row" role="radiogroup" aria-label="Tagesziel">
+        ${[1, 2, 3, 4].map(z => `<button type="button" class="btn ghost art zielwahl" data-ziel="${z}" role="radio" aria-checked="${lehrerZiel === z}">${lehrerZiel === z ? "✓\u00a0" : ""}${z}</button>`).join("")}
+      </div>
+      <p class="small">So viele Aufgaben am Tag, damit der Tag als geübt zählt.</p>
+    </section>
+    <p class="hint">Tippe die Aufgaben an, die dein Schüler üben soll. Dann bekommst du einen QR-Code.</p>` + umschalterHtml();
+  if (ansichtArt === "kategorien") {
+    const zeile = e => `<div class="ktask">${etikettHtml(e.a)}<b>${esc(e.a.bereich || "Aufgabe")}</b>
+        <div class="chips">${e.alle.map(a => `<button type="button" class="chip wahlchip" data-id="${esc(a.id)}" aria-pressed="${lehrerAuswahl.has(a.id)}">${lehrerAuswahl.has(a.id) ? "✓ " : ""}Übung ${a.uebung.zahl}</button>`).join("")}</div></div>`;
+    for (const k of kategorienListe()) {
+      html += `<section class="card"><h2>${esc(k.name)}</h2>${k.normal.map(zeile).join("")}
+        ${k.misch.length ? `<div class="trenn">Nur Mischstimme</div>${k.misch.map(zeile).join("")}` : ""}</section>`;
+    }
+  } else for (const u of UEBUNGEN) {
     html += `<section class="card"><div class="kopf"><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2>${schild(u)}</div>
       ${u.aufgaben.map(a => `<button type="button" class="pick" data-id="${esc(a.id)}" aria-pressed="${lehrerAuswahl.has(a.id)}">
         <span class="box" aria-hidden="true">${lehrerAuswahl.has(a.id) ? "✓" : ""}</span>
-        <span class="txt"><b>${a.zahl}. ${esc(a.bereich || "Aufgabe")}</b><span>${esc(a.felder.tut || "")}</span></span></button>`).join("")}
+        <span class="txt"><b>${a.zahl}. ${esc(a.bereich || "Aufgabe")} ${etikettHtml(a)}</b><span>${esc(a.felder.tut || "")}</span></span></button>`).join("")}
     </section>`;
   }
   html += `<div class="actionbar"><div class="row">
@@ -626,16 +818,23 @@ function zeigeLehrerin() {
     $("#zumcode").textContent = n ? `QR-Code zeigen (${n})` : "QR-Code zeigen";
     $("#zumcode").classList.toggle("aus", !n);
   };
-  ansicht.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => {
+  ansicht.querySelectorAll(".pick, .wahlchip").forEach(b => b.addEventListener("click", () => {
     const id = b.dataset.id;
     lehrerAuswahl.has(id) ? lehrerAuswahl.delete(id) : lehrerAuswahl.add(id);
     Speicher.schreiben("lehrer-auswahl", [...lehrerAuswahl]);
-    b.setAttribute("aria-pressed", lehrerAuswahl.has(id)); $(".box", b).textContent = lehrerAuswahl.has(id) ? "✓" : "";
+    const an = lehrerAuswahl.has(id);
+    // dieselbe Aufgabe kann in zwei Kategorien stehen: alle passenden Knöpfe mitändern
+    ansicht.querySelectorAll(`[data-id="${CSS.escape(id)}"]`).forEach(x => {
+      x.setAttribute("aria-pressed", an);
+      if (x.classList.contains("pick")) $(".box", x).textContent = an ? "✓" : "";
+      else x.textContent = (an ? "✓ " : "") + x.textContent.replace(/^✓ /, "");
+    });
     knopf();
   }));
+  umschalterVerdrahten(zeigeLehrerin);
   $("#leeren").addEventListener("click", () => { lehrerAuswahl.clear(); Speicher.schreiben("lehrer-auswahl", []); zeigeLehrerin(); });
   const artZeigen = () => {
-    ansicht.querySelectorAll(".art").forEach(b => {
+    ansicht.querySelectorAll(".art[data-art]").forEach(b => {
       const an = b.dataset.art === lehrerArt;
       b.setAttribute("aria-checked", an);
       b.textContent = (an ? "✓\u00a0" : "") + (b.dataset.art === "monat" ? "Monatsabo" : "Zehnerkarte");
@@ -643,7 +842,11 @@ function zeigeLehrerin() {
     $("#artinfo").textContent = "Freigeschaltet bis " + langesDatum(freischaltungBis(lehrerArt)) +
       (lehrerArt === "monat" ? " (Ende nächster Monat)." : " (4 Wochen ab heute).");
   };
-  ansicht.querySelectorAll(".art").forEach(b => b.addEventListener("click", () => { lehrerArt = b.dataset.art; Speicher.schreiben("lehrer-art", lehrerArt); artZeigen(); }));
+  ansicht.querySelectorAll(".zielwahl").forEach(b => b.addEventListener("click", () => {
+    lehrerZiel = +b.dataset.ziel; Speicher.schreiben("lehrer-ziel", lehrerZiel);
+    ansicht.querySelectorAll(".zielwahl").forEach(x => { const an = +x.dataset.ziel === lehrerZiel; x.setAttribute("aria-checked", an); x.textContent = (an ? "✓\u00a0" : "") + x.dataset.ziel; });
+  }));
+  ansicht.querySelectorAll(".art[data-art]").forEach(b => b.addEventListener("click", () => { lehrerArt = b.dataset.art; Speicher.schreiben("lehrer-art", lehrerArt); artZeigen(); }));
   artZeigen();
   knopf();
 }
@@ -660,10 +863,10 @@ async function zeigeQrCode(modus) {     // "plan", "verlaengern" oder "app"
   const ids = nurVerl ? [] : alleAufgaben().map(a => a.id).filter(id => lehrerAuswahl.has(id));
   if (modus === "plan" && !ids.length) { location.hash = "#lehrerin"; return; }
   const bis = freischaltungBis(lehrerArt);
-  const link = nurApp ? APP_ADRESSE : await codeLink(nurVerl ? "" : planAlsText(ids), bis);
+  const link = nurApp ? APP_ADRESSE : await codeLink(nurVerl ? "" : planAlsText(ids), bis, lehrerZiel);
   const liste = ids.map(findeAufgabe);
   ansicht.innerHTML = `<div><div class="crumb">Für Sabine</div><h1>${nurApp ? "QR-Code zur App" : nurVerl ? "Freischaltung verlängern" : "QR-Code für die Übeliste"}</h1></div>
-    ${nurApp ? "" : `<div class="notice">Freigeschaltet bis ${esc(langesDatum(bis))} · ${lehrerArt === "monat" ? "Monatsabo" : "Zehnerkarte"}</div>`}
+    ${nurApp ? "" : `<div class="notice">Freigeschaltet bis ${esc(langesDatum(bis))} · ${lehrerArt === "monat" ? "Monatsabo" : "Zehnerkarte"} · Tagesziel ${lehrerZiel}</div>`}
     <div class="qr" id="qr" aria-label="QR-Code"></div>
     ${nurApp ? `<section class="card"><h2>So kommt die App aufs Handy</h2>
         <p class="hint"><b>iPhone:</b> Code mit der Kamera scannen, in Safari öffnen, unten auf Teilen tippen, dann „Zum Home-Bildschirm“.</p>
@@ -700,7 +903,9 @@ function zeigen() {
   else if (h.startsWith("ueben-")) {
     const a = findeAufgabe(h.slice(6));
     if (a) { zeigeUeben(a); if (!meineListe.includes(a.id)) tab = "alle"; } else zeigeStart();
-  } else if (h === "alle") { zeigeAlle(); tab = "alle"; }
+  }
+  else if (h === "alle") { zeigeAlle(); tab = "alle"; }
+  else if (h.startsWith("kategorie-")) { zeigeKategorie(h.slice(10)); tab = "alle"; }
   else if (h === "scannen") zeigeScannen();
   else if (h === "lehrerin") { zeigeLehrerin(); tab = ""; }
   else if (h === "qrcode") { zeigeQrCode("plan"); tab = ""; }
@@ -713,6 +918,7 @@ function zeigen() {
   }
   ansicht.scrollTop = 0; window.scrollTo(0, 0);
   abspielerAktualisieren();
+  if (istFrei() && (tab === "start" || tab === "alle")) meldungZeigen();
 }
 
 /* ---------- Abspielen ---------- */
@@ -770,6 +976,7 @@ async function start() {
     if (!(await codeUebernehmen(location.search))) hinweis = "Dieser Link ist leider nicht gültig. Bitte lass dir von Sabine einen neuen geben.";
     history.replaceState(null, "", location.pathname + "#start");
   }
+  serieAbgleichen();
   window.addEventListener("hashchange", zeigen);
   zeigen();
 }

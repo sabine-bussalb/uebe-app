@@ -40,13 +40,14 @@ Was wir singen: Eine Oktave hoch und runter auf „ng“.
 MP3: oktave-ng.mp3
 
   AUFGABE 1 – Bereich: Resonanz
+  Kategorie: Stimmsitz
   Was du tust: …
   Darauf achten: …
   Hilfe: …
   Ziel: …
-  Wie oft: 3 Durchgänge
 
   AUFGABE 2 – Bereich: Atmung
+  Kategorie: Atmung
   Was du tust: …
   Darauf achten: …
 ```
@@ -59,14 +60,16 @@ Dann wie oben **„Commit changes“** klicken.
 
 | Was du schreibst | Was die App daraus macht |
 |---|---|
-| `KATEGORIE: Technische Übungen` | Eine Überschrift, unter der alle folgenden Übungen stehen. Für eine neue Gruppe (z. B. „Aufwärmen“) einfach eine neue KATEGORIE-Zeile schreiben. |
+| `RUBRIK: Technische Übungen` | Eine Überschrift, unter der alle folgenden Übungen stehen. Für eine neue Gruppe (z. B. „Aufwärmen“) einfach eine neue RUBRIK-Zeile schreiben. |
 | `ÜBUNG: …` | Beginnt eine neue Übung. |
 | `Was wir singen: …` | Kurze Beschreibung der Übung. |
 | `Schwerpunkt: Nur Bruststimme` | Ein kleines goldenes Schild unter dem Titel der Übung. |
 | `MP3: …` | Name der Aufnahme im Ordner `audio`. Genau gleich schreiben! |
 | `Aufgaben wie bei: Quinte auf „wi“` | Übernimmt alle Aufgaben einer anderen Übung, damit du sie nicht doppelt schreiben musst. Neue Aufgaben schreibst du darunter (z. B. ab AUFGABE 9). Gibt es eine Nummer in beiden, gilt deine neue. Nur einzelne Aufgaben übernehmen: `Aufgaben wie bei: Quinte auf „wi“ (nur 2–6 und 8)` |
 | `AUFGABE 1 – Bereich: …` | Beginnt eine neue Aufgabe. Der Bereich erscheint als farbiges Schild. |
-| `Was du tust:` `Darauf achten:` `Hilfe:` `Ziel:` `Wie oft:` | Die Felder einer Aufgabe. Was nicht passt, lässt du einfach weg. |
+| `Kategorie: Zunge` | Unter welcher Kategorie die Aufgabe bei „Nach Kategorien“ steht. Zwei gehen auch: `Kategorie: Zunge, Kiefer`. |
+| `Etikett: Mischstimme` | Die Aufgabe bekommt ein rotes Etikett und steht in ihrer Kategorie unten im Abschnitt „Nur Mischstimme“. |
+| `Was du tust:` `Darauf achten:` `Hilfe:` `Ziel:` | Die Felder einer Aufgabe. Was nicht passt, lässt du einfach weg. |
 | Eine Zeile **ohne** Doppelpunkt | Gehört noch zum Feld darüber. So kannst du lange Texte über mehrere Zeilen schreiben. |
 | Eine Zeile, die mit `#` beginnt | Eine Notiz nur für dich. Die App zeigt sie nicht an. |
 
@@ -97,7 +100,8 @@ Geht sie verloren, kann ich einen neuen Schlüssel machen (dann gelten alte Code
 
 **In jeder Stunde:**
 1. Öffne „Für Sabine“.
-2. Wähle oben **Monatsabo** oder **Zehnerkarte**.
+2. Wähle oben **Monatsabo** oder **Zehnerkarte** und das **Tagesziel** (1–4 Aufgaben pro Tag
+   für die Übe-Serie; ohne Angabe gilt 2).
    - Monatsabo: freigeschaltet bis Ende des nächsten Monats
    - Zehnerkarte: freigeschaltet für 4 Wochen ab heute
 3. Tippe die Aufgaben an und dann **„QR-Code zeigen“**.
@@ -115,3 +119,15 @@ zeigt die App nur „Willkommen! Die App wird in deiner Gesangsstunde freigescha
 
 **Datenschutz:** Im QR-Code steht nur, welche Aufgaben gemeint sind und bis wann die App
 freigeschaltet ist. Keine Namen, nichts Persönliches.
+
+---
+
+## 4. Die Übe-Serie
+
+- Ein Tag zählt als geübt, wenn das **Tagesziel** erreicht ist (Aufgaben bis zum Ende gesungen).
+  Das Tagesziel stellst du pro Schüler im QR-Code ein.
+- Für je **7 geübte Tage** gibt es einen **Frosttag ❄️** (höchstens 2 auf Vorrat).
+  Fehlt ein Tag, wird automatisch ein Frosttag eingesetzt und die Serie bleibt stehen.
+- Ohne Frosttag reißt die Serie; die beste Serie merkt sich die App.
+- Meilensteine: Erste Probe (3), Generalprobe (7), Premiere (14), Standing Ovations (30),
+  Zugabe (60), Tournee (100), Ehrenmitglied des Hauses (365).

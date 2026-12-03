@@ -61,6 +61,25 @@ erwachsen.
 - Ein Schloss, kein Tresor: Texte und MP3s sind auf GitHub öffentlich.
 - Bisher hat noch niemand die App; zuerst testen zwei Schüler.
 
+## Kategorien (entschieden, gebaut)
+- „Alle Übungen“ und „Für Sabine“ haben einen Umschalter „Nach Übungen /
+  Nach Kategorien“. Reihenfolge: Stimmsitz, Zunge, Luftfluss, Atmung,
+  Kiefer, Stütze, Stimmbandschluss, Übergänge.
+- In uebungen.txt pro Aufgabe „Kategorie: …“ (auch zwei: „Zunge, Kiefer“)
+  und „Etikett: Mischstimme“ → eigener Abschnitt „Nur Mischstimme“.
+- Gruppenüberschrift heißt jetzt „RUBRIK:“ (früher KATEGORIE:).
+- „Wie oft“ wird nicht angezeigt.
+
+## Übe-Serie (entschieden, gebaut)
+- Tag zählt, wenn das Tagesziel erreicht ist (Anzahl bis zum Ende
+  gesungener Aufgaben, auch Wiederholungen). Standard 2, pro Schüler
+  über den QR-Code (&ziel=1–4) einstellbar.
+- Frosttag ❄️ („Serie einfrieren“, nicht Speiseeis!): 1 pro 7 Übetage,
+  max. 2, wird automatisch eingesetzt. Ohne Frosttag reißt die Serie.
+- Meilensteine 3/7/14/30/60/100/365 mit Bühnennamen; Meldungen nur bei
+  Meilenstein, Frosttag-Einsatz und gerissener Serie (ab 3 Tagen).
+- Nicht nerven: keine Töne, keine Benachrichtigungen.
+
 ## Sich selbst aufnehmen (entschieden, gebaut)
 - Sabines MP3s sind reine Klavierbegleitung (sie singt nicht mit),
   in der App heißen sie „Klavier“.

@@ -7,12 +7,17 @@
 #  Spielregeln:
 #  - Zeilen, die mit # anfangen, sind Notizen nur für dich.
 #    Die App zeigt sie nicht an.
-#  - KATEGORIE: steht über einer Gruppe von Übungen.
+#  - RUBRIK: steht über einer Gruppe von Übungen (z. B. „Technische Übungen“).
 #  - ÜBUNG: beginnt eine neue Übung.
 #  - AUFGABE: beginnt eine neue Aufgabe zur Übung darüber.
 #  - Felder, die nicht passen, lässt du einfach weg.
 #    Mögliche Felder bei einer Aufgabe:
-#    Was du tust / Darauf achten / Hilfe / Ziel / Wie oft
+#    Kategorie / Etikett / Was du tust / Darauf achten / Hilfe / Ziel
+#  - Kategorie: z. B. „Zunge“ oder zwei: „Zunge, Kiefer“.
+#    Gültig: Stimmsitz, Zunge, Luftfluss, Atmung, Kiefer, Stütze,
+#    Stimmbandschluss, Übergänge (neue Kategorien entstehen von selbst).
+#  - Etikett: Mischstimme  → Aufgabe steht in jeder Kategorie unten
+#    im Abschnitt „Nur Mischstimme“.
 #  - „Aufgaben wie bei: …“ unter einer Übung übernimmt alle Aufgaben
 #    einer anderen Übung. Neue Aufgaben schreibst du einfach darunter.
 #    Nur einzelne übernehmen: „Aufgaben wie bei: … (nur 2–6 und 8)“
@@ -25,7 +30,7 @@
 # ================================================================
 
 
-KATEGORIE: Technische Übungen
+RUBRIK: Technische Übungen
 
 
 ÜBUNG: Quinte auf „wi“
@@ -35,48 +40,57 @@ Schwerpunkt: Mittelstimme und Übergang in die Kopfstimme
 Zuerst: 1, 17
 
   AUFGABE 1 – Bereich: Resonanz in Mittelstimme und Kopfstimme
+  Kategorie: Stimmsitz
   Was du tust: Sing deine Zähne an. Bleib dort, der Ton bewegt sich von alleine.
   Darauf achten: Es soll an den Zähnen vibrieren. Der Ton soll am harten Gaumen nach hinten wandern, bis er nach oben hinten seitlich kippt.
   Ziel: In die Mittel- und Kopfresonanz singen und die Platzierung dieser Register sichern.
 
   AUFGABE 2 – Bereich: Lockerung der Zunge
+  Kategorie: Zunge
   Was du tust: Zunge liegt vorne an den Zähnen.
   Darauf achten: Zunge soll ganz weich bleiben.
   Ziel: Verspannungen in der Zunge lösen.
 
   AUFGABE 3 – Bereich: Luftfluss
+  Kategorie: Luftfluss
   Was du tust: Lass die Luft vollkommen gleichmäßig fließen.
   Darauf achten: Töne nicht mit der Luft trennen, eher an Glissando denken.
   Ziel: Gleichmäßigen Luftfluss trainieren.
 
   AUFGABE 4 – Bereich: Atmung
+  Kategorie: Atmung
   Was du tust: Bei jeder Atmung nur den Bauch fallen und die Luft einströmen lassen.
   Darauf achten: Passiv atmen, nicht die Luft reinziehen.
   Ziel: Passives Einatmen üben, Luftregulation.
 
   AUFGABE 5 – Bereich: Kieferlockerung
+  Kategorie: Kiefer
   Was du tust: Den Kiefer hängen lassen und immer bewegen.
   Darauf achten: Gleichmäßig öffnen und schließen, nicht rastern.
   Ziel: Kiefer soll immer in Bewegung und locker sein.
 
   AUFGABE 6 – Bereich: Zungenstellung
+  Kategorie: Zunge
   Was du tust: Schiebe die Zunge vorne hinter den unteren Schneidezähnen in den weichen Teil der Zunge und behalte sie während der ganzen Zeit dort.
   Darauf achten: Die Zunge muss so weich wie möglich bleiben und soll nicht aus der Stellung wegrutschen.
   Ziel: Der Zungengrund wird angehoben und die Zunge liegt in der richtigen Wölbung vorne.
 
   AUFGABE 7 – Bereich: Stütze
+  Kategorie: Stütze
   Was du tust: Lass beim Singen den Bauch komplett locker und beobachte, wie er sich mit steigender Tonhöhe nach außen wölbt.
   Darauf achten: Die Bauchdecke muss komplett losgelassen werden.
   Hilfe: Leicht an Pupsen denken.
   Ziel: Der Ton wird auf den Körper gesetzt und die Bassresonanzen werden aktiviert.
 
   AUFGABE 8 – Bereich: Stimmbandschluss
+  Kategorie: Stimmbandschluss
   Was du tust: Achte beim Singen auf den kleinen Widerstand zwischen Zunge und Gaumensegel.
   Darauf achten: Achte auf das Klingeln im Ton und versuche, es nicht zu verlieren.
   Hilfe: Sing „gi“ und achte darauf, dass die Zunge nur ganz wenig den Gaumen verlässt.
   Ziel: Unterstützung für den Stimmbandschluss.
 
   AUFGABE 17 – Bereich: Übergang in die Kopfstimme
+  Kategorie: Übergänge
   Was du tust: Beobachte, wie sich der Ton am harten Gaumen nach hinten bewegt, bis er irgendwann in den weichen Gaumen fällt.
   Darauf achten: Der Ton bewegt sich von alleine, und die Luft fließt weiter nach vorne. Einfach nach hinten loslassen, nicht die Luft anhalten.
   Ziel: Von der Mittelstimme in die Kopfstimme wechseln.
@@ -90,11 +104,13 @@ Aufgaben wie bei: Quinte auf „wi“
 Zuerst: 1, 17
 
   AUFGABE 9 – Bereich: Vokalausgleich
+  Kategorie: Zunge, Kiefer
   Was du tust: Bewege deine Zungenränder langsam von der oberen Zahnreihe weg, bis du auf „a“ landest.
   Darauf achten: Die Zunge muss weich bleiben. Nicht mit der Zunge bei „i“ gegen die Zähne drücken. Und vor allem: die Zunge so viel wie nötig, so wenig wie möglich bewegen.
   Ziel: Der Ton soll bei „i“ vorne sein und sich dort auch beim Vokal „a“ nicht von vorne wegbewegen.
 
   AUFGABE 10 – Bereich: Luftfluss
+  Kategorie: Luftfluss
   Was du tust: Die Luft fließt gleichmäßig immer weiter zwischen „i“ und „a“.
   Darauf achten: Nicht die Luft zwischen „i“ und „a“ anhalten, sondern konstant weiter fließen lassen, und zwar bis zum Schluss der Übung.
   Ziel: Die Luft soll auch bei verschiedenen Vokalen gleichmäßig fließen.
@@ -108,18 +124,21 @@ Aufgaben wie bei: Quinte auf „wi“ (nur 2–6 und 8)
 Zuerst: 11, 12, 13
 
   AUFGABE 11 – Bereich: Stimmsitz Bruststimme
+  Kategorie: Stimmsitz
   Was du tust: Sing seitlich unten in den Bereich unter den Ohren und spüre dabei die Vibration.
   Darauf achten: Versuche, die Vibration nicht zu verlieren und viel Luft zu benutzen.
   Hilfe: Lass den Bauch locker.
   Ziel: In die Brustresonanz singen und die Platzierung für dieses Register sichern.
 
   AUFGABE 12 – Bereich: Mitten ansingen
+  Kategorie: Stütze
   Was du tust: Konzentriere dich auf das Brustbein und lehne den Ton innerlich an das Brustbein an.
   Darauf achten: Versuche, die Vibration im Brustraum zu spüren.
   Hilfe: Stell dir vor, dass der Ton Wärme im Brustkorb ausstrahlt.
   Ziel: Dem Ton mehr Fülle geben.
 
   AUFGABE 13 – Bereich: Stütze
+  Kategorie: Stütze
   Was du tust: Konzentriere dich darauf, den Bauch komplett locker zu lassen, sowohl beim Atmen als auch beim Singen.
   Darauf achten: Lass den Bauch bis in die Leisten los.
   Ziel: Möglichst viele Bassresonanzen erreichen.
@@ -134,6 +153,7 @@ Aufgaben wie bei: Tonleiter nach unten auf „ja“ (nur 12)
 Zuerst: 1, 18
 
   AUFGABE 18 – Bereich: Übergänge durch alle Register
+  Kategorie: Übergänge
   Was du tust: Beobachte, wie du aus dem Bruststimmsitz seitlich unter den Ohren nach vorne an den harten Gaumen wechselst. Dann beobachte, wie sich der Ton am harten Gaumen nach hinten bewegt, bis er irgendwann in den weichen Gaumen fällt.
   Darauf achten: Der Ton bewegt sich von alleine, und die Luft fließt weiter nach vorne. Einfach nach hinten loslassen, nicht die Luft anhalten.
   Ziel: Von der Bruststimme in die Mittelstimme und dann in die Kopfstimme wechseln.
@@ -148,16 +168,22 @@ Aufgaben wie bei: Tonleiter nach unten auf „ja“ (nur 12)
 Zuerst: 14, 15, 16
 
   AUFGABE 14 – Bereich: Stimmsitz Mischstimme
+  Kategorie: Stimmsitz
+  Etikett: Mischstimme
   Was du tust: Sing seitlich aus den Ohren heraus und versuche dabei, wie eine Hexe oder wie Kermit der Frosch zu klingen.
   Darauf achten: Der Ton soll seitlich bleiben und nicht in die Mitte rutschen.
   Ziel: Die Platzierung für den Mischstimmsitz sichern.
 
   AUFGABE 15 – Bereich: Stimmbandschluss
+  Kategorie: Stimmbandschluss
+  Etikett: Mischstimme
   Was du tust: Achte beim Singen darauf, dass die Zungenränder möglichst weit oben stehen. Dabei soll die Zunge aber möglichst weich bleiben.
   Darauf achten: Du solltest einen leichten Widerstand spüren, wenn die Luft in den Mundraum kommt. Du kannst auch versuchen, das Klingeln im Ton zu verfolgen.
   Ziel: Den Stimmbandschluss gewährleisten.
 
   AUFGABE 16 – Bereich: Übergang in die Mischstimme
+  Kategorie: Übergänge
+  Etikett: Mischstimme
   Was du tust: Versuche, den Stimmsitz aus der Bruststimme heraus seitlich einfach nur gleichmäßig nach oben zu schieben.
   Darauf achten: Immer an der Seite bleiben und nicht in die Mitte abrutschen, aber keinesfalls drücken oder schieben. Es muss ganz leicht gehen.
   Hilfe: Falls es sich angestrengt anfühlt, versuche leiser zu singen, vor allem in der Höhe.
