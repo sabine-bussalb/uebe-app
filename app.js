@@ -373,7 +373,7 @@ function serieKarte() {
   const frostText = s.frost ? `❄️ ${s.frost} Frosttag${s.frost === 1 ? "" : "e"} auf Vorrat` : "❄️ Noch kein Frosttag";
   const bisFrost = s.frost >= FROST_MAX ? "Vorrat voll" : `nächster nach ${FROST_ALLE - s.seitFrost} Übetag${FROST_ALLE - s.seitFrost === 1 ? "" : "en"}`;
   return `<section class="serie" aria-label="Übe-Serie">
-    <div class="zahl"><b>${s.laenge}</b><span>${s.laenge === 1 ? "Tag" : "Tage"} in Folge</span></div>
+    <div class="zahl"><b>${s.laenge}</b><span>${s.laenge === 1 ? "Tag" : "Tage"}<br>in Folge geübt</span></div>
     <div class="lichter" aria-hidden="true">${lichter}</div>
     <div class="heute">Heute: ${punkte} <span>${n >= ziel ? "Tagesziel erreicht ✓" : `${n} von ${ziel} Aufgaben`}</span></div>
     <div class="zeile"><span>${frostText}</span><span>${bisFrost}</span></div>

@@ -2,6 +2,7 @@
    Große Schrift und große Knöpfe, damit es jeder bequem bedienen kann. */
 
 @font-face { font-family: "DM Serif Display"; src: url("fonts/dm-serif-display.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Parisienne"; src: url("fonts/parisienne-ziffern.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 
 :root {
@@ -148,8 +149,11 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, Menlo, monospace; color: va
 /* Übe-Serie */
 .serie { background: linear-gradient(160deg, rgba(233, 185, 73, .16), rgba(138, 47, 77, .28)); border: 1px solid rgba(233, 185, 73, .45); border-radius: 18px; padding: 14px 16px; display: grid; gap: 9px; }
 .serie .zahl { display: flex; align-items: baseline; gap: 10px; }
-.serie .zahl b { font-family: var(--head); font-weight: 400; font-size: 46px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
-.serie .zahl span { font-weight: 700; font-size: 18px; }
+.serie .zahl { align-items: center; gap: 14px; }
+.serie .zahl b { font-family: "Parisienne", var(--head); font-weight: 400; font-size: 88px; line-height: .9; padding: 4px 16px 0 2px;
+  background: linear-gradient(180deg, #fff3c4 0%, var(--gold) 45%, #c58f22 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 10px rgba(233, 185, 73, .45)); }
+.serie .zahl span { font-weight: 700; font-size: 19px; line-height: 1.2; }
 .lichter { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .lichter i { height: 18px; border-radius: 50% 50% 4px 4px; background: rgba(247, 236, 223, .14); }
 .lichter i.an { background: radial-gradient(circle at 50% 30%, #fff3c4, var(--gold)); box-shadow: 0 0 9px rgba(233, 185, 73, .7); }
