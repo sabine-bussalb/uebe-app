@@ -602,7 +602,10 @@ async function aufnahmeStarten(a) {
     strom = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
   } catch (e) {
     const h = $("#aufnahmehinweis");
-    if (h) h.textContent = "Das Mikrofon lässt sich nicht einschalten. Erlaube der App in den Einstellungen deines Handys, das Mikrofon zu benutzen.";
+    const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (h) h.textContent = apple
+      ? "Das Mikrofon ist noch nicht erlaubt. So geht's: Öffne die Einstellungen deines iPhones → Apps → Safari → Mikrofon und wähle „Fragen“. Dann diese App ganz schließen, neu öffnen und beim Aufnehmen auf „Erlauben“ tippen."
+      : "Das Mikrofon ist noch nicht erlaubt. Erlaube es in den Einstellungen deines Browsers für diese Seite (meist über das Schloss-Symbol neben der Adresse) und versuch es dann noch einmal.";
     return;
   }
   const art = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
