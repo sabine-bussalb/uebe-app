@@ -35,6 +35,12 @@ function heuteGeschafft() {
 function alsGeschafftMerken(id) {
   const s = heuteGeschafft(); s.add(id);
   Speicher.schreiben("heute", { datum: heute(), ids: [...s] });
+  if (meineListe.includes(id)) Speicher.schreiben("zuletzt", id);   // hier geht es beim nächsten Mal weiter
+}
+/* Die Aufgabe nach der zuletzt geschafften (auch von gestern); nach der letzten wieder die erste. */
+function weiterBei(meine) {
+  const i = meine.findIndex(a => a.id === Speicher.lesen("zuletzt", ""));
+  return { a: meine[(i + 1) % meine.length], schonGeuebt: i >= 0, vonVorn: i === meine.length - 1 };
 }
 
 /* ---------- Die Übungsdatei lesen ---------- */
@@ -170,6 +176,7 @@ function planUebernehmen(ids) {
   meineListe = alleAufgaben().map(a => a.id).filter(id => ids.includes(id));   // Reihenfolge wie in der Datei
   Speicher.schreiben("auswahl", meineListe);
   Speicher.schreiben("plan-datum", new Date().toISOString());
+  Speicher.schreiben("zuletzt", "");      // neue Liste: vorne anfangen
   hinweis = "Deine neue Übeliste ist da: " + meineListe.length + (meineListe.length === 1 ? " Aufgabe." : " Aufgaben.");
 }
 
@@ -285,19 +292,22 @@ function zeigeStart() {
   const n = meine.filter(a => geschafft.has(a.id)).length;
   const alle = n === meine.length;
   const datum = Speicher.lesen("plan-datum", "");
+  const weiter = weiterBei(meine);
   let html = "";
   if (hinweis) { html += `<div class="notice">${esc(hinweis)}</div>`; hinweis = ""; }
   html += ablaufHinweis() + serieKarte();
   html += `<div><div class="crumb">${datum ? "Übeliste vom " + esc(datumText(datum)) : "Deine Übeliste"}</div><h1>Deine Übungen</h1></div>
     <p class="hint">${alle ? "Alles von deiner Liste ist heute geschafft. Verbeugung, bitte!" : `${meine.length} ${meine.length === 1 ? "Aufgabe" : "Aufgaben"} auf deiner Liste.`}</p>
-    <a class="btn big" href="#ueben-${esc((meine.find(a => !geschafft.has(a.id)) || meine[0]).id)}">${alle ? "Nochmal von vorn üben" : n ? "Weiter üben" : "Jetzt üben"}</a>`;
+    <a class="btn big" href="#ueben-${esc(weiter.a.id)}">${weiter.vonVorn ? "Nochmal von vorn üben" : weiter.schonGeuebt ? "Weiter üben" : "Jetzt üben"}</a>`;
   for (const u of UEBUNGEN) {
     const hier = meine.filter(a => a.uebung === u);
     if (!hier.length) continue;
     html += `<section class="card"><div class="kopf"><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2>${schild(u)}</div>
-      ${hier.map(a => `<a class="todo ${geschafft.has(a.id) ? "done" : ""}" href="#ueben-${esc(a.id)}">
+      ${hier.map(a => { const hierWeiter = weiter.schonGeuebt && a === weiter.a;
+        const notiz = [geschafft.has(a.id) ? "heute geschafft" : "", hierWeiter ? "Hier geht's weiter" : ""].filter(Boolean).join(" · ");
+        return `<a class="todo ${geschafft.has(a.id) ? "done" : ""} ${hierWeiter ? "weiter" : ""}" href="#ueben-${esc(a.id)}">
         <span class="n" aria-hidden="true">${geschafft.has(a.id) ? "✓" : a.zahl}</span>
-        <span class="t">${esc(a.bereich || "Aufgabe " + a.zahl)}${geschafft.has(a.id) ? "<small>heute geschafft</small>" : ""}</span></a>`).join("")}
+        <span class="t">${esc(a.bereich || "Aufgabe " + a.zahl)}${notiz ? `<small>${notiz}</small>` : ""}</span></a>`; }).join("")}
     </section>`;
   }
   html += `<a class="btn ghost" href="#scannen">${KAMERA} Übungen einscannen</a>`;

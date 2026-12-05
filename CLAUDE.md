@@ -45,6 +45,10 @@ erwachsen.
 - Geführtes Üben: Aufgabe für Aufgabe; abgehakt wird automatisch,
   wenn die Aufnahme zu Ende ist; dann „Nochmal singen“ / „Nächste Aufgabe“.
 - Große Schrift und Knöpfe (auch für ältere Schüler).
+- „Weiter üben“ macht da weiter, wo der Schüler zuletzt aufgehört hat (auch am
+  nächsten Tag; gespeichert als „bv-zuletzt“), nach der letzten Aufgabe wieder
+  von vorn. Auf der Startseite: goldener Rahmen + „Hier geht's weiter“.
+  (Vorher fing jeder Tag bei Aufgabe 1 an – Fehler, von einem Schüler gemeldet.)
 
 ## Freischaltung (entschieden, gebaut)
 - Die App ist nur nutzbar mit einem gültigen QR-Code/Link von Sabine.

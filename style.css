@@ -106,6 +106,8 @@ textarea { width: 100%; font: 14px/1.4 ui-monospace, Menlo, monospace; color: va
 .todo.done .n { background: var(--gold); color: var(--on-gold); }
 .todo .t { display: grid; min-width: 0; }
 .todo .t small { font-weight: 400; opacity: .75; font-size: 15px; }
+.todo.weiter { border: 2px solid var(--gold); box-shadow: 0 0 14px rgba(233, 185, 73, .25); }
+.todo.weiter .t small { color: var(--gold); opacity: 1; font-weight: 600; }
 
 /* Aufgabe */
 .field { display: grid; gap: 3px; }
