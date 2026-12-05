@@ -85,6 +85,7 @@ function uebungenLesen(text) {
         if (klein === "mp3") uebung.mp3 = wert;
         else if (klein === "aufgaben wie bei" || klein === "alle aufgaben wie bei") (uebung.wieBei = uebung.wieBei || []).push(wert);
         else if (klein === "schwerpunkt") uebung.schwerpunkt = wert;
+        else if (klein === "kurz" || klein === "kurzname") uebung.kurz = wert;
         else if (klein === "zuerst") uebung.zuerst = (wert.match(/\d+/g) || []).map(Number);
         else if (klein === "was wir singen") { uebung.singen = wert; letztesFeld = { ziel: uebung, key: "singen" }; }
         continue;
@@ -652,6 +653,10 @@ const KATEGORIEN_REIHENFOLGE = ["Stimmsitz", "Zunge", "Luftfluss", "Atmung", "Ki
 const istMisch = a => /misch/i.test(a.etikett || "");
 const etikettHtml = a => a.etikett ? `<span class="etikett">${esc(a.etikett)}</span>` : "";
 let ansichtArt = Speicher.lesen("ansicht", "uebungen");
+// Sabines Seite merkt sich ihre Ansicht getrennt und beginnt mit „Nach Kategorien“
+let lehrerAnsicht = Speicher.lesen("ansicht-lehrerin", "kategorien");
+// Kurzer Name einer Übung (Zeile „Kurz:“ in uebungen.txt), sonst der volle Titel
+const kurzTitel = u => u.kurz || u.titel;
 /* Sammelt alle Aufgaben je Kategorie. Dieselbe Aufgabe (gleiche Nummer) steht nur einmal da,
    mit allen Übungen, in denen sie vorkommt. Mischstimme-Aufgaben kommen in einen eigenen Teil. */
 function kategorienListe() {
@@ -668,14 +673,16 @@ function kategorienListe() {
     return { name, slug: kurzname(name), normal: eintraege.filter(e => !istMisch(e.a)), misch: eintraege.filter(e => istMisch(e.a)) };
   });
 }
-function umschalterHtml() {
+function umschalterHtml(art = ansichtArt) {
   return `<div class="seg" role="group" aria-label="Sortierung">
-    <button type="button" data-ansicht="uebungen" aria-pressed="${ansichtArt === "uebungen"}">Nach Übungen</button>
-    <button type="button" data-ansicht="kategorien" aria-pressed="${ansichtArt === "kategorien"}">Nach Kategorien</button></div>`;
+    <button type="button" data-ansicht="uebungen" aria-pressed="${art === "uebungen"}">Nach Übungen</button>
+    <button type="button" data-ansicht="kategorien" aria-pressed="${art === "kategorien"}">Nach Kategorien</button></div>`;
 }
-function umschalterVerdrahten(neuZeichnen) {
+function umschalterVerdrahten(neuZeichnen, fuerSabine = false) {
   ansicht.querySelectorAll("[data-ansicht]").forEach(b => b.addEventListener("click", () => {
-    ansichtArt = b.dataset.ansicht; Speicher.schreiben("ansicht", ansichtArt); neuZeichnen();
+    if (fuerSabine) { lehrerAnsicht = b.dataset.ansicht; Speicher.schreiben("ansicht-lehrerin", lehrerAnsicht); }
+    else { ansichtArt = b.dataset.ansicht; Speicher.schreiben("ansicht", ansichtArt); }
+    neuZeichnen();
   }));
 }
 function zeigeKategorie(slug) {
@@ -839,19 +846,20 @@ function zeigeLehrerin() {
       </div>
       <p class="small">So viele Aufgaben am Tag, damit der Tag als geübt zählt.</p>
     </section>
-    <p class="hint">Tippe die Aufgaben an, die dein Schüler üben soll. Dann bekommst du einen QR-Code.</p>` + umschalterHtml();
-  if (ansichtArt === "kategorien") {
-    const zeile = e => `<div class="ktask">${etikettHtml(e.a)}<b>${esc(e.a.bereich || "Aufgabe")}</b>
-        <div class="chips">${e.alle.map(a => `<button type="button" class="chip wahlchip" data-id="${esc(a.id)}" aria-pressed="${lehrerAuswahl.has(a.id)}">${lehrerAuswahl.has(a.id) ? "✓ " : ""}Übung ${a.uebung.zahl}</button>`).join("")}</div></div>`;
+    <p class="hint">Tippe die Aufgaben an, die dein Schüler üben soll. Dann bekommst du einen QR-Code.</p>` + umschalterHtml(lehrerAnsicht);
+  if (lehrerAnsicht === "kategorien") {
+    const zeile = e => `<div class="ktask"><b>${esc(e.a.bereich || "Aufgabe")}</b>
+        ${e.a.felder.tut ? `<small>${esc(e.a.felder.tut)}</small>` : ""}
+        <div class="chips">${e.alle.map(a => `<button type="button" class="chip wahlchip" data-id="${esc(a.id)}" aria-pressed="${lehrerAuswahl.has(a.id)}">${lehrerAuswahl.has(a.id) ? "✓ " : ""}${esc(kurzTitel(a.uebung))}</button>`).join("")}</div></div>`;
     for (const k of kategorienListe()) {
       html += `<section class="card"><h2>${esc(k.name)}</h2>${k.normal.map(zeile).join("")}
         ${k.misch.length ? `<div class="trenn">Nur Mischstimme</div>${k.misch.map(zeile).join("")}` : ""}</section>`;
     }
   } else for (const u of UEBUNGEN) {
-    html += `<section class="card"><div class="kopf"><div class="crumb">Übung ${u.zahl}</div><h2>${esc(u.titel)}</h2>${schild(u)}</div>
+    html += `<section class="card"><div class="kopf"><h2>${esc(u.titel)}</h2>${schild(u)}</div>
       ${u.aufgaben.map(a => `<button type="button" class="pick" data-id="${esc(a.id)}" aria-pressed="${lehrerAuswahl.has(a.id)}">
         <span class="box" aria-hidden="true">${lehrerAuswahl.has(a.id) ? "✓" : ""}</span>
-        <span class="txt"><b>${a.zahl}. ${esc(a.bereich || "Aufgabe")} ${etikettHtml(a)}</b><span>${esc(a.felder.tut || "")}</span></span></button>`).join("")}
+        <span class="txt"><b>${esc(a.bereich || "Aufgabe")} ${etikettHtml(a)}</b><span>${esc(a.felder.tut || "")}</span></span></button>`).join("")}
     </section>`;
   }
   html += `<div class="actionbar"><div class="row">
@@ -882,7 +890,7 @@ function zeigeLehrerin() {
     });
     knopf();
   }));
-  umschalterVerdrahten(zeigeLehrerin);
+  umschalterVerdrahten(zeigeLehrerin, true);
   $("#leeren").addEventListener("click", () => { lehrerAuswahl.clear(); Speicher.schreiben("lehrer-auswahl", []); zeigeLehrerin(); });
   const artZeigen = () => {
     ansicht.querySelectorAll(".art[data-art]").forEach(b => {
@@ -928,7 +936,7 @@ async function zeigeQrCode(modus) {     // "plan", "verlaengern" oder "app"
       : `<p class="hint">Der Schüler öffnet seine App, tippt auf <b>„Übungen einscannen“</b> und hält die Kamera auf diesen Code.</p>
          ${nurVerl ? `<p class="small">Die Übeliste des Schülers bleibt, wie sie ist. Nur die Freischaltung wird verlängert.</p>`
          : `<section class="card"><h2>Diese Aufgaben sind drin</h2>
-         ${liste.map(a => `<p class="small">Übung ${a.uebung.zahl} · ${esc(a.uebung.titel)} · Aufgabe ${a.zahl}: ${esc(a.bereich)}</p>`).join("")}</section>`}`}
+         ${liste.map(a => `<p class="small">${esc(kurzTitel(a.uebung))} · ${esc(a.bereich)}</p>`).join("")}</section>`}`}
     <div class="row wrap">
       <button type="button" class="btn ghost" id="kopieren">Link kopieren</button>
       ${navigator.share ? `<button type="button" class="btn ghost" id="teilen">Link verschicken</button>` : ""}

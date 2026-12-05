@@ -21,6 +21,8 @@
 #  - „Aufgaben wie bei: …“ unter einer Übung übernimmt alle Aufgaben
 #    einer anderen Übung. Neue Aufgaben schreibst du einfach darunter.
 #    Nur einzelne übernehmen: „Aufgaben wie bei: … (nur 2–6 und 8)“
+#  - „Kurz: …“ unter einer Übung ist ein kurzer Name. Er steht auf
+#    den Knöpfen, wenn du für einen Schüler Aufgaben auswählst.
 #  - „Schwerpunkt: …“ unter einer Übung erscheint als kleines Schild
 #    unter dem Titel, z. B. „Nur Bruststimme“.
 #  - „Zuerst: 11, 12, 13“ unter einer Übung stellt diese Aufgaben an
@@ -36,6 +38,7 @@ RUBRIK: Technische Übungen
 ÜBUNG: Quinte auf „wi“
 Was wir singen: Sing diese Tonleiter innerhalb einer Quinte auf „wi“.
 MP3: quinte-wi.mp3
+Kurz: Quinte wi
 Schwerpunkt: Mittelstimme und Übergang in die Kopfstimme
 Zuerst: 1, 17
 
@@ -51,7 +54,7 @@ Zuerst: 1, 17
   Darauf achten: Zunge soll ganz weich bleiben.
   Ziel: Verspannungen in der Zunge lösen.
 
-  AUFGABE 3 – Bereich: Luftfluss
+  AUFGABE 3 – Bereich: Gleichmäßiger Luftfluss
   Kategorie: Luftfluss
   Was du tust: Lass die Luft vollkommen gleichmäßig fließen.
   Darauf achten: Töne nicht mit der Luft trennen, eher an Glissando denken.
@@ -75,7 +78,7 @@ Zuerst: 1, 17
   Darauf achten: Die Zunge muss so weich wie möglich bleiben und soll nicht aus der Stellung wegrutschen.
   Ziel: Der Zungengrund wird angehoben und die Zunge liegt in der richtigen Wölbung vorne.
 
-  AUFGABE 7 – Bereich: Stütze
+  AUFGABE 7 – Bereich: Stütze: Bauch nach außen
   Kategorie: Stütze
   Was du tust: Lass beim Singen den Bauch komplett locker und beobachte, wie er sich mit steigender Tonhöhe nach außen wölbt.
   Darauf achten: Die Bauchdecke muss komplett losgelassen werden.
@@ -99,6 +102,7 @@ Zuerst: 1, 17
 ÜBUNG: Arpeggio auf „wi – a“
 Was wir singen: Sing dieses Arpeggio über eine Quinte auf „wi – a“. Wechsle auf dem obersten Ton achtsam vom Vokal „i“ zum Vokal „a“ und sing auf „a“ wieder abwärts.
 MP3: arpeggio-wi-a.mp3
+Kurz: Arpeggio wi – a
 Schwerpunkt: Mittelstimme und Übergang in die Kopfstimme
 Aufgaben wie bei: Quinte auf „wi“
 Zuerst: 1, 17
@@ -109,7 +113,7 @@ Zuerst: 1, 17
   Darauf achten: Die Zunge muss weich bleiben. Nicht mit der Zunge bei „i“ gegen die Zähne drücken. Und vor allem: die Zunge so viel wie nötig, so wenig wie möglich bewegen.
   Ziel: Der Ton soll bei „i“ vorne sein und sich dort auch beim Vokal „a“ nicht von vorne wegbewegen.
 
-  AUFGABE 10 – Bereich: Luftfluss
+  AUFGABE 10 – Bereich: Luftfluss beim Vokalwechsel
   Kategorie: Luftfluss
   Was du tust: Die Luft fließt gleichmäßig immer weiter zwischen „i“ und „a“.
   Darauf achten: Nicht die Luft zwischen „i“ und „a“ anhalten, sondern konstant weiter fließen lassen, und zwar bis zum Schluss der Übung.
@@ -119,6 +123,7 @@ Zuerst: 1, 17
 ÜBUNG: Tonleiter nach unten auf „ja“
 Was wir singen: Sing diese Tonleiter nach unten auf „ja“.
 MP3: tonleiter-ja.mp3
+Kurz: Tonleiter ja
 Schwerpunkt: Nur Bruststimme
 Aufgaben wie bei: Quinte auf „wi“ (nur 2–6 und 8)
 Zuerst: 11, 12, 13
@@ -137,7 +142,7 @@ Zuerst: 11, 12, 13
   Hilfe: Stell dir vor, dass der Ton Wärme im Brustkorb ausstrahlt.
   Ziel: Dem Ton mehr Fülle geben.
 
-  AUFGABE 13 – Bereich: Stütze
+  AUFGABE 13 – Bereich: Tiefe Stütze bis in die Leisten
   Kategorie: Stütze
   Was du tust: Konzentriere dich darauf, den Bauch komplett locker zu lassen, sowohl beim Atmen als auch beim Singen.
   Darauf achten: Lass den Bauch bis in die Leisten los.
@@ -147,6 +152,7 @@ Zuerst: 11, 12, 13
 ÜBUNG: Arpeggio über eine Oktave auf „wi – a“
 Was wir singen: Sing dieses Arpeggio über eine Oktave auf „wi – a“.
 MP3: arpeggio-oktave-wi-a.mp3
+Kurz: Oktav-Arpeggio wi – a
 Schwerpunkt: Bruststimme, Mittelstimme, Kopfstimme
 Aufgaben wie bei: Arpeggio auf „wi – a“ (nur 1–10)
 Aufgaben wie bei: Tonleiter nach unten auf „ja“ (nur 12)
@@ -162,6 +168,7 @@ Zuerst: 1, 18
 ÜBUNG: Oktavarpeggio auf „jä“
 Was wir singen: Sing ein Oktavarpeggio auf „jä“.
 MP3: oktavarpeggio-jae.mp3
+Kurz: Oktavarpeggio jä
 Schwerpunkt: Mischstimme
 Aufgaben wie bei: Quinte auf „wi“ (nur 2–7)
 Aufgaben wie bei: Tonleiter nach unten auf „ja“ (nur 12)
@@ -174,7 +181,7 @@ Zuerst: 14, 15, 16
   Darauf achten: Der Ton soll seitlich bleiben und nicht in die Mitte rutschen.
   Ziel: Die Platzierung für den Mischstimmsitz sichern.
 
-  AUFGABE 15 – Bereich: Stimmbandschluss
+  AUFGABE 15 – Bereich: Stimmbandschluss Mischstimme
   Kategorie: Stimmbandschluss
   Etikett: Mischstimme
   Was du tust: Achte beim Singen darauf, dass die Zungenränder möglichst weit oben stehen. Dabei soll die Zunge aber möglichst weich bleiben.
@@ -193,6 +200,7 @@ Zuerst: 14, 15, 16
 ÜBUNG: Oktavglissando mit Übung
 Was wir singen: Erst ein Glissando über eine Oktave, dann die Übung auf „wi – a“.
 MP3: oktavglissando-wi-a.mp3
+Kurz: Oktavglissando
 Schwerpunkt: Bruststimme, Mittelstimme, Kopfstimme
 Aufgaben wie bei: Arpeggio auf „wi – a“ (nur 2, 6, 8, 9, 10)
 Zuerst: 19, 2, 10, 8, 6, 9
@@ -207,6 +215,7 @@ Zuerst: 19, 2, 10, 8, 6, 9
 ÜBUNG: Quintglissando mit Übung
 Was wir singen: Erst ein Glissando über eine Quinte, dann die Übung auf „ja“.
 MP3: quintglissando-ja.mp3
+Kurz: Quintglissando
 Schwerpunkt: Mischstimme
 Aufgaben wie bei: Arpeggio auf „wi – a“ (nur 2, 6, 8, 9, 10)
 Zuerst: 20, 2, 10, 8, 6, 9
@@ -222,6 +231,7 @@ Zuerst: 20, 2, 10, 8, 6, 9
 ÜBUNG: Mischstimme Glissando
 Was wir singen: Glissando durch die Übergänge in der Mischstimme.
 MP3: mischstimme-glissando.mp3
+Kurz: Glissando Mischstimme
 Schwerpunkt: Mischstimme
 Aufgaben wie bei: Oktavarpeggio auf „jä“ (nur 14, 15, 16)
 Aufgaben wie bei: Tonleiter nach unten auf „ja“ (nur 12, 13)
@@ -232,5 +242,6 @@ Zuerst: 14, 15, 16, 13, 12, 7, 6, 4, 2
 ÜBUNG: Mittelstimme Glissando
 Was wir singen: Glissando durch alle Register: Brust-, Mittel- und Kopfstimme.
 MP3: mittelstimme-glissando.mp3
+Kurz: Glissando Mittelstimme
 Schwerpunkt: Übergänge durch alle Register: Brust-, Mittel-, Kopfstimme
 Aufgaben wie bei: Arpeggio auf „wi – a“ (nur 1–8 und 10)

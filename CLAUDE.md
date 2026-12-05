@@ -218,6 +218,12 @@ App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
 - Nummern (entschieden): In der Datei stehen Sabines feste Nummern.
   Schüler sehen „Übung 1, 2, 3 …“ (Reihenfolge in der Datei) und in jeder
   Übung „Aufgabe 1, 2, 3 …“ neu ab 1.
+- Sabine kommt mit den zwei Nummern nicht zurecht (Dez. 2026). Deshalb
+  zeigt ihre Seite „Für Sabine“ keine Nummern mehr, nur Namen: Standard
+  „Nach Kategorien“ (eigene Speicherung „ansicht-lehrerin“), auf den
+  Auswahlknöpfen der Kurzname der Übung („Kurz:“ in uebungen.txt).
+  Die festen Nummern bleiben unsichtbar im Hintergrund (QR-Codes).
+  Schüleransichten unverändert.
 - „Aufgaben wie bei: <Übung> (nur 2–6 und 8)“ übernimmt Aufgaben,
   auch mehrere solche Zeilen.
 - „Zuerst: 14, 15, 16“ stellt Aufgaben einer Übung an den Anfang.
@@ -228,8 +234,9 @@ App oder Gerätewechsel sind sie weg. Für den Anfang ist das okay.
   9: Übergänge durch alle Register: Brust-, Mittel-, Kopfstimme).
 
 ## Aufgaben-Übersicht für Sabine
-- Aufgaben-Uebersicht.pdf (im Projekt): Kurzliste aller Aufgaben mit
-  Sabines Nummern, Übungen mit ihren Aufgaben, alle Texte.
+- Aufgaben-Uebersicht.pdf (im Projekt): nach Kategorien geordnet wie in
+  der App (Auf einen Blick, alle Texte, Übungen mit ihren Aufgaben in
+  App-Reihenfolge). Keine festen Nummern sichtbar.
 - Wird mit „node werkzeuge/uebersicht.js“ aus uebungen.txt erzeugt; nach jeder Änderung an Übungen neu
   erzeugen und Sabine schicken. Nummern 17/18/19/20 stehen nicht in
   ihrem eigenen PDF (17/18 diktiert, 19/20 vergeben).
