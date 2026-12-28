@@ -1,0 +1,16 @@
+{
+  "name": "Merkzettel",
+  "short_name": "Merkzettel",
+  "description": "Aufmachen, reinschreiben, fertig.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dff1fd",
+  "theme_color": "#dff1fd",
+  "icons": [
+    { "src": "icons/merkzettel-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/merkzettel-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/merkzettel-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
